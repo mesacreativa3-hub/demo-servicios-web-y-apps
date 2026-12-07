@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>La Encina · Taberna de ejemplo en Valladolid · Web Pro de Mesa Creativa</title>
+<meta name="description" content="Web de ejemplo de Mesa Creativa para hostelería en España: taberna ficticia en Valladolid con carta con alérgenos, pedidos, reservas y asistente con IA." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#0e0d0b" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+<meta property="og:title" content="La Encina · Web de ejemplo de Mesa Creativa" />
+<meta property="og:description" content="Así se ve la web de un restaurante en España: carta con alérgenos, pedidos, reservas y asistente con IA." />
+<meta property="og:image" content="/media/og-image.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Cloudflare Web Analytics: pega aquí el fragmento que te da Cloudflare (Web Analytics → Add a site).
+-->
+<script src="/hoy/config.js"></script>
+<style>
+:root{
+  --carbon:#0e0d0b;--carbon-2:#14120f;--cream:#f7f3ec;--cream-dim:#c8bfb1;
+  --gold:#c9a227;--copper:#b87333;--line:rgba(247,243,236,.12);--maxw:1160px;
+  --serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--carbon);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{padding:clamp(64px,10vw,120px) 0;position:relative;scroll-margin-top:120px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(1.9rem,5vw,3.1rem)}
+h3{font-size:1.12rem;letter-spacing:0}
+p{margin:0}
+.eyebrow{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:18px}
+.lead{color:var(--cream-dim);font-size:clamp(1rem,2.1vw,1.12rem);max-width:62ch}
+.muted{color:var(--cream-dim)}
+
+/* Franja de demo */
+.demo-bar{position:fixed;inset:0 0 auto 0;z-index:70;height:38px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(120deg,var(--gold),var(--copper));color:#17140c;font-size:.74rem;letter-spacing:.06em;font-weight:500;padding:0 12px;text-align:center}
+.demo-bar a{font-weight:600;white-space:nowrap}
+@media(max-width:560px){.demo-bar .long{display:none}}
+
+/* Navegación */
+header.nav{position:fixed;top:38px;left:0;right:0;z-index:60;backdrop-filter:blur(14px);background:rgba(14,13,11,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-family:var(--serif);font-size:1.35rem;text-decoration:none;letter-spacing:-.01em}
+.brand small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:-2px}
+.nav-links{display:none;gap:26px}
+.nav-links a{text-decoration:none;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+.nav-links a:hover{color:var(--gold)}
+@media(min-width:900px){.nav-links{display:flex}}
+.nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:0 10px;background:transparent;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.nav-toggle span{display:block;height:1.5px;background:var(--cream)}
+@media(min-width:900px){.nav-toggle{display:none}}
+@media(max-width:899px){header.nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:rgba(14,13,11,.97);border-bottom:1px solid var(--line);padding:8px 24px 18px}header.nav.open .nav-links a{padding:13px 0;border-bottom:1px solid var(--line)}}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;padding:14px 26px;border-radius:999px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s,color .2s;background:none}
+.btn-primary{background:linear-gradient(120deg,var(--gold),var(--copper));color:#17140c}
+.btn-primary:hover{box-shadow:0 16px 36px -12px rgba(201,162,39,.72)}
+.btn-ghost{border-color:var(--line);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm{padding:9px 16px;font-size:.7rem}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:0;overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,11,.75),rgba(14,13,11,.5) 40%,rgba(14,13,11,.97))}
+.hero-in{position:relative;width:100%;padding:150px 22px clamp(56px,10vw,100px)}
+.hero h1{font-size:clamp(2.4rem,8vw,5rem);max-width:15ch}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{margin-top:22px;max-width:52ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-size:.78rem;letter-spacing:.08em;color:var(--cream-dim)}
+
+/* Tarjetas y rejillas */
+.grid{display:grid;gap:22px}
+@media(min-width:760px){.g2{grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}.g4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:linear-gradient(160deg,rgba(247,243,236,.05),rgba(247,243,236,.015));border:1px solid var(--line);border-radius:18px;padding:28px}
+.card h3{margin:14px 0 8px}
+.card p{color:var(--cream-dim);font-size:.94rem}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,162,39,.45)}
+.ico svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.photo{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+/* Menú */
+.menu-tools{position:sticky;top:106px;z-index:20;background:rgba(14,13,11,.94);backdrop-filter:blur(10px);padding:14px 0;margin-top:34px;border-bottom:1px solid var(--line)}
+.search{width:100%;max-width:420px;background:var(--carbon-2);border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-size:.95rem}
+.search:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 0 2px}
+@media(min-width:700px){.chips{grid-template-columns:repeat(4,max-content)}}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.78rem;letter-spacing:.06em;cursor:pointer;background:none;color:var(--cream-dim);text-align:center;white-space:nowrap}
+.chip[aria-pressed="true"]{border-color:var(--gold);color:#17140c;background:var(--gold)}
+.cat-title{margin:46px 0 18px;font-size:1.6rem}
+.dishes{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.dish .row{flex-wrap:wrap}
+h1,h2,h3,h4,p,li{overflow-wrap:break-word}
+@media(max-width:380px){.dish .ph{flex-basis:80px;height:80px}.dish{gap:12px}.demo-bar{gap:8px;letter-spacing:.02em}}
+@media(min-width:700px){.dishes{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.dishes{grid-template-columns:repeat(3,1fr)}}
+.dish{display:flex;gap:14px;background:linear-gradient(160deg,rgba(247,243,236,.05),rgba(247,243,236,.015));border:1px solid var(--line);border-radius:16px;padding:12px}
+.dish .ph{flex:0 0 96px;height:96px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 30% 25%,rgba(201,162,39,.22),rgba(184,115,51,.06) 60%,transparent),var(--carbon-2);display:grid;place-items:center;border:1px solid var(--line)}
+.dish .ph img{width:100%;height:100%;object-fit:cover}
+.dish .ph svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.4;opacity:.85}
+.dish .body{flex:1;min-width:0;display:flex;flex-direction:column}
+.dish h4{margin:0;font-family:var(--serif);font-weight:400;font-size:1.05rem;line-height:1.25}
+.dish p{font-size:.84rem;color:var(--cream-dim);line-height:1.45;margin-top:4px}
+.dish .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;gap:8px}
+.price{font-family:var(--serif);font-size:1.15rem;color:var(--gold)}
+.add{border:1px solid var(--gold);color:var(--gold);background:none;border-radius:999px;padding:6px 14px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.add:hover{background:rgba(201,162,39,.14)}
+.star{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.empty{color:var(--cream-dim);padding:30px 0}
+.note{margin-top:28px;font-size:.8rem;color:rgba(200,191,177,.7);max-width:70ch}
+
+/* Galería */
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.gallery figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;position:relative}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:.74rem;background:linear-gradient(transparent,rgba(14,13,11,.85))}
+
+/* Formularios */
+.form{display:grid;gap:12px}
+.form label{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.form input,.form select,.form textarea{width:100%;background:var(--carbon);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:16px}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.two{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.grid>*,.two>*{min-width:0}
+.form input,.form select{min-width:0;max-width:100%}
+.info li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line);color:var(--cream-dim)}
+.info{padding:0;margin:0}
+.info b{color:var(--cream);font-weight:500}
+
+/* Pedido (cotizador) */
+.cart-btn{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;border-radius:999px;padding:14px 20px;background:linear-gradient(120deg,var(--gold),var(--copper));color:#17140c;border:0;font-weight:600;cursor:pointer;box-shadow:0 14px 34px -10px rgba(0,0,0,.8)}
+.cart-btn[hidden]{display:none}
+.cart-btn .n{background:#17140c;color:var(--gold);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.8rem}
+.drawer{position:fixed;inset:0;z-index:90;display:none}
+.drawer.open{display:block}
+.drawer .shade{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--carbon-2);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer .items{flex:1;overflow-y:auto;padding:8px 22px}
+.it{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .nm{flex:1;font-size:.92rem;line-height:1.35}
+.it .nm small{display:block;color:var(--cream-dim)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer}
+.drawer footer{padding:18px 22px;border-top:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.35rem;margin-bottom:14px}
+.x{background:none;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;cursor:pointer}
+
+footer.site{padding:56px 0 120px;border-top:1px solid var(--line);text-align:center;color:var(--cream-dim);font-size:.85rem}
+footer.site p+p{margin-top:10px}
+.foot-admin{display:block;width:fit-content;margin:14px auto 0;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);opacity:.45;text-decoration:none;padding:6px 10px}
+.foot-admin:hover,.foot-admin:focus-visible{opacity:1;color:var(--gold)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease-out,transform .5s ease-out}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Ubicación: botones y mapa que solo se carga al tocarlo */
+.ubic{margin-top:26px}
+.ubic-acc{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.mapa{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#16140f;cursor:pointer;padding:0;color:var(--cream);font:inherit}
+.mapa svg.calles{position:absolute;inset:0;width:100%;height:100%}
+.mapa .pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);width:34px;height:34px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.mapa .ver{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(14,13,11,.85);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.78rem;letter-spacing:.06em;white-space:nowrap}
+.mapa:hover .ver,.mapa:focus-visible .ver{border-color:var(--gold);color:var(--gold)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ubic-nota{font-size:.78rem;color:var(--cream-dim);margin:8px 0 0}
+
+/* Botón flotante de WhatsApp (sube cuando aparece el botón del pedido) */
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:81;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 12px 30px -8px rgba(0,0,0,.7);transition:transform .25s ease-out}
+.wa-fab svg{width:30px;height:30px}
+.wa-fab:hover,.wa-fab:focus-visible{transform:scale(1.06)}
+body:has(#cartBtn:not([hidden])) .wa-fab{transform:translateY(-70px)}
+body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale(1.06)}
+@media (prefers-reduced-motion:reduce){.wa-fab{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar" role="note">
+  <span>Web de ejemplo <span class="long">· plan Web Pro a Medida de Mesa Creativa</span></span>
+  <a href="/es#planes-web">Ver planes →</a>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio">La Encina<small>Taberna · Valladolid</small></a>
+    <nav class="nav-links" id="links" aria-label="Secciones">
+      <a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#menu">Carta</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
+    </nav>
+    <button class="nav-toggle" id="toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ===== INICIO ===== -->
+<section class="hero" id="inicio">
+  <div class="hero-media"><img src="/media/hero-bg.jpg" alt="Plato de la casa servido en la mesa" fetchpriority="high"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow">Taberna de ejemplo · Valladolid</p>
+    <h1>Cocina castellana <em>de mercado</em>, de la barra a tu mesa.</h1>
+    <p class="lead">Menú del día, raciones para compartir, arroces y lechazo asado. Reserva tu mesa o pide para llevar en un minuto.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#menu">Ver la carta</a>
+      <a class="btn btn-ghost" href="#contacto">Reservar mesa</a>
+    </div>
+    <div class="facts"><span>Lun a sáb · 8:00 a 23:30</span><span>Dom · 9:00 a 16:00</span><span>Menú del día 14,50 €</span></div>
+  </div>
+</section>
+
+<!-- ===== NOSOTROS ===== -->
+<section id="nosotros">
+  <div class="wrap grid g2">
+    <div class="rv">
+      <p class="eyebrow">Nosotros</p>
+      <h2>Cocina de siempre, producto de aquí</h2>
+      <p class="lead" style="margin-top:22px">La Encina es una taberna ficticia creada para mostrar cómo luce una web completa. Aquí iría la historia real del negocio: quién lo fundó, qué lo hace distinto y por qué la gente vuelve.</p>
+      <p class="lead" style="margin-top:14px">Cocinamos cada día con producto de mercado: lechazo de Castilla y León, verduras de la huerta del Pisuerga y vinos de Rueda y Ribera del Duero.</p>
+    </div>
+    <div class="photo rv"><img src="/media/Arroz_meloso_de_marisco.jpg" alt="Arroz meloso de marisco de La Encina" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<section id="servicios" style="background:var(--carbon-2)">
+  <div class="wrap">
+    <p class="eyebrow rv">Servicios</p>
+    <h2 class="rv">Como prefieras disfrutarlo</h2>
+    <div class="grid g4" style="margin-top:40px">
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 11h16M6 11v8M18 11v8M5 7h14l1 4H4z"/></svg></div><h3>Comer aquí</h3><p>Comedor para 45 personas y terraza. Grupos de más de 8, con reserva.</p></div>
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg></div><h3>Para llevar</h3><p>Pide en la web o por WhatsApp y recoge sin esperar. Te avisamos cuando esté listo.</p></div>
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></svg></div><h3>A domicilio</h3><p>Envío en el centro de Valladolid: 2,50 €, gratis desde 30 €.</p></div>
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v4M5 10h14v10H5zM8 10V7h8v3M9 15h6"/></svg></div><h3>Eventos y catering</h3><p>Menús de grupo, comidas de empresa y celebraciones. Pide presupuesto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENÚ ===== -->
+<section id="menu">
+  <div class="wrap">
+    <p class="eyebrow rv">Menú</p>
+    <h2 class="rv">Elige y arma tu pedido</h2>
+    <p class="lead rv" style="margin-top:18px">Toca «Añadir» en cada plato. Al final envías el pedido con el total por WhatsApp.</p>
+    <div class="menu-tools">
+      <input class="search" id="q" type="search" placeholder="Buscar: croquetas, arroz, postre…" aria-label="Buscar en el menú">
+      <div class="chips" id="chips" role="toolbar" aria-label="Categorías"></div>
+    </div>
+    <div id="carta" aria-live="polite"></div>
+    <p class="note">Precios de ejemplo en euros, IVA incluido, con precios habituales de Valladolid. Cada plato indica sus alérgenos (Reglamento UE 1169/2011). Las fotos son de referencia: en la web real van las del restaurante.</p>
+  </div>
+</section>
+
+<!-- ===== GALERÍA ===== -->
+<section id="galeria" style="background:var(--carbon-2)">
+  <div class="wrap">
+    <p class="eyebrow rv">Galería</p>
+    <h2 class="rv">Un vistazo a la casa</h2>
+    <div class="gallery rv" style="margin-top:36px">
+      <figure><img src="/media/Croquetas_caseras_de_jamon_iberico.jpg" alt="Croquetas caseras de jamón ibérico" loading="lazy"><figcaption>Croquetas caseras de jamón ibérico</figcaption></figure>
+      <figure><img src="/media/Gambas_al_ajillo.jpg" alt="Gambas al ajillo" loading="lazy"><figcaption>Gambas al ajillo</figcaption></figure>
+      <figure><img src="/media/Entrecot_a_la_brasa.jpg" alt="Entrecot a la brasa" loading="lazy"><figcaption>Entrecot a la brasa</figcaption></figure>
+      <figure><img src="/media/Burrata_cremosa_con_tomate_de_temporada.jpg" alt="Burrata con tomate de temporada" loading="lazy"><figcaption>Burrata con tomate de temporada</figcaption></figure>
+      <figure><img src="/media/Ensaladilla_de_la_casa.jpg" alt="Ensaladilla de la casa" loading="lazy"><figcaption>Ensaladilla de la casa</figcaption></figure>
+      <figure><img src="/media/Tarta_de_queso_con_frutos_rojos.jpg" alt="Tarta de queso con frutos rojos" loading="lazy"><figcaption>Tarta de queso con frutos rojos</figcaption></figure>
+      <figure><img src="/media/Torrija_caramelizada.jpg" alt="Torrija caramelizada" loading="lazy"><figcaption>Torrija caramelizada</figcaption></figure>
+      <figure><img src="/media/bandeja-desayuno.jpg" alt="Desayunos desde las 8:00" loading="lazy"><figcaption>Desayunos desde las 8:00</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto">
+  <div class="wrap grid g2" style="align-items:start">
+    <div class="rv">
+      <p class="eyebrow">Contacto y reservas</p>
+      <h2>Te esperamos</h2>
+      <ul class="info" style="margin-top:26px">
+        <li><b>Dirección:</b> Calle de Ejemplo, 12 · 47001 Valladolid, junto a la Plaza Mayor (dirección ficticia)</li>
+        <li><b>Horario:</b> lunes a sábado de 8:00 a 23:30 · domingo de 9:00 a 16:00 · cocina de 13:30 a 16:00 y de 20:30 a 23:00</li>
+        <li><b>Pagos:</b> tarjeta, efectivo y Bizum</li>
+        <li><b>WhatsApp:</b> pedidos, reservas y grupos</li>
+        <li><b>Alérgenos:</b> consulta la carta o pregunta al asistente</li>
+      </ul>
+      <div class="ubic">
+        <div class="ubic-acc">
+          <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Plaza+Mayor%2C+Valladolid" target="_blank" rel="noopener">📍 Cómo llegar</a>
+          <a class="btn btn-ghost btn-sm" id="resena" href="https://www.google.com/maps/search/?api=1&amp;query=Plaza+Mayor%2C+Valladolid" target="_blank" rel="noopener">⭐ Déjanos una reseña</a>
+        </div>
+        <button class="mapa" type="button" id="mapa" aria-label="Ver el mapa de Google con la ubicación">
+          <svg class="calles" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="200" fill="#16140f"/>
+            <path d="M138 0 C150 60 120 110 170 200" stroke="#1f3a2c" stroke-width="22" fill="none" opacity=".55"/>
+            <g stroke="#2a261d" stroke-width="10" fill="none" stroke-linecap="round">
+              <path d="M-10 70 L330 52"/><path d="M-10 140 L330 128"/><path d="M60 -10 L80 210"/><path d="M230 -10 L250 210"/>
+            </g>
+            <g stroke="#221f18" stroke-width="5" fill="none"><path d="M-10 105 L330 92"/><path d="M150 -10 L162 210"/><path d="M300 -10 L310 210"/><path d="M10 -10 L22 210"/></g>
+            <path d="M-10 70 L330 52" stroke="#c9a227" stroke-width="3" opacity=".35" fill="none"/>
+          </svg>
+          <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Z" fill="#c9a227"/><circle cx="12" cy="9" r="2.6" fill="#17140c"/></svg>
+          <span class="ver">Toca para ver el mapa</span>
+        </button>
+        <p class="ubic-nota">Demo: la dirección es ficticia y los botones apuntan a la Plaza Mayor de Valladolid. En tu web llevan a tu local y a tu ficha de Google para dejar reseñas.</p>
+      </div>
+    </div>
+    <form class="card form rv" id="reserva">
+      <h3 style="margin:0 0 6px">Reservar mesa</h3>
+      <div class="two">
+        <div><label for="r-nombre">Nombre</label><input id="r-nombre" required maxlength="60" autocomplete="name"></div>
+        <div><label for="r-tel">Teléfono</label><input id="r-tel" type="tel" required maxlength="20" autocomplete="tel" placeholder="600 000 000"></div>
+      </div>
+      <div class="two">
+        <div><label for="r-fecha">Fecha</label><input id="r-fecha" type="date" required></div>
+        <div><label for="r-hora">Hora</label><input id="r-hora" type="time" required min="13:00" max="23:00"></div>
+      </div>
+      <div><label for="r-pers">Personas</label><select id="r-pers"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9">Más de 8</option></select></div>
+      <div><label for="r-nota">Comentario (opcional)</label><input id="r-nota" maxlength="140" placeholder="Cumpleaños, trona, terraza, celíaco…"></div>
+      <button class="btn btn-primary" type="submit" style="margin-top:6px">Reservar</button>
+      <p id="r-ok" role="status" style="min-height:1.4em;margin:8px 0 0;font-size:.9rem;color:#86e0a0"></p>
+      <p style="font-size:.78rem;color:var(--cream-dim);margin:0">Tu reserva queda en la agenda del restaurante y se abre WhatsApp para confirmarla. Demo: se borra sola a los 7 días.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>La Encina es una taberna ficticia. Esta web es un ejemplo de lo que hace Mesa Creativa para hostelería en España.</p>
+    <p><a class="btn btn-ghost btn-sm" href="/es#planes-web" style="margin-top:14px">Quiero una web así</a></p>
+    <a class="foot-admin" href="/admin-catalogo.html" rel="nofollow">Administrar</a>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/34668580249?text=%5BDEMO%5D%20La%20Encina%3A%20Hola%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.02c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
+<button class="cart-btn" id="cartBtn" hidden aria-haspopup="dialog"><span class="n" id="cartN">0</span><span>Ver pedido · <span id="cartT">0,00 €</span></span></button>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="shade" data-close></div>
+  <div class="panel">
+    <header><h3 id="dTitle" style="font-size:1.4rem">Tu pedido</h3><button class="x" data-close aria-label="Cerrar">✕</button></header>
+    <div class="items" id="items"></div>
+    <footer>
+      <div class="total"><span>Total</span><span id="dTotal">0,00 €</span></div>
+      <form class="form" id="pedido">
+        <div class="two">
+          <div><label for="p-modo">Entrega</label><select id="p-modo"><option>Para llevar</option><option value="Delivery">A domicilio</option><option>Comer aquí</option></select></div>
+          <div><label for="p-nombre">Nombre</label><input id="p-nombre" required maxlength="60" autocomplete="name"></div>
+        </div>
+        <div><label for="p-tel">Teléfono</label><input id="p-tel" type="tel" required maxlength="20" autocomplete="tel" placeholder="600 000 000"></div>
+        <div id="p-dir-box" hidden><label for="p-dir">Dirección de entrega</label><input id="p-dir" maxlength="160" autocomplete="street-address"></div>
+        <div><label for="p-nota">Nota (opcional)</label><input id="p-nota" maxlength="160" placeholder="Sin cebolla, alergias, salsa aparte…"></div>
+        <button class="btn btn-primary" type="submit">Enviar pedido</button>
+        <p id="p-ok" role="status" style="min-height:1.2em;margin:6px 0 0;font-size:.88rem;color:#86e0a0"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+// WhatsApp de la demo en España: Mesa Creativa (+34 668 58 02 49).
+var WA="34668580249", NEGOCIO="demo-es";
+window.DEMO_WA=WA;
+(function(){var a=document.querySelector(".wa-fab");if(a)a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("[DEMO] La Encina: Hola, quiero hacer una consulta")})();
+// true: en la página solo se ven los platos con foto (los demás siguen guardados en la base de datos)
+var SOLO_CON_FOTO=false;
+// Copia local del menú: se usa si Supabase no responde.
+var LOCAL={"categorias":["Desayunos","Menú del día","Raciones para compartir","Arroces y principales","Bocadillos y sándwiches","Postres","Bebidas"],"productos":[{"c":"Desayunos","n":"Desayuno completo","d":"Café, zumo de naranja natural y tostada con tomate y aceite de oliva. Alérgenos: gluten, leche.","p":5.9,"x":true,"f":"/media/bandeja-desayuno.jpg"},{"c":"Desayunos","n":"Croissant a la plancha con chocolate","d":"Croissant de mantequilla con chocolate caliente. Alérgenos: gluten, leche, huevo, soja.","p":2.8,"f":"/media/croissant-chocolate.jpg"},{"c":"Desayunos","n":"Rollo de canela casero","d":"Recién horneado, con glaseado de vainilla. Alérgenos: gluten, leche, huevo.","p":2.9,"f":"/media/rollos-canela.jpg"},{"c":"Desayunos","n":"Bikini de jamón ibérico y queso","d":"Pan de molde a la plancha con jamón ibérico y queso fundido. Alérgenos: gluten, leche.","p":4.5,"f":"/media/bikini_iberico_cortado_copia.jpg"},{"c":"Desayunos","n":"Tostada con tomate y aceite de oliva","d":"Pan de pueblo, tomate rallado y AOVE. Alérgenos: gluten.","p":2.5},{"c":"Desayunos","n":"Café con leche","d":"Café de tueste natural. Alérgenos: leche.","p":1.6},{"c":"Desayunos","n":"Zumo de naranja natural","d":"Exprimido al momento.","p":2.8},{"c":"Menú del día","n":"Menú del día","d":"De lunes a viernes al mediodía: primero, segundo, pan, bebida y postre o café. Pregunta los platos de hoy.","p":14.5,"x":true},{"c":"Menú del día","n":"Medio menú","d":"Un plato (primero o segundo), pan, bebida y postre o café.","p":10.9},{"c":"Raciones para compartir","n":"Croquetas caseras de jamón ibérico","d":"8 unidades, bechamel cremosa. Alérgenos: gluten, leche, huevo.","p":9.5,"x":true,"f":"/media/Croquetas_caseras_de_jamon_iberico.jpg"},{"c":"Raciones para compartir","n":"Gambas al ajillo","d":"En cazuela de barro, con ajo y guindilla. Alérgenos: crustáceos.","p":12.9,"f":"/media/Gambas_al_ajillo.jpg"},{"c":"Raciones para compartir","n":"Ensaladilla de la casa","d":"Con bonito del norte y mayonesa casera. Alérgenos: huevo, pescado.","p":7.5,"f":"/media/Ensaladilla_de_la_casa.jpg"},{"c":"Raciones para compartir","n":"Burrata cremosa con tomate de temporada","d":"Con pesto de albahaca y AOVE. Alérgenos: leche, frutos de cáscara.","p":12.5,"f":"/media/Burrata_cremosa_con_tomate_de_temporada.jpg"},{"c":"Raciones para compartir","n":"Patatas bravas","d":"Con salsa brava y alioli de la casa. Alérgenos: huevo.","p":6.5},{"c":"Raciones para compartir","n":"Torreznos de Soria","d":"Crujientes por fuera, jugosos por dentro.","p":8.5},{"c":"Raciones para compartir","n":"Pimientos de Padrón","d":"Unos pican y otros no.","p":7.0},{"c":"Arroces y principales","n":"Arroz meloso de marisco","d":"Precio por persona, mínimo 2. Alérgenos: crustáceos, moluscos, pescado.","p":16.5,"x":true,"f":"/media/Arroz_meloso_de_marisco.jpg"},{"c":"Arroces y principales","n":"Lechazo asado","d":"Cuarto de lechazo de Castilla y León al horno de leña, con ensalada.","p":28.0,"x":true},{"c":"Arroces y principales","n":"Entrecot a la brasa","d":"300 g, con patatas y pimientos asados.","p":22.5,"f":"/media/Entrecot_a_la_brasa.jpg"},{"c":"Arroces y principales","n":"Bacalao al pil-pil","d":"Lomo de bacalao confitado en aceite de oliva. Alérgenos: pescado.","p":18.5},{"c":"Arroces y principales","n":"Pollo de corral al ajillo","d":"Con patatas panaderas.","p":13.5},{"c":"Bocadillos y sándwiches","n":"Sándwich de la aldea","d":"Pan de cristal, jamón, queso, huevo y tomate. Alérgenos: gluten, leche, huevo.","p":8.5,"f":"/media/sandwich_de_la_aldea_3_copia.jpg"},{"c":"Bocadillos y sándwiches","n":"Sándwich club","d":"Pollo, bacon, lechuga, tomate y mayonesa. Alérgenos: gluten, huevo.","p":8.9,"f":"/media/sandwich.jpg"},{"c":"Bocadillos y sándwiches","n":"Wraps crujientes de pollo","d":"Con salsa de yogur. Alérgenos: gluten, leche.","p":9.5,"f":"/media/wraps-crujientes.jpg"},{"c":"Bocadillos y sándwiches","n":"Fajita cherry y tres quesos","d":"Tomate cherry, mozzarella, cheddar y parmesano. Alérgenos: gluten, leche.","p":9.9,"f":"/media/fajita_cherry_y_tres_quesos_copia_2.jpg"},{"c":"Bocadillos y sándwiches","n":"Bocadillo de calamares","d":"Pan crujiente y calamares rebozados. Alérgenos: gluten, moluscos, huevo.","p":7.5},{"c":"Postres","n":"Tarta de queso con frutos rojos","d":"Cremosa, al horno. Alérgenos: gluten, leche, huevo.","p":6.0,"x":true,"f":"/media/Tarta_de_queso_con_frutos_rojos.jpg"},{"c":"Postres","n":"Torrija caramelizada","d":"Con helado de vainilla. Alérgenos: gluten, leche, huevo.","p":5.5,"f":"/media/Torrija_caramelizada.jpg"},{"c":"Postres","n":"Flan casero","d":"Con nata. Alérgenos: leche, huevo.","p":4.5},{"c":"Postres","n":"Arroz con leche","d":"Con canela. Alérgenos: leche.","p":4.5},{"c":"Bebidas","n":"Caña de cerveza","d":"Alérgenos: gluten.","p":2.2},{"c":"Bebidas","n":"Copa de vino D.O. Rueda o Ribera del Duero","d":"Verdejo o tinto roble. Alérgenos: sulfitos.","p":3.2},{"c":"Bebidas","n":"Vermut de grifo","d":"Con naranja y aceituna. Alérgenos: sulfitos.","p":2.8},{"c":"Bebidas","n":"Refresco","d":"Cola, naranja o limón.","p":2.5},{"c":"Bebidas","n":"Agua mineral","d":"50 cl.","p":2.0},{"c":"Bebidas","n":"Café solo o cortado","d":"Alérgenos (cortado): leche.","p":1.4}]};
+
+var $=function(id){return document.getElementById(id)};
+var ICONS={
+  "Desayunos":'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
+  "Menú del día":'<circle cx="12" cy="13" r="5.5"/><path d="M3 4v5a2 2 0 0 0 2 2v9M5 4v4M21 4c-2 1-2.5 4-2.5 7h2.5v9"/>',
+  "Raciones para compartir":'<ellipse cx="12" cy="14" rx="9" ry="4"/><circle cx="9" cy="12" r="1.6"/><circle cx="13" cy="11" r="1.6"/><circle cx="15.5" cy="13" r="1.6"/>',
+  "Arroces y principales":'<path d="M3 13h18a9 9 0 0 1-18 0zM8 9c0-1 1-1 1-3M12 9c0-1 1-1 1-3M16 9c0-1 1-1 1-3"/>',
+  "Bocadillos y sándwiches":'<path d="M3 12c0-3 4-5 9-5s9 2 9 5v2H3zM3 16h18"/>',
+  "Postres":'<path d="M6 11h12l-2 9H8zM12 11V7M9 7h6"/><circle cx="12" cy="5" r="1.2"/>',
+  "Bebidas":'<path d="M7 4h10l-1.5 16h-7zM7.5 9h9"/>'
+};
+var DEF_ICON='<circle cx="12" cy="12" r="8"/>';
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return Number(n).toFixed(2).replace(".",",")+" €"}
+function safeImg(u){u=String(u||"");return /^(https:\/\/|\/media\/|\/storage\/)/.test(u)?u:""}
+
+var cats=[],prods=[],cat="",cart={};
+// Grupos del menú (los botones de arriba). Cada categoría del panel cae en uno de ellos.
+var GRUPOS=["Desayunos","Comidas","Cenas","Postres y bebidas"];
+var GRUPO_CAT={"Desayunos":"Desayunos","Menú del día":"Comidas","Arroces y principales":"Comidas",
+  "Raciones para compartir":"Cenas","Bocadillos y sándwiches":"Cenas","Postres":"Postres y bebidas","Bebidas":"Postres y bebidas"};
+// Platos que van en otro grupo que su categoría
+var GRUPO_PLATO=[];
+function grupoDe(p){for(var i=0;i<GRUPO_PLATO.length;i++)if(GRUPO_PLATO[i][0].test(p.n))return GRUPO_PLATO[i][1];return GRUPO_CAT[p.c]||"Comidas"}
+
+function useLocal(){
+  cats=LOCAL.categorias.slice();
+  prods=LOCAL.productos.map(function(p,i){return{id:"l"+i,c:p.c,n:p.n,d:p.d,p:p.p,x:p.x,f:p.f}});
+}
+async function load(){
+  var C=window.HOY_CONFIG||{},U=(C.url||"").replace(/\/$/,""),K=C.key||"";
+  if(!U||!K){useLocal();return}
+  try{
+    var ctl=new AbortController();setTimeout(function(){ctl.abort()},6000);
+    var r=await fetch(U+"/rest/v1/catalogo_publico?negocio=eq."+NEGOCIO+"&select=id,categoria,cat_orden,nombre,descripcion,precio,foto,destacado,orden&order=cat_orden.asc,orden.asc",{headers:{apikey:K},signal:ctl.signal,cache:"no-store"});
+    if(!r.ok)throw 0;
+    var a=await r.json();if(!a.length)throw 0;
+    cats=[];prods=a.map(function(p){if(cats.indexOf(p.categoria)<0)cats.push(p.categoria);return{id:p.id,c:p.categoria,n:p.nombre,d:p.descripcion,p:Number(p.precio),x:p.destacado,f:p.foto}});
+  }catch(e){useLocal()}
+}
+
+function visible(p){return !SOLO_CON_FOTO||!!safeImg(p.f)}
+function gruposVisibles(){return GRUPOS.filter(function(g){return prods.some(function(p){return grupoDe(p)===g&&visible(p)})})}
+function chips(){
+  var h=gruposVisibles().map(function(c){return '<button class="chip" type="button" data-c="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>'}).join("");
+  $("chips").innerHTML=h;
+}
+function render(){
+  var q=$("q").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  var out="",total=0;
+  GRUPOS.forEach(function(c){
+    if(cat&&c!==cat)return;
+    var list=prods.filter(function(p){
+      if(grupoDe(p)!==c||!visible(p))return false;
+      if(!q)return true;
+      return (p.n+" "+(p.d||"")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").indexOf(q)>=0;
+    });
+    if(!list.length)return;
+    total+=list.length;
+    out+='<h3 class="cat-title">'+esc(c)+'</h3><div class="dishes">';
+    list.forEach(function(p){
+      var img=safeImg(p.f);
+      var ph=img?'<img src="'+esc(img)+'" alt="'+esc(p.n)+'" loading="lazy">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[p.c]||DEF_ICON)+'</svg>';
+      out+='<article class="dish"><div class="ph" data-c="'+esc(p.c)+'">'+ph+'</div><div class="body">'+(p.x?'<span class="star">★ Recomendado</span>':'')+'<h4>'+esc(p.n)+'</h4><p>'+esc(p.d)+'</p><div class="row"><span class="price">'+money(p.p)+'</span><button class="add" type="button" data-id="'+esc(p.id)+'">Añadir</button></div></div></article>';
+    });
+    out+='</div>';
+  });
+  $("carta").innerHTML=total?out:'<p class="empty">No encontramos platos con esa búsqueda.</p>';
+}
+
+function cartTotal(){var t=0,n=0;Object.keys(cart).forEach(function(k){t+=cart[k].p*cart[k].q;n+=cart[k].q});return{t:t,n:n}}
+function paintCart(){
+  var s=cartTotal();
+  $("cartBtn").hidden=s.n===0;$("cartN").textContent=s.n;$("cartT").textContent=money(s.t);$("dTotal").textContent=money(s.t);
+  var h=Object.keys(cart).map(function(k){var it=cart[k];return '<div class="it"><div class="nm">'+esc(it.n)+'<small>'+money(it.p)+' c/u</small></div><div class="qty"><button type="button" data-m="'+esc(k)+'" aria-label="Quitar uno">−</button><span>'+it.q+'</span><button type="button" data-p="'+esc(k)+'" aria-label="Añadir uno">+</button></div></div>'}).join("");
+  $("items").innerHTML=h||'<p class="empty">Tu pedido está vacío.</p>';
+}
+function add(id){var p=prods.find(function(x){return String(x.id)===String(id)});if(!p)return;if(!cart[id])cart[id]={n:p.n,p:p.p,q:0};cart[id].q++;paintCart()}
+function openD(o){$("drawer").classList.toggle("open",o);document.body.style.overflow=o?"hidden":""}
+// Enlace que crea el evento en Google Calendar (hora de Madrid, 2 horas)
+function calLink(titulo,fecha,hora,detalles,lugar){
+  var f=String(fecha||"").replace(/-/g,""),h=String(hora||"00:00").slice(0,5).split(":");
+  if(f.length!==8)return "";
+  var d=new Date(Date.UTC(+f.slice(0,4),+f.slice(4,6)-1,+f.slice(6,8),+h[0]||0,+h[1]||0));
+  function fmt(x){return x.toISOString().slice(0,19).replace(/[-:]/g,"")}
+  var fin=new Date(d.getTime()+120*60000);
+  function enc(x){return encodeURIComponent(x).replace(/[()]/g,function(c){return c==="("?"%28":"%29"})}
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+enc(titulo)+"&dates="+fmt(d)+"/"+fmt(fin)+"&ctz=Europe/Madrid&details="+enc(detalles||"")+"&location="+enc(lugar||"");
+}
+// Reseñas: con el Place ID del negocio en Google, el botón abre directo la ventana de «Escribir una reseña»
+var GOOGLE_PLACE_ID="";
+if(GOOGLE_PLACE_ID&&$("resena"))$("resena").href="https://search.google.com/local/writereview?placeid="+encodeURIComponent(GOOGLE_PLACE_ID);
+function wa(text){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text),"_blank","noopener")}
+
+// Si una foto aún no está subida, se muestra el icono de su categoría
+document.addEventListener("error",function(e){
+  var im=e.target,box=im&&im.parentNode;
+  if(!im||im.tagName!=="IMG"||!box||!box.classList||!box.classList.contains("ph"))return;
+  if(SOLO_CON_FOTO){
+    var card=box.closest(".dish"),grid=card&&card.parentNode;
+    if(card)card.remove();
+    if(grid&&!grid.querySelector(".dish")){var t=grid.previousElementSibling;if(t&&t.classList.contains("cat-title"))t.remove();grid.remove()}
+    return;
+  }
+  box.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[box.getAttribute("data-c")]||DEF_ICON)+'</svg>';
+},true);
+$("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var c=b.getAttribute("data-c");cat=(cat===c)?"":c;chips();render();if($("carta").getBoundingClientRect().top<0)$("menu").scrollIntoView({behavior:"smooth"})});
+$("q").addEventListener("input",render);
+$("carta").addEventListener("click",function(e){var b=e.target.closest(".add");if(!b)return;add(b.getAttribute("data-id"));b.textContent="✓ Añadido";setTimeout(function(){b.textContent="Añadir"},900)});
+$("cartBtn").addEventListener("click",function(){openD(true)});
+$("drawer").addEventListener("click",function(e){
+  if(e.target.closest("[data-close]")){openD(false);return}
+  var m=e.target.closest("[data-m]"),p=e.target.closest("[data-p]");
+  if(p){cart[p.getAttribute("data-p")].q++;paintCart()}
+  if(m){var k=m.getAttribute("data-m");cart[k].q--;if(cart[k].q<=0)delete cart[k];paintCart();if(!cartTotal().n)openD(false)}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")openD(false)});
+$("p-modo").addEventListener("change",function(){$("p-dir-box").hidden=this.value!=="Delivery";$("p-dir").required=this.value==="Delivery"});
+$("pedido").addEventListener("submit",function(e){
+  e.preventDefault();var s=cartTotal();if(!s.n)return;
+  var lines=Object.keys(cart).map(function(k){var it=cart[k];return "• "+it.q+" × "+it.n+" — "+money(it.p*it.q)});
+  var t="[DEMO] Pedido para La Encina\n\n"+lines.join("\n")+"\n\nTotal: "+money(s.t)+"\nEntrega: "+$("p-modo").selectedOptions[0].text+"\nNombre: "+$("p-nombre").value.trim();
+  if($("p-modo").value==="Delivery")t+="\nDirección: "+$("p-dir").value.trim();
+  t+="\nTeléfono: "+$("p-tel").value.trim();
+  if($("p-nota").value.trim())t+="\nNota: "+$("p-nota").value.trim();
+  wa(t);
+  /* El pedido queda guardado en el panel del restaurante */
+  var C=window.HOY_CONFIG||{},ok=$("p-ok");
+  if(!C.url||!C.key)return;
+  ok.style.color="#86e0a0";ok.textContent="Guardando el pedido…";
+  var items=Object.keys(cart).map(function(k){return{id:k,q:cart[k].q}});
+  fetch(C.url.replace(/\/$/,"")+"/rest/v1/rpc/crear_pedido",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:C.key},
+    body:JSON.stringify({p_slug:NEGOCIO,p_nombre:$("p-nombre").value,p_telefono:$("p-tel").value,p_entrega:$("p-modo").value,p_direccion:$("p-dir").value||null,p_nota:$("p-nota").value||null,p_items:items})})
+  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+  .then(function(x){if(x.ok){ok.textContent="✅ Pedido guardado en el panel del restaurante. Termina de enviarlo por WhatsApp."}else{ok.style.color="#ff9a8a";ok.textContent="⚠️ "+((x.j&&x.j.message)||"No se pudo guardar; envíalo por WhatsApp.")}})
+  .catch(function(){ok.style.color="#ff9a8a";ok.textContent="⚠️ No se pudo guardar; envíalo por WhatsApp."});
+});
+$("reserva").addEventListener("submit",function(e){
+  e.preventDefault();
+  var pers=$("r-pers").value,masDe8=pers==="9",nota=$("r-nota").value.trim();
+  var t="[DEMO] Reserva en La Encina\n\nNombre: "+$("r-nombre").value.trim()+"\nTeléfono: "+$("r-tel").value.trim()+"\nFecha: "+$("r-fecha").value+"\nHora: "+$("r-hora").value+"\nPersonas: "+(masDe8?"más de 8":pers);
+  if(nota)t+="\nComentario: "+nota;
+  t+="\n\n📅 Agendar en Google Calendar:\n"+calLink("Reserva: "+$("r-nombre").value.trim()+" ("+(masDe8?"más de 8":pers)+" pers.)",$("r-fecha").value,$("r-hora").value,"La Encina\nTeléfono: "+$("r-tel").value.trim()+(nota?"\nComentario: "+nota:""),"La Encina, Calle de Ejemplo 12, Valladolid");
+  wa(t);
+  var C=window.HOY_CONFIG||{},ok=$("r-ok");
+  if(!C.url||!C.key)return;
+  ok.style.color="#86e0a0";ok.textContent="Guardando en la agenda…";
+  fetch(C.url.replace(/\/$/,"")+"/rest/v1/rpc/crear_reserva",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:C.key},
+    body:JSON.stringify({p_slug:NEGOCIO,p_nombre:$("r-nombre").value,p_telefono:$("r-tel").value,p_fecha:$("r-fecha").value,p_hora:$("r-hora").value,p_personas:masDe8?9:parseInt(pers,10),p_notas:(masDe8?"Grupo de más de 8. ":"")+nota||null})})
+  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+  .then(function(x){if(x.ok){ok.textContent="✅ Reserva guardada en la agenda. Termina de enviarla por WhatsApp."}else{ok.style.color="#ff9a8a";ok.textContent="⚠️ "+((x.j&&x.j.message)||"No se pudo guardar en la agenda; envíala por WhatsApp.")}})
+  .catch(function(){ok.style.color="#ff9a8a";ok.textContent="⚠️ No se pudo guardar en la agenda; envíala por WhatsApp."});
+});
+(function(){var d=new Date();$("r-fecha").min=d.toISOString().slice(0,10)})();
+$("toggle").addEventListener("click",function(){var o=$("nav").classList.toggle("open");this.setAttribute("aria-expanded",o)});
+$("links").addEventListener("click",function(){$("nav").classList.remove("open")});
+
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12}):null;
+document.querySelectorAll(".rv").forEach(function(el){io?io.observe(el):el.classList.add("in")});
+
+load().then(function(){chips();render();paintCart()});
+})();
+</script>
+<script>
+window.MC_ASISTENTE = {
+  slug: "demo-es", nombre: "La Encina", titulo: "Asistente de La Encina",
+  saludo: "¡Hola! 👋 Soy el asistente de La Encina (taberna de ejemplo). Pregúntame por la carta, alérgenos, el menú del día, horarios o reservas.",
+  sugerencias: ["¿Qué lleva el menú del día?", "¿Qué platos hay sin gluten?", "¿Cuánto cuesta el lechazo?", "¿Abrís el domingo por la noche?"],
+  whatsapp: function (t) { return "https://wa.me/" + "34668580249?text=" + encodeURIComponent("[DEMO] La Encina: " + t); }
+};
+</script>
+<script>
+/* Cuenta una visita por sesión para el «Resumen» del panel */
+(function(){try{if(sessionStorage.getItem("mc_visita_demo_es"))return;sessionStorage.setItem("mc_visita_demo_es","1")}catch(e){}
+var C=window.HOY_CONFIG||{};if(!C.url||!C.key)return;
+fetch(C.url.replace(/\/$/,"")+"/rest/v1/rpc/registrar_visita",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:C.key},body:JSON.stringify({p_slug:"demo-es"})}).catch(function(){});})();
+</script>
+<script src="/asistente/asistente.js" defer></script>
+<script>
+/* Mapa de Google: se carga solo cuando el visitante lo pide (la página sigue rápida) */
+(function(){var b=document.getElementById("mapa");if(!b)return;b.addEventListener("click",function(){
+  var f=document.createElement("iframe");f.src="https://www.google.com/maps?q=Plaza+Mayor%2C+Valladolid&z=16&output=embed";f.title="Mapa de ubicación";f.loading="lazy";f.referrerPolicy="no-referrer-when-downgrade";f.allowFullscreen=true;
+  b.replaceChildren(f);b.style.cursor="default";b.setAttribute("aria-label","Mapa de Google");},{once:true});})();
+</script>
+</body>
+</html>

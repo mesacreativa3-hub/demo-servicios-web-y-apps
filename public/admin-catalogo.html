@@ -122,7 +122,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
     <label class="l" for="e-desc">Descripción</label>
     <textarea id="e-desc" maxlength="400"></textarea>
     <div class="two">
-      <div><label class="l" for="e-precio">Precio ($)</label><input type="text" id="e-precio" inputmode="decimal" autocomplete="off" required></div>
+      <div><label class="l" for="e-precio" id="e-precio-l">Precio ($)</label><input type="text" id="e-precio" inputmode="decimal" autocomplete="off" required></div>
       <div><label class="l" for="e-cat">Categoría</label><select id="e-cat"></select></div>
     </div>
     <p class="msg" id="m-edit" role="status"></p>
@@ -166,7 +166,9 @@ function fail(e,box){
   if(e.message==="login"){view("login");msg("m-login","Tu sesión venció. Vuelve a entrar.","err")}
   else msg(box||"m-panel",e.message,"err");
 }
-function money(n){return Number(n).toFixed(2)}
+function eur(){return !!(neg&&neg.moneda==="EUR")}
+function money(n){var v=Number(n).toFixed(2);return eur()?v.replace(".",","):v}
+function simb(v){return eur()?v+" €":"$"+v}
 function safeImg(u){u=String(u||"");return /^(https:\/\/|\/media\/)/.test(u)?u:""}
 
 function toJpeg(file){return new Promise(function(res,rej){
@@ -181,8 +183,8 @@ function toJpeg(file){return new Promise(function(res,rej){
 })}
 
 async function loadNegocios(){
-  var a=await call("/rest/v1/negocio_usuarios?select=negocios(id,slug,nombre,web)",{cache:"no-store"});
-  negocios=(a||[]).map(function(x){return x.negocios}).filter(function(n){return n&&n.slug!=="mesa-creativa"});
+  var a=await call("/rest/v1/negocio_usuarios?select=negocios(id,slug,nombre,web,moneda)",{cache:"no-store"});
+  negocios=(a||[]).map(function(x){return x.negocios}).filter(function(n){return n&&!/^mesa-creativa/.test(n.slug)});
   if(!negocios.length)throw new Error("Tu usuario todavía no tiene un negocio asignado. Escríbele a Mesa Creativa.");
   $("sel").innerHTML=negocios.map(function(n,i){return '<option value="'+i+'">'+esc(n.nombre)+'</option>'}).join("");
   $("sel-box").hidden=negocios.length<2;
@@ -190,6 +192,7 @@ async function loadNegocios(){
 }
 async function loadCatalogo(){
   $("titulo").textContent=neg.nombre;
+  $("e-precio-l").textContent=eur()?"Precio (€)":"Precio ($)";
   var w=$("ver-web");w.hidden=!neg.web;if(neg.web)w.href=neg.web;
   cats=await call("/rest/v1/categorias?negocio_id=eq."+neg.id+"&select=id,nombre,orden&order=orden.asc",{cache:"no-store"});
   prods=await call("/rest/v1/productos?negocio_id=eq."+neg.id+"&select=id,categoria_id,nombre,descripcion,precio,foto,destacado,disponible,orden&order=orden.asc",{cache:"no-store"});
@@ -234,7 +237,7 @@ $("lista").addEventListener("change",async function(e){
   if(!e.target.classList.contains("price"))return;
   var id=e.target.closest(".prod").getAttribute("data-id"),p=byId(id),v=parseFloat(String(e.target.value).replace(",","."));
   if(!(v>=0)){e.target.value=money(p.precio);msg("m-panel","Escribe un precio válido.","err");return}
-  try{await patch(id,{precio:v});p.precio=v;e.target.value=money(v);msg("m-panel","✅ Precio de «"+p.nombre+"» actualizado a $"+money(v),"ok")}
+  try{await patch(id,{precio:v});p.precio=v;e.target.value=money(v);msg("m-panel","✅ Precio de «"+p.nombre+"» actualizado a "+simb(money(v)),"ok")}
   catch(err){fail(err)}
 });
 $("q").addEventListener("input",render);

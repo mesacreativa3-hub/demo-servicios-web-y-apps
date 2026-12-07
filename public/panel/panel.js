@@ -35,22 +35,27 @@
     else P.msg(box || "m-panel", e.message, "err");
   };
   P.hoyISO = function () { var d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 10); };
-  P.money = function (n) { return "$" + Number(n || 0).toFixed(2); };
+  P.money = function (n) {
+    var v = Number(n || 0).toFixed(2);
+    return (P.neg && P.neg.moneda === "EUR") ? v.replace(".", ",") + " €" : "$" + v;
+  };
   P.telWa = function (t) {
     var d = String(t || "").replace(/[^0-9+]/g, "");
     if (d.charAt(0) === "+") return d.slice(1);
     d = d.replace(/\D/g, "");
     if (d.length === 11 && d.charAt(0) === "0") return "58" + d.slice(1);
     if (d.length === 10 && d.charAt(0) === "4") return "58" + d;
+    if (d.length === 9 && /^[6789]/.test(d)) return "34" + d;                 // 6xx… → 346xx… (España)
+    if (d.length === 11 && d.slice(0, 2) === "34") return d;
     return d;
   };
   P.wa = function (tel, texto) { return "https://wa.me/" + P.telWa(tel) + "?text=" + encodeURIComponent(texto); };
 
   async function cargarNegocios(opts) {
-    var a = await P.call("/rest/v1/negocio_usuarios?select=negocios(id,slug,nombre,web,info,asistente)", { cache: "no-store" });
+    var a = await P.call("/rest/v1/negocio_usuarios?select=negocios(id,slug,nombre,web,info,asistente,moneda)", { cache: "no-store" });
     P.negocios = (a || []).map(function (x) { return x.negocios; }).filter(Boolean)
-      .filter(function (n) { return !opts.excluir || opts.excluir.indexOf(n.slug) < 0; })
-      .sort(function (x, y) { return (x.slug === "mesa-creativa") - (y.slug === "mesa-creativa"); });
+      .filter(function (n) { return !opts.excluir || (opts.excluir.indexOf(n.slug) < 0 && !(opts.excluir.indexOf("mesa-creativa") >= 0 && /^mesa-creativa/.test(n.slug))); })
+      .sort(function (x, y) { return /^mesa-creativa/.test(x.slug) - /^mesa-creativa/.test(y.slug); });
     if (!P.negocios.length) throw new Error("Tu usuario todavía no tiene un negocio asignado. Escríbele a Mesa Creativa.");
     $("sel").innerHTML = P.negocios.map(function (n, i) { return '<option value="' + i + '">' + P.esc(n.nombre) + "</option>"; }).join("");
     $("sel-box").hidden = P.negocios.length < 2;

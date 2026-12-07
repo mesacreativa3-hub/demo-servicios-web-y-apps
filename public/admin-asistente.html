@@ -72,6 +72,7 @@
 "use strict";
 var P=window.Panel,$=P.$,neg=null;
 var PLANTILLA="Horario: lunes a sábado de __ a __; domingo de __ a __.\nDirección: __ (punto de referencia: __).\nDelivery: sí/no. Zonas: __. Costo del envío: __.\nPara llevar: pide por WhatsApp y retira sin esperar.\nFormas de pago: efectivo en dólares, pago móvil, punto de venta, Zelle…\nReservas: con el formulario de la web; grupos de más de __ personas, escribir por WhatsApp.\nPromociones de esta semana: __.\nPreguntas frecuentes:\n- ¿Tienen opciones vegetarianas? __\n- ¿Tienen estacionamiento? __";
+var PLANTILLA_ES="Horario: lunes a sábado de __ a __; domingo de __ a __. Cocina: de __ a __ y de __ a __.\nDirección: __ (cerca de __).\nMenú del día: de lunes a viernes al mediodía, __ €: __.\nPara llevar: pide en la web o por WhatsApp y recoge sin esperar.\nEnvío a domicilio: sí/no. Zona: __. Coste: __ € (gratis desde __ €).\nFormas de pago: tarjeta, efectivo, Bizum…\nReservas: con el formulario de la web; grupos de más de __ personas, por WhatsApp.\nAlérgenos: la carta indica los 14 alérgenos. Opciones sin gluten: __. Opciones vegetarianas: __.\nTerraza: sí/no. Aparcamiento: __. Admitimos mascotas: sí/no.";
 function contar(){$("cont").textContent=$("info").value.length+" / 6000"}
 async function cargar(n){
   neg=n;
@@ -82,7 +83,7 @@ async function cargar(n){
 $("info").addEventListener("input",contar);
 $("b-plantilla").addEventListener("click",function(){
   if($("info").value.trim()&&!confirm("¿Añadir la plantilla al final de tu texto?"))return;
-  $("info").value=($("info").value.trim()?$("info").value.trim()+"\n\n":"")+PLANTILLA;contar();$("info").focus();
+  $("info").value=($("info").value.trim()?$("info").value.trim()+"\n\n":"")+(neg&&neg.moneda==="EUR"?PLANTILLA_ES:PLANTILLA);contar();$("info").focus();
 });
 $("f-info").addEventListener("submit",async function(e){
   e.preventDefault();$("b-save").disabled=true;P.msg("m-info","Guardando…");
