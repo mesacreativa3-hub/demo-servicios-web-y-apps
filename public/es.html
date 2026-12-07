@@ -291,6 +291,18 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 .prueba li{display:flex;gap:12px;color:var(--cream-dim)}.prueba li b{color:var(--cream);font-weight:500}
 .prueba .n{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;color:#17140c;background:linear-gradient(120deg,var(--gold),var(--copper));font-weight:700}
 .otro-pais{font-size:.78rem;color:var(--cream-dim)}.otro-pais a{color:var(--gold)}
+
+.feat li.ver{display:block;margin-top:2px}
+.ver-det{background:none;border:0;padding:0;font:inherit;font-size:.86rem;color:var(--gold);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ver-det:hover{color:var(--cream)}
+.det{border:1px solid rgba(201,162,39,.4);border-radius:20px;background:#14120f;color:var(--cream);padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
+.det::backdrop{background:rgba(0,0,0,.7)}
+.det-in{padding:28px 26px 24px;overflow:auto;max-height:calc(100vh - 40px)}
+.det h3{margin:0 40px 4px 0;font-family:var(--serif);font-size:1.6rem;font-weight:400}
+.det .det-p{margin:0 0 18px;color:var(--gold);font-size:.95rem}
+.det .feat{margin:0 0 16px}
+.det .det-ideal{font-size:.9rem;color:var(--cream-dim);margin:0 0 20px}
+.det-x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--cream);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px}
 </style>
 </head>
 <body>
@@ -412,17 +424,13 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
       <div class="card pack rv">
         <span class="tag">Landing Hostelería</span>
         <div class="amount">290 €<span class="iva">+IVA</span></div>
-        <p class="sub">Pago único · para estar en Google y en el móvil</p>
+        <p class="sub">Pago único · tu web con dominio propio</p>
         <ul class="feat">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Página de una sola vista con tu logo y colores</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Hasta 5 platos o servicios destacados</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Fotos optimizadas para el móvil</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Botones de WhatsApp y llamar</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Asistente con IA 24/7</b> que responde por ti <em class="nuevo">Nuevo</em></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Horario, Google Maps y enlaces a tus redes</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Código QR listo para imprimir</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Textos legales (RGPD y cookies)</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Publicada en enlace gratuito · 1 ronda de ajustes</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Web de una página con tu logo y colores</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Asistente con IA 24/7</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>WhatsApp, llamar y <b>Google Maps</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Dominio .es o .com</b> el primer año</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="landing">Ver todo lo que incluye →</button></li>
         </ul>
         <a class="btn btn-ghost" href="#" data-wa data-plan="Landing Hostelería">La quiero</a>
       </div>
@@ -432,14 +440,10 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
         <p class="sub">Pago único · nosotros actualizamos tu carta</p>
         <ul class="feat">
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo de la Landing</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Carta digital de hasta 30 platos con precios</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Los 14 alérgenos</b> en cada plato <em class="nuevo">Nuevo</em></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Buscador y carta por grupos (desayunos, comidas, cenas…)</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Botón «Pedir por WhatsApp» con el total calculado</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Reservas por WhatsApp</b> con enlace a Google Calendar <em class="nuevo">Nuevo</em></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Asistente con IA que conoce tu carta y tus precios</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Dominio .es o .com el primer año</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>2 rondas de ajustes</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Carta de hasta 30 platos con <b>alérgenos</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Pedidos por WhatsApp con el total</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Reservas por WhatsApp con un enlace para guardarlas en tu <b>Google Calendar</b> con comensales y platos encargados</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="carta">Ver todo lo que incluye →</button></li>
         </ul>
         <a class="btn btn-ghost" href="#" data-wa data-plan="Web Carta + Reservas">La quiero</a>
       </div>
@@ -448,16 +452,11 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
         <div class="amount">890 €<span class="iva">+IVA</span></div>
         <p class="sub">+ 29 €/mes · tú cambias precios y fotos</p>
         <ul class="feat">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo de la Web Carta + Reservas</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Panel privado:</b> cambias tú precios, platos y <b>fotos</b> desde el móvil</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Hasta 50 platos <em class="nuevo">Nuevo</em></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Agenda de reservas</b> en tu panel: confirmas con un toque <em class="nuevo">Nuevo</em></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Pedidos en tu panel</b> con el total y su estado <em class="nuevo">Nuevo</em></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tú decides qué sabe tu asistente IA:</b> horario, menú del día, promociones <em class="nuevo">Nuevo</em></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Resumen del mes:</b> visitas, preguntas a la IA, pedidos y reservas <em class="nuevo">Nuevo</em></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Ficha de Google y QR para conseguir reseñas</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Correo con tu dominio (reservas@turestaurante.es)</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>La cuota cubre servidor, panel, respaldos y soporte por WhatsApp</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo de Web Carta + Reservas</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cambias tú</b> precios, platos y fotos desde el móvil</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Agenda de reservas y pedidos en tu panel</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Dominio y correo</b> propios</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="auto">Ver todo lo que incluye →</button></li>
         </ul>
         <a class="btn btn-primary" href="#" data-wa data-plan="Carta Autogestionable">La quiero</a>
         <a class="adm" href="/admin-hoy.html" rel="nofollow">Administrar →</a>
@@ -467,14 +466,11 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
         <div class="amount"><span class="desde">Desde</span>1.490 €<span class="iva">+IVA</span></div>
         <p class="sub">Presupuesto según alcance · + 49 €/mes</p>
         <ul class="feat">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo del Carta Autogestionable</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Carta sin límite de platos</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Varias secciones: inicio, nosotros, eventos, galería y contacto</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Carta en español e inglés</b> para clientes extranjeros <em class="nuevo">Nuevo</em></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Menús de grupo y eventos con formulario</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Analítica avanzada y SEO local en Google</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>1 hora de cambios al mes</b> hechos por nosotros</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>30 días de soporte prioritario tras la entrega</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo de la Carta Autogestionable</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Carta sin límite, en <b>español e inglés</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Varias secciones: nosotros, eventos, galería</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>1 hora de cambios</b> al mes hechos por nosotros</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="pro">Ver todo lo que incluye →</button></li>
         </ul>
         <a class="btn btn-ghost btn-gold-outline" href="#" data-wa data-plan="Web Pro a Medida">Pedir presupuesto</a>
         <a class="adm" href="/demo-es.html">Ver una web de ejemplo →</a>
@@ -484,10 +480,10 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
     <div class="card rv" style="margin-top:40px">
       <h3>Servicios adicionales</h3>
       <ul class="feat" style="margin-top:16px">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Web + fotografía:</b> 15 % de descuento en cualquier pack de fotos si contratas tu web</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Web + fotografía:</b> los packs de fotos Profesional y Premium ya incluyen la web Carta Autogestionable; con los demás, 15 % de descuento</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Plan Cuidado:</b> 15 €/mes para Landing y Web Carta: mantenimiento, respaldo y 1 cambio pequeño al mes</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cambios puntuales:</b> desde 15 € (precios, textos o fotos)</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Dominio propio:</b> desde 15 € al año a partir del segundo año</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Renovación del dominio:</b> desde 15 € al año a partir del segundo año (el primero va incluido en todos los planes)</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Carta en otro idioma:</b> 90 € por idioma</span></li>
       </ul>
     </div>
@@ -586,55 +582,61 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
     <p class="eyebrow rv">Fotografía y vídeo gastronómico</p>
     <h2 class="rv">Fotos que venden tus platos</h2>
 
-    <div class="packs">
+    <div class="packs p4">
+      <div class="card pack rv">
+        <span class="tag">Pack Básico</span>
+        <div class="amount">290 €<span class="iva">+IVA</span></div>
+        <p class="sub">Para estrenar tu carta con buenas fotos</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>6 fotos</b> profesionales de tus platos</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Edición y retoque</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Listas para tu carta, Google y redes</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="fbasico">Ver todo lo que incluye →</button></li>
+        </ul>
+        <a class="btn btn-ghost" href="#" data-wa data-plan="Pack Básico de fotografía">Lo quiero</a>
+      </div>
       <div class="card pack rv">
         <span class="tag">Pack Esencial</span>
         <div class="amount">390 €<span class="iva">+IVA</span></div>
+        <p class="sub">Fotos para carta, Google y redes</p>
         <ul class="feat">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Hasta 8 fotografías profesionales</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Edición y retoque</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Vídeo promocional de hasta 30 segundos</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>1 pieza publicitaria lista para Instagram/Facebook Ads</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Entrega en alta resolución optimizada para redes</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Duración aproximada de la sesión: 1,5 horas</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>10 fotos</b> profesionales</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Fotos del local para tu ficha de <b>Google Maps</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>1 pieza para Instagram / Facebook Ads</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="fesencial">Ver todo lo que incluye →</button></li>
         </ul>
-        <a class="btn btn-ghost" href="#" data-wa>Lo quiero</a>
+        <a class="btn btn-ghost" href="#" data-wa data-plan="Pack Esencial de fotografía">Lo quiero</a>
       </div>
-
       <div class="card pack featured rv">
         <span class="tag">★ Recomendado · Pack Profesional</span>
-        <div class="amount">690 €<span class="iva">+IVA</span></div>
+        <div class="amount">990 €<span class="iva">+IVA</span></div>
+        <p class="sub">Solo 100 € más que la web sola · + 29 €/mes</p>
         <ul class="feat">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>12 fotografías profesionales</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Vídeo promocional horizontal de 60–90 segundos</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Versión vertical (Reel / Historia)</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Diseño de portada para redes y carta</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Corrección de color</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Música libre de derechos acorde al estilo del local</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Entrega en alta resolución</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Duración aproximada de la sesión: 2,5 horas</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>20 fotos</b> + vídeo de 1 minuto</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Web Carta Autogestionable</b> incluida</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Asistente con IA 24/7</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>QR, Google Maps, dominio y correo</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="fpro">Ver todo lo que incluye →</button></li>
         </ul>
-        <a class="btn btn-primary" href="#" data-wa>Lo quiero</a>
+        <a class="btn btn-primary" href="#" data-wa data-plan="Pack Profesional (fotos + web)">Lo quiero</a>
+        <a class="adm" href="/demo-es.html">Ver la web de ejemplo →</a>
       </div>
-
       <div class="card pack rv">
         <span class="tag">★ Máxima producción · Pack Premium</span>
-        <div class="amount">1.190 €<span class="iva">+IVA</span></div>
+        <div class="amount">1.390 €<span class="iva">+IVA</span></div>
+        <p class="sub">Imagen completa de tu restaurante · + 29 €/mes</p>
         <ul class="feat">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>15 fotografías</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Vídeo promocional de hasta 2 minutos</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>3 Reels verticales</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Tomas de detalle y ambiente</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Diseño de portada para redes, carta y flyers</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Dos rondas de cambios</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Duración aproximada de la sesión: 4 horas</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>35 fotos</b> + vídeo de 1 minuto y 3 Reels</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Web autogestionable con las <b>fotos ya cargadas</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Asistente con IA 24/7</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Licencia de uso comercial</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="fpremium">Ver todo lo que incluye →</button></li>
         </ul>
-        <a class="btn btn-ghost btn-gold-outline" href="#" data-wa>Solicitar propuesta</a>
+        <a class="btn btn-ghost btn-gold-outline" href="#" data-wa data-plan="Pack Premium (fotos + web)">Solicitar propuesta</a>
       </div>
-
     </div>
 
-    <p class="note rv">Precios orientativos para el mercado español, sin IVA. Si contratas también tu web, 15 % de descuento en el pack de fotos. Ámbito: España. Todos los paquetes incluyen edición profesional y entrega digital de los archivos. El precio final se ajusta según volumen, complejidad y plazos.</p>
+    <p class="note rv">Precios orientativos para el mercado español, sin IVA. Los packs Profesional y Premium incluyen la web Carta Autogestionable (cuota de 29 €/mes por el panel, el servidor y los respaldos). Con el Básico o el Esencial, si contratas también tu web, 15 % de descuento en el pack de fotos. Ámbito: España. Todos los paquetes incluyen edición profesional y entrega digital de los archivos. El precio final se ajusta según volumen, complejidad y plazos.</p>
   </div>
 </section>
 
@@ -785,5 +787,16 @@ var C=window.HOY_CONFIG||{};if(!C.url||!C.key)return;
 fetch(C.url.replace(/\/$/,"")+"/rest/v1/rpc/registrar_visita",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:C.key},body:JSON.stringify({p_slug:"mesa-creativa-es"})}).catch(function(){});})();
 </script>
 <script src="/asistente/asistente.js" defer></script>
+<dialog class="det" id="det" aria-labelledby="det-t"><div class="det-in"><button class="det-x" type="button" aria-label="Cerrar">×</button><h3 id="det-t"></h3><p class="det-p" id="det-p"></p><ul class="feat" id="det-l"></ul><p class="det-ideal" id="det-ideal"></p><a class="btn btn-primary" id="det-wa" href="#" target="_blank" rel="noopener">Lo quiero</a></div></dialog>
+<script>
+(function(){var D={"landing": {"t": "Landing Hostelería", "p": "290 € +IVA", "i": ["Una sola página con tu logo, tus colores y hasta 6 fotos optimizadas para el móvil", "Hasta 5 platos o servicios destacados, horario y enlaces a tus redes", "Botones de WhatsApp y llamar", "<b>Google Maps</b> con botón «Cómo llegar»", "<b>Asistente con IA 24/7</b> que responde horarios, ubicación y preguntas frecuentes", "<b>Código QR</b> listo para imprimir en mesas, escaparate o flyers", "Textos legales: aviso legal, privacidad y cookies (RGPD)", "<b>Dominio .es o .com</b> incluido el primer año", "Entrega en 5 días laborables · 1 ronda de ajustes"], "ideal": "bares, cafeterías y negocios que empiezan.", "plan": "Landing Hostelería"}, "carta": {"t": "Web Carta + Reservas", "p": "590 € +IVA", "i": ["Carta digital de hasta 30 platos con foto, precio y descripción, por grupos: desayunos, comidas, cenas, postres y bebidas", "<b>Los 14 alérgenos</b> en cada plato, como exige la normativa europea", "Buscador de platos", "Pedidos: el cliente arma su pedido y te llega por WhatsApp con el total calculado", "<b>Reservas por WhatsApp</b> con un enlace para guardarlas en tu <b>Google Calendar</b>, con el número de comensales y los platos encargados", "Asistente con IA que conoce tu carta y tus precios", "<b>QR para las mesas</b> que abre la carta directamente", "<b>Google Maps</b> con «Cómo llegar» y botón para dejar <b>reseñas</b>", "<b>Dominio .es o .com</b> incluido el primer año", "Cambios de carta: desde 15 € cada uno, o Plan Cuidado de 15 €/mes con 1 cambio al mes", "Entrega en unas 2 semanas · 2 rondas de ajustes"], "ideal": "restaurantes que quieren carta, pedidos y reservas sin ocuparse de la web.", "plan": "Web Carta + Reservas"}, "auto": {"t": "Carta Autogestionable", "p": "890 € +IVA · + 29 €/mes", "i": ["Panel privado con tu clave: cambias precios, platos y fotos (con la cámara o desde la galería) y marcas platos agotados", "Hasta 50 platos", "<b>Novedades del día:</b> hasta 3 fotos, plato y postre del día", "<b>Agenda de reservas:</b> te llegan por WhatsApp con enlace a <b>Google Calendar</b> (comensales y platos) y confirmas al cliente con un toque", "Pedidos guardados con su total y su estado", "Asistente IA que configuras tú: horario, menú del día, promociones y alérgenos", "Resumen del mes: visitas, preguntas a la IA, pedidos y reservas", "<b>Alta en Google Maps</b> (tu ficha de Google) y <b>QR</b> para pedir reseñas", "<b>Dominio + correo propio</b> (ej.: reservas@turestaurante.es)", "La cuota cubre servidor, panel, respaldos de tus datos y soporte por WhatsApp", "Entrega en unas 2 semanas"], "ideal": "restaurantes que cambian la carta a menudo y quieren llevarlo todo desde el móvil.", "plan": "Carta Autogestionable"}, "pro": {"t": "Web Pro a Medida", "p": "Desde 1.490 € +IVA · + 49 €/mes", "i": ["Diseño a medida: inicio, nosotros, carta, eventos, galería y contacto", "Carta sin límite: cargamos hasta 100 platos; cada 50 más, 60 €, o los cargas tú gratis", "<b>Carta en español e inglés</b> para turistas; otros idiomas, 90 € cada uno", "Asistente IA que conoce tus servicios, menús de grupo y eventos", "Presupuestos de grupos y eventos por WhatsApp", "Reservas por WhatsApp con un enlace para guardarlas en tu <b>Google Calendar</b> con comensales y platos encargados", "Analítica avanzada y <b>SEO local</b> para salir en Google", "<b>Google Maps</b>, QR, dominio y correo incluidos", "1 hora de cambios al mes incluida en la cuota", "30 días de soporte prioritario tras la entrega", "Plazo y precio final según lo que necesites"], "ideal": "restaurantes con eventos, grupos o clientes extranjeros.", "plan": "Web Pro a Medida"}, "fbasico": {"t": "Pack Básico", "p": "290 € +IVA", "i": ["Sesión de 1 hora en tu local", "6 fotos editadas: luz, color y limpieza", "Alta resolución + versión optimizada para web y redes", "Entrega en 5 días", "Sin vídeo"], "ideal": "estrenar tu carta digital con buenas fotos.", "plan": "Pack Básico de fotografía"}, "fesencial": {"t": "Pack Esencial", "p": "390 € +IVA", "i": ["Sesión de 1,5 horas", "10 fotos: platos + salón, terraza o fachada para tu ficha de Google Maps", "1 anuncio diseñado para Instagram y Facebook", "Alta resolución · entrega en 5 días", "Sin vídeo"], "ideal": "mejorar tu ficha de Google y tus redes.", "plan": "Pack Esencial de fotografía"}, "fpro": {"t": "Pack Profesional", "p": "990 € +IVA · + 29 €/mes", "i": ["Sesión de 2,5 horas y 20 fotos", "Vídeo de 1 minuto horizontal + versión vertical para Reels", "Focus Stacking en 2 platos estrella", "Portada para redes y carta, corrección de color y música libre de derechos", "<b>Web Carta Autogestionable completa:</b> panel para cambiar fotos y precios, pedidos, asistente IA, QR, Google Maps, dominio y correo", "Reservas por WhatsApp con un enlace para guardarlas en tu <b>Google Calendar</b> con comensales y platos encargados", "Cuota de 29 €/mes: servidor, panel, respaldos y soporte"], "ideal": "renovar la imagen y estrenar web a la vez, por solo 100 € más que la web.", "plan": "Pack Profesional (fotos + web)"}, "fpremium": {"t": "Pack Premium", "p": "1.390 € +IVA · + 29 €/mes", "i": ["Media jornada (4 horas) y 35 fotos de platos, ambiente, equipo y detalle", "Vídeo de 1 minuto + 3 Reels verticales", "Retrato del chef o del equipo", "Portadas para redes, carta y flyers", "Licencia comercial para web, redes, carta y publicidad impresa", "2 rondas de cambios · entrega en 7 días", "<b>Web Carta Autogestionable</b> con todas las fotos cargadas, asistente IA, QR, Google Maps, dominio y correo", "Reservas por WhatsApp con un enlace para guardarlas en tu <b>Google Calendar</b> con comensales y platos encargados", "Cuota de 29 €/mes: servidor, panel, respaldos y soporte"], "ideal": "restaurantes que quieren toda su imagen y su web resueltas de una vez.", "plan": "Pack Premium (fotos + web)"}};
+var dlg=document.getElementById("det");if(!dlg||!dlg.showModal)return;var $=function(i){return document.getElementById(i)};
+var CK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+document.addEventListener("click",function(e){var b=e.target.closest(".ver-det");if(!b)return;var d=D[b.getAttribute("data-det")];if(!d)return;
+$("det-t").textContent=d.t;$("det-p").textContent=d.p;$("det-l").innerHTML=d.i.map(function(x){return "<li>"+CK+"<span>"+x+"</span></li>"}).join("");
+$("det-ideal").textContent="Ideal para: "+d.ideal;$("det-wa").href="https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent("Hola, vi la web de Mesa Creativa y me interesa el plan «"+d.plan+"» para mi negocio.");dlg.showModal();});
+dlg.querySelector(".det-x").addEventListener("click",function(){dlg.close()});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});})();
+</script>
 </body>
 </html>

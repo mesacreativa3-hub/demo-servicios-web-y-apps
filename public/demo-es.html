@@ -350,6 +350,7 @@ body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale
         <div><label for="r-hora">Hora</label><input id="r-hora" type="time" required min="13:00" max="23:00"></div>
       </div>
       <div><label for="r-pers">Personas</label><select id="r-pers"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9">Más de 8</option></select></div>
+      <div><label for="r-platos">Platos o encargo previo (opcional)</label><input id="r-platos" maxlength="160" placeholder="Ej.: 1 lechazo asado, arroz para 4…"></div>
       <div><label for="r-nota">Comentario (opcional)</label><input id="r-nota" maxlength="140" placeholder="Cumpleaños, trona, terraza, celíaco…"></div>
       <button class="btn btn-primary" type="submit" style="margin-top:6px">Reservar</button>
       <p id="r-ok" role="status" style="min-height:1.4em;margin:8px 0 0;font-size:.9rem;color:#86e0a0"></p>
@@ -543,16 +544,17 @@ $("pedido").addEventListener("submit",function(e){
 });
 $("reserva").addEventListener("submit",function(e){
   e.preventDefault();
-  var pers=$("r-pers").value,masDe8=pers==="9",nota=$("r-nota").value.trim();
-  var t="[DEMO] Reserva en La Encina\n\nNombre: "+$("r-nombre").value.trim()+"\nTeléfono: "+$("r-tel").value.trim()+"\nFecha: "+$("r-fecha").value+"\nHora: "+$("r-hora").value+"\nPersonas: "+(masDe8?"más de 8":pers);
+  var pers=$("r-pers").value,masDe8=pers==="9",nota=$("r-nota").value.trim(),platos=$("r-platos").value.trim(),comens=masDe8?"más de 8":pers;
+  var t="[DEMO] Reserva en La Encina\n\nNombre: "+$("r-nombre").value.trim()+"\nTeléfono: "+$("r-tel").value.trim()+"\nFecha: "+$("r-fecha").value+"\nHora: "+$("r-hora").value+"\nComensales: "+comens;
+  if(platos)t+="\nPlatos / encargo: "+platos;
   if(nota)t+="\nComentario: "+nota;
-  t+="\n\n📅 Agendar en Google Calendar:\n"+calLink("Reserva: "+$("r-nombre").value.trim()+" ("+(masDe8?"más de 8":pers)+" pers.)",$("r-fecha").value,$("r-hora").value,"La Encina\nTeléfono: "+$("r-tel").value.trim()+(nota?"\nComentario: "+nota:""),"La Encina, Calle de Ejemplo 12, Valladolid");
+  t+="\n\n📅 Agendar en Google Calendar:\n"+calLink("Reserva: "+$("r-nombre").value.trim()+" ("+(masDe8?"más de 8":pers)+" pers.)",$("r-fecha").value,$("r-hora").value,"La Encina\nCliente: "+$("r-nombre").value.trim()+"\nTeléfono: "+$("r-tel").value.trim()+"\nComensales: "+comens+(platos?"\nPlatos / encargo: "+platos:"")+(nota?"\nComentario: "+nota:""),"La Encina, Calle de Ejemplo 12, Valladolid");
   wa(t);
   var C=window.HOY_CONFIG||{},ok=$("r-ok");
   if(!C.url||!C.key)return;
   ok.style.color="#86e0a0";ok.textContent="Guardando en la agenda…";
   fetch(C.url.replace(/\/$/,"")+"/rest/v1/rpc/crear_reserva",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:C.key},
-    body:JSON.stringify({p_slug:NEGOCIO,p_nombre:$("r-nombre").value,p_telefono:$("r-tel").value,p_fecha:$("r-fecha").value,p_hora:$("r-hora").value,p_personas:masDe8?9:parseInt(pers,10),p_notas:(masDe8?"Grupo de más de 8. ":"")+nota||null})})
+    body:JSON.stringify({p_slug:NEGOCIO,p_nombre:$("r-nombre").value,p_telefono:$("r-tel").value,p_fecha:$("r-fecha").value,p_hora:$("r-hora").value,p_personas:masDe8?9:parseInt(pers,10),p_notas:((masDe8?"Grupo de más de 8. ":"")+(platos?"Encargo: "+platos+". ":"")+nota).trim()||null})})
   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
   .then(function(x){if(x.ok){ok.textContent="✅ Reserva guardada en la agenda. Termina de enviarla por WhatsApp."}else{ok.style.color="#ff9a8a";ok.textContent="⚠️ "+((x.j&&x.j.message)||"No se pudo guardar en la agenda; envíala por WhatsApp.")}})
   .catch(function(){ok.style.color="#ff9a8a";ok.textContent="⚠️ No se pudo guardar en la agenda; envíala por WhatsApp."});
