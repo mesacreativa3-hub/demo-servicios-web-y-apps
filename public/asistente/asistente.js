@@ -16,6 +16,17 @@
   if (!O.slug || !U) return;
 
   var nombre = O.nombre || "nuestro negocio";
+  // Textos de la interfaz; una web en otro idioma puede cambiarlos con MC_ASISTENTE.textos
+  var T = Object.assign({
+    boton: "Pregúntale a la IA", asistenteDe: "Asistente de ", sub: "Responde al momento · 24/7", cerrar: "Cerrar el asistente",
+    placeholder: "Escribe tu pregunta…", tuPregunta: "Tu pregunta", enviar: "Enviar",
+    pie: "Respuestas generadas con IA. Confirma precios y disponibilidad por WhatsApp.",
+    seguirWa: "💬 Seguir por WhatsApp", consulta: "Tengo una consulta: ", consultaSola: "Tengo una consulta.",
+    hola: "¡Hola! Soy el asistente de {n}. ¿En qué te ayudo?",
+    limite: "Hoy ya he respondido muchas preguntas. Escríbenos por WhatsApp y te atendemos enseguida.",
+    no_configurado: "El asistente se está activando. Mientras tanto, escríbenos por WhatsApp y te respondemos.",
+    defecto: "Ahora mismo no puedo responder. Escríbenos por WhatsApp y te atendemos."
+  }, O.textos || {});
   var SK = "mc_asistente_" + O.slug;
   var historial = [];
   try { historial = JSON.parse(sessionStorage.getItem(SK) || "[]") || []; } catch (e) { historial = []; }
@@ -71,21 +82,21 @@
   parpado.src = ROBOT_CERRADO; parpado.alt = ""; parpado.className = "mca-parpado"; parpado.decoding = "async";
   ico.appendChild(robot); ico.appendChild(parpado); ico.appendChild(el("span", "mca-dot"));
   btn.appendChild(ico);
-  btn.appendChild(document.createTextNode(O.textoBoton || "Pregúntale a la IA"));
+  btn.appendChild(document.createTextNode(O.textoBoton || T.boton));
 
   var panel = el("div", "mca-panel");
   panel.hidden = true;
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Asistente de " + nombre);
+  panel.setAttribute("aria-label", T.asistenteDe + nombre);
   var head = el("div", "mca-head");
   head.appendChild(el("div", "mca-av", "✦"));
   var ht = el("div");
-  ht.appendChild(el("b", null, O.titulo || "Asistente de " + nombre));
-  ht.appendChild(el("small", null, "Responde al momento · 24/7"));
+  ht.appendChild(el("b", null, O.titulo || T.asistenteDe + nombre));
+  ht.appendChild(el("small", null, T.sub));
   head.appendChild(ht);
   var x = el("button", "mca-x", "×");
   x.type = "button";
-  x.setAttribute("aria-label", "Cerrar el asistente");
+  x.setAttribute("aria-label", T.cerrar);
   head.appendChild(x);
   var log = el("div", "mca-log");
   log.setAttribute("aria-live", "polite");
@@ -94,14 +105,14 @@
   var inp = el("input");
   inp.type = "text";
   inp.maxLength = 500;
-  inp.placeholder = "Escribe tu pregunta…";
-  inp.setAttribute("aria-label", "Tu pregunta");
+  inp.placeholder = T.placeholder;
+  inp.setAttribute("aria-label", T.tuPregunta);
   inp.autocomplete = "off";
-  var send = el("button", null, "Enviar");
+  var send = el("button", null, T.enviar);
   send.type = "submit";
   form.appendChild(inp);
   form.appendChild(send);
-  var foot = el("div", "mca-foot", "Respuestas generadas con IA. Confirma precios y disponibilidad por WhatsApp.");
+  var foot = el("div", "mca-foot", T.pie);
   panel.appendChild(head);
   panel.appendChild(log);
   panel.appendChild(sug);
@@ -117,10 +128,10 @@
     if (conWa) {
       var ultima = "";
       for (var i = historial.length - 1; i >= 0; i--) { if (historial[i].rol === "u") { ultima = historial[i].t; break; } }
-      var href = waUrl(ultima ? "Tengo una consulta: " + ultima : "Tengo una consulta.");
+      var href = waUrl(ultima ? T.consulta + ultima : T.consultaSola);
       if (href) {
         m.appendChild(document.createElement("br"));
-        var a = el("a", "mca-wa", "💬 Seguir por WhatsApp");
+        var a = el("a", "mca-wa", T.seguirWa);
         a.href = href; a.target = "_blank"; a.rel = "noopener";
         m.appendChild(a);
       }
@@ -144,16 +155,12 @@
   }
   function inicio() {
     log.textContent = "";
-    burbuja("a", O.saludo || ("¡Hola! Soy el asistente de " + nombre + ". ¿En qué te ayudo?"));
+    burbuja("a", O.saludo || T.hola.replace("{n}", nombre));
     historial.forEach(function (h) { burbuja(h.rol, h.t); });
     pintarSugerencias();
   }
 
-  var FALLOS = {
-    limite: "Hoy ya he respondido muchas preguntas. Escríbenos por WhatsApp y te atendemos enseguida.",
-    no_configurado: "El asistente se está activando. Mientras tanto, escríbenos por WhatsApp y te respondemos.",
-    defecto: "Ahora mismo no puedo responder. Escríbenos por WhatsApp y te atendemos."
-  };
+  var FALLOS = { limite: T.limite, no_configurado: T.no_configurado, defecto: T.defecto };
 
   function preguntar(texto) {
     texto = String(texto || "").trim().slice(0, 500);
@@ -173,7 +180,7 @@
     fetch(U + "/functions/v1/asistente", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: K },
-      body: JSON.stringify({ slug: O.slug, mensaje: texto, historial: previo }),
+      body: JSON.stringify({ slug: O.slug, mensaje: texto, historial: previo, idioma: O.idioma || "es" }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.json(); }).then(function (j) {
       esp.remove();

@@ -195,6 +195,17 @@ body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale
 .hoy-item span{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .hoy-item p{margin:0;font-family:var(--serif);font-size:1.25rem;color:var(--cream)}
 </style>
+<script>
+/* Idioma de la web: ?lang=en|es (se recuerda en este navegador). El restaurante recibe siempre los pedidos y reservas en español. */
+window.LANG=(function(){var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="es"){try{localStorage.setItem("mc_lang_encina",q)}catch(e){}return q}try{return localStorage.getItem("mc_lang_encina")==="en"?"en":"es"}catch(e){return "es"}})();
+if(window.LANG==="en")document.documentElement.lang="en";
+</script>
+<style>
+.lang{display:inline-flex;border:1px solid rgba(201,162,39,.45);border-radius:99px;overflow:hidden;margin-left:14px;flex:none}
+.lang a{padding:6px 11px;font-size:.72rem;letter-spacing:.12em;text-decoration:none;color:var(--cream-dim)}
+.lang a[aria-current]{background:var(--gold);color:#17140c;font-weight:700}
+@media(max-width:899px){.lang{margin-left:auto;margin-right:10px}}
+</style>
 </head>
 <body>
 
@@ -209,6 +220,7 @@ body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale
     <nav class="nav-links" id="links" aria-label="Secciones">
       <a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#menu">Carta</a><a href="#hoy">Hoy</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
     </nav>
+    <span class="lang" role="group" aria-label="Idioma / Language"><a href="?lang=es" id="l-es">ES</a><a href="?lang=en" id="l-en">EN</a></span>
     <button class="nav-toggle" id="toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -380,7 +392,7 @@ body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale
       <div class="total"><span>Total</span><span id="dTotal">0,00 €</span></div>
       <form class="form" id="pedido">
         <div class="two">
-          <div><label for="p-modo">Entrega</label><select id="p-modo"><option>Para llevar</option><option value="Delivery">A domicilio</option><option>Comer aquí</option></select></div>
+          <div><label for="p-modo">Entrega</label><select id="p-modo"><option value="Para llevar">Para llevar</option><option value="Delivery">A domicilio</option><option value="Comer aquí">Comer aquí</option></select></div>
           <div><label for="p-nombre">Nombre</label><input id="p-nombre" required maxlength="60" autocomplete="name"></div>
         </div>
         <div><label for="p-tel">Teléfono</label><input id="p-tel" type="tel" required maxlength="20" autocomplete="tel" placeholder="600 000 000"></div>
@@ -393,6 +405,17 @@ body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale
   </div>
 </div>
 
+<script>
+/* Traducción de los textos fijos (solo si el visitante eligió EN) */
+(function(){var L=window.LANG;document.getElementById(L==="en"?"l-en":"l-es").setAttribute("aria-current","true");if(L!=="en")return;
+var T={"Ver planes →": "See plans →", "Nosotros": "About", "Servicios": "Services", "Carta": "Menu", "Hoy": "Today", "Galería": "Gallery", "Contacto": "Contact", "Taberna de ejemplo · Valladolid": "Sample tavern · Valladolid", "Cocina castellana <em>de mercado</em>, de la barra a tu mesa.": "Castilian <em>market</em> cooking, from the bar to your table.", "Menú del día, raciones para compartir, arroces y lechazo asado. Reserva tu mesa o pide para llevar en un minuto.": "Set lunch menu, sharing plates, rice dishes and roast suckling lamb. Book a table or order takeaway in a minute.", "Ver la carta": "See the menu", "Reservar mesa": "Book a table", "Lun a sáb · 8:00 a 23:30": "Mon–Sat · 8:00–23:30", "Dom · 9:00 a 16:00": "Sun · 9:00–16:00", "Menú del día 14,50 €": "Set lunch menu €14.50", "Cocina de siempre, producto de aquí": "Traditional cooking, local produce", "La Encina es una taberna ficticia creada para mostrar cómo luce una web completa. Aquí iría la historia real del negocio: quién lo fundó, qué lo hace distinto y por qué la gente vuelve.": "La Encina is a fictional tavern created to show what a complete website looks like. This is where the real story of the business would go: who founded it, what makes it different and why people come back.", "Cocinamos cada día con producto de mercado: lechazo de Castilla y León, verduras de la huerta del Pisuerga y vinos de Rueda y Ribera del Duero.": "We cook every day with market produce: Castilla y León suckling lamb, vegetables from the Pisuerga valley and wines from Rueda and Ribera del Duero.", "Como prefieras disfrutarlo": "Enjoy it your way", "Comer aquí": "Dine in", "Comedor para 45 personas y terraza. Grupos de más de 8, con reserva.": "Dining room for 45 and a terrace. Groups of more than 8 by reservation.", "Para llevar": "Takeaway", "Pide en la web o por WhatsApp y recoge sin esperar. Te avisamos cuando esté listo.": "Order online or on WhatsApp and pick up without waiting. We let you know when it is ready.", "A domicilio": "Delivery", "Envío en el centro de Valladolid: 2,50 €, gratis desde 30 €.": "Delivery in central Valladolid: €2.50, free over €30.", "Eventos y catering": "Events & catering", "Menús de grupo, comidas de empresa y celebraciones. Pide presupuesto.": "Group menus, business lunches and celebrations. Ask for a quote.", "Menú": "Menu", "Elige y arma tu pedido": "Choose and build your order", "Toca «Añadir» en cada plato. Al final envías el pedido con el total por WhatsApp.": "Tap “Add” on each dish. Then send your order with the total via WhatsApp.", "Precios de ejemplo en euros, IVA incluido, con precios habituales de Valladolid. Cada plato indica sus alérgenos (Reglamento UE 1169/2011). Las fotos son de referencia: en la web real van las del restaurante.": "Sample prices in euros, VAT included, based on usual prices in Valladolid. Each dish lists its allergens (EU Regulation 1169/2011). Photos are for reference: the real website uses the restaurant’s own photos.", "Hoy en La Encina": "Today at La Encina", "Novedades del día": "Today’s news", "El dueño lo actualiza cada mañana desde su móvil: fotos, plato y postre del día, y lo que pasa esta noche.": "The owner updates it every morning from their phone: photos, dish and dessert of the day, and what’s on tonight.", "Novedades": "News", "Plato del día": "Dish of the day", "Postre del día": "Dessert of the day", "Un vistazo a la casa": "A look inside", "Croquetas caseras de jamón ibérico": "Homemade Iberian ham croquettes", "Gambas al ajillo": "Garlic prawns", "Entrecot a la brasa": "Chargrilled entrecôte", "Burrata con tomate de temporada": "Burrata with seasonal tomato", "Ensaladilla de la casa": "House Russian salad", "Tarta de queso con frutos rojos": "Cheesecake with red berries", "Torrija caramelizada": "Caramelised torrija", "Desayunos desde las 8:00": "Breakfast from 8:00", "Contacto y reservas": "Contact & bookings", "Te esperamos": "We look forward to seeing you", "<b>Dirección:</b> Calle de Ejemplo, 12 · 47001 Valladolid, junto a la Plaza Mayor (dirección ficticia)": "<b>Address:</b> Calle de Ejemplo, 12 · 47001 Valladolid, next to the Plaza Mayor (fictional address)", "<b>Horario:</b> lunes a sábado de 8:00 a 23:30 · domingo de 9:00 a 16:00 · cocina de 13:30 a 16:00 y de 20:30 a 23:00": "<b>Opening hours:</b> Monday to Saturday 8:00–23:30 · Sunday 9:00–16:00 · kitchen 13:30–16:00 and 20:30–23:00", "<b>Pagos:</b> tarjeta, efectivo y Bizum": "<b>Payment:</b> card, cash and Bizum", "<b>WhatsApp:</b> pedidos, reservas y grupos": "<b>WhatsApp:</b> orders, bookings and groups", "<b>Alérgenos:</b> consulta la carta o pregunta al asistente": "<b>Allergens:</b> check the menu or ask our assistant", "📍 Cómo llegar": "📍 Directions", "⭐ Déjanos una reseña": "⭐ Leave us a review", "Toca para ver el mapa": "Tap to see the map", "Demo: la dirección es ficticia y los botones apuntan a la Plaza Mayor de Valladolid. En tu web llevan a tu local y a tu ficha de Google para dejar reseñas.": "Demo: the address is fictional and the buttons point to Valladolid’s Plaza Mayor. On your website they lead to your venue and your Google profile for reviews.", "Nombre": "Name", "Teléfono": "Phone", "Fecha": "Date", "Hora": "Time", "Personas": "Guests", "Más de 8": "More than 8", "Platos o encargo previo (opcional)": "Dishes to pre-order (optional)", "Comentario (opcional)": "Comment (optional)", "Reservar": "Book", "Tu reserva queda en la agenda del restaurante y se abre WhatsApp para confirmarla. Demo: se borra sola a los 7 días.": "Your booking goes into the restaurant’s diary and WhatsApp opens to confirm it. Demo: deleted automatically after 7 days.", "La Encina es una taberna ficticia. Esta web es un ejemplo de lo que hace Mesa Creativa para hostelería en España.": "La Encina is a fictional tavern. This website is an example of what Mesa Creativa builds for restaurants in Spain.", "Quiero una web así": "I want a website like this", "Administrar": "Admin", "Tu pedido": "Your order", "Total": "Total", "Entrega": "Order type", "Dirección de entrega": "Delivery address", "Nota (opcional)": "Note (optional)", "Enviar pedido": "Send order", "Taberna · Valladolid": "Tavern · Valladolid"},A={"Buscar: croquetas, arroz, postre…": "Search: croquettes, rice, dessert…", "Buscar en el menú": "Search the menu", "Categorías": "Categories", "Abrir menú": "Open menu", "Secciones": "Sections", "Cerrar": "Close", "Cumpleaños, trona, terraza, celíaco…": "Birthday, high chair, terrace, coeliac…", "Ej.: 1 lechazo asado, arroz para 4…": "E.g.: 1 roast lamb, rice for 4…", "Sin cebolla, alergias, salsa aparte…": "No onion, allergies, sauce on the side…", "Escríbenos por WhatsApp": "Message us on WhatsApp", "Ver el mapa de Google con la ubicación": "See the location on Google Maps", "Plato de la casa servido en la mesa": "House dish served at the table", "Arroz meloso de marisco de La Encina": "La Encina’s creamy seafood rice", "Croquetas caseras de jamón ibérico": "Homemade Iberian ham croquettes", "Gambas al ajillo": "Garlic prawns", "Entrecot a la brasa": "Chargrilled entrecôte", "Burrata con tomate de temporada": "Burrata with seasonal tomato", "Ensaladilla de la casa": "House Russian salad", "Tarta de queso con frutos rojos": "Cheesecake with red berries", "Torrija caramelizada": "Caramelised torrija", "Desayunos desde las 8:00": "Breakfast from 8:00"};
+document.querySelectorAll("p,h1,h2,h3,a,span,li,label,button,option,figcaption,small").forEach(function(el){if(el.closest("#carta,#items,.mca-panel"))return;var k=el.innerHTML.trim();if(T.hasOwnProperty(k))el.innerHTML=T[k]});
+var brand=document.querySelector(".brand small");if(brand)brand.textContent="Tavern · Valladolid";
+var bar=document.querySelector(".demo-bar > span");if(bar)bar.innerHTML='Sample website <span class="long">· Mesa Creativa’s Web Pro plan</span>';
+var cb=document.querySelector("#cartBtn > span:last-child");if(cb)cb.innerHTML='View order · <span id="cartT">€0.00</span>';
+document.querySelectorAll("[placeholder],[aria-label],[alt]").forEach(function(el){["placeholder","aria-label","alt"].forEach(function(a){var v=el.getAttribute(a);if(v&&A.hasOwnProperty(v))el.setAttribute(a,A[v])})});
+document.title="La Encina · Sample tavern in Valladolid · Mesa Creativa";})();
+</script>
 <script>
 (function(){
 "use strict";
@@ -418,7 +441,13 @@ var ICONS={
 var DEF_ICON='<circle cx="12" cy="12" r="8"/>';
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function money(n){return Number(n).toFixed(2).replace(".",",")+" €"}
+var EN=window.LANG==="en";
+var TX=EN?{rec:"★ Chef’s pick",add:"Add",added:"✓ Added",vacio:"No dishes match your search.",cu:" each",quitar:"Remove one",mas:"Add one",pedVacio:"Your order is empty.",guardaP:"Saving your order…",okP:"✅ Order saved in the restaurant’s panel. Finish sending it on WhatsApp.",errP:"Could not be saved; send it on WhatsApp.",guardaR:"Saving to the diary…",okR:"✅ Booking saved in the diary. Finish sending it on WhatsApp.",errR:"Could not be saved in the diary; send it on WhatsApp.",G:{"Desayunos":"Breakfast","Comidas":"Lunch","Cenas":"Dinner","Postres y bebidas":"Desserts & drinks"}}
+  :{rec:"★ Recomendado",add:"Añadir",added:"✓ Añadido",vacio:"No encontramos platos con esa búsqueda.",cu:" c/u",quitar:"Quitar uno",mas:"Añadir uno",pedVacio:"Tu pedido está vacío.",guardaP:"Guardando el pedido…",okP:"✅ Pedido guardado en el panel del restaurante. Termina de enviarlo por WhatsApp.",errP:"No se pudo guardar; envíalo por WhatsApp.",guardaR:"Guardando en la agenda…",okR:"✅ Reserva guardada en la agenda. Termina de enviarla por WhatsApp.",errR:"No se pudo guardar en la agenda; envíala por WhatsApp.",G:{}};
+function gl(g){return TX.G[g]||g}
+function nm(p){return (EN&&p.ne)||p.n}function ds(p){return (EN&&p.de)||p.d}
+var IDIOMA_CLIENTE=EN?"\n🇬🇧 El cliente usó la web en inglés.":"";
+function money(n){return EN?"€"+Number(n).toFixed(2):Number(n).toFixed(2).replace(".",",")+" €"}
 function safeImg(u){u=String(u||"");return /^(https:\/\/|\/media\/|\/storage\/)/.test(u)?u:""}
 
 var cats=[],prods=[],cat="",cart={};
@@ -439,17 +468,17 @@ async function load(){
   if(!U||!K){useLocal();return}
   try{
     var ctl=new AbortController();setTimeout(function(){ctl.abort()},6000);
-    var r=await fetch(U+"/rest/v1/catalogo_publico?negocio=eq."+NEGOCIO+"&select=id,categoria,cat_orden,nombre,descripcion,precio,foto,destacado,orden&order=cat_orden.asc,orden.asc",{headers:{apikey:K},signal:ctl.signal,cache:"no-store"});
+    var r=await fetch(U+"/rest/v1/catalogo_publico?negocio=eq."+NEGOCIO+"&select=id,categoria,cat_orden,nombre,descripcion,precio,foto,destacado,orden,nombre_en,descripcion_en&order=cat_orden.asc,orden.asc",{headers:{apikey:K},signal:ctl.signal,cache:"no-store"});
     if(!r.ok)throw 0;
     var a=await r.json();if(!a.length)throw 0;
-    cats=[];prods=a.map(function(p){if(cats.indexOf(p.categoria)<0)cats.push(p.categoria);return{id:p.id,c:p.categoria,n:p.nombre,d:p.descripcion,p:Number(p.precio),x:p.destacado,f:p.foto}});
+    cats=[];prods=a.map(function(p){if(cats.indexOf(p.categoria)<0)cats.push(p.categoria);return{id:p.id,c:p.categoria,n:p.nombre,d:p.descripcion,ne:p.nombre_en,de:p.descripcion_en,p:Number(p.precio),x:p.destacado,f:p.foto}});
   }catch(e){useLocal()}
 }
 
 function visible(p){return !SOLO_CON_FOTO||!!safeImg(p.f)}
 function gruposVisibles(){return GRUPOS.filter(function(g){return prods.some(function(p){return grupoDe(p)===g&&visible(p)})})}
 function chips(){
-  var h=gruposVisibles().map(function(c){return '<button class="chip" type="button" data-c="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>'}).join("");
+  var h=gruposVisibles().map(function(c){return '<button class="chip" type="button" data-c="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(gl(c))+'</button>'}).join("");
   $("chips").innerHTML=h;
 }
 function render(){
@@ -460,29 +489,29 @@ function render(){
     var list=prods.filter(function(p){
       if(grupoDe(p)!==c||!visible(p))return false;
       if(!q)return true;
-      return (p.n+" "+(p.d||"")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").indexOf(q)>=0;
+      return (p.n+" "+(p.d||"")+" "+(p.ne||"")+" "+(p.de||"")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").indexOf(q)>=0;
     });
     if(!list.length)return;
     total+=list.length;
-    out+='<h3 class="cat-title">'+esc(c)+'</h3><div class="dishes">';
+    out+='<h3 class="cat-title">'+esc(gl(c))+'</h3><div class="dishes">';
     list.forEach(function(p){
       var img=safeImg(p.f);
       var ph=img?'<img src="'+esc(img)+'" alt="'+esc(p.n)+'" loading="lazy">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[p.c]||DEF_ICON)+'</svg>';
-      out+='<article class="dish"><div class="ph" data-c="'+esc(p.c)+'">'+ph+'</div><div class="body">'+(p.x?'<span class="star">★ Recomendado</span>':'')+'<h4>'+esc(p.n)+'</h4><p>'+esc(p.d)+'</p><div class="row"><span class="price">'+money(p.p)+'</span><button class="add" type="button" data-id="'+esc(p.id)+'">Añadir</button></div></div></article>';
+      out+='<article class="dish"><div class="ph" data-c="'+esc(p.c)+'">'+ph+'</div><div class="body">'+(p.x?'<span class="star">'+TX.rec+'</span>':'')+'<h4>'+esc(nm(p))+'</h4><p>'+esc(ds(p))+'</p><div class="row"><span class="price">'+money(p.p)+'</span><button class="add" type="button" data-id="'+esc(p.id)+'">'+TX.add+'</button></div></div></article>';
     });
     out+='</div>';
   });
-  $("carta").innerHTML=total?out:'<p class="empty">No encontramos platos con esa búsqueda.</p>';
+  $("carta").innerHTML=total?out:'<p class="empty">'+TX.vacio+'</p>';
 }
 
 function cartTotal(){var t=0,n=0;Object.keys(cart).forEach(function(k){t+=cart[k].p*cart[k].q;n+=cart[k].q});return{t:t,n:n}}
 function paintCart(){
   var s=cartTotal();
   $("cartBtn").hidden=s.n===0;$("cartN").textContent=s.n;$("cartT").textContent=money(s.t);$("dTotal").textContent=money(s.t);
-  var h=Object.keys(cart).map(function(k){var it=cart[k];return '<div class="it"><div class="nm">'+esc(it.n)+'<small>'+money(it.p)+' c/u</small></div><div class="qty"><button type="button" data-m="'+esc(k)+'" aria-label="Quitar uno">−</button><span>'+it.q+'</span><button type="button" data-p="'+esc(k)+'" aria-label="Añadir uno">+</button></div></div>'}).join("");
-  $("items").innerHTML=h||'<p class="empty">Tu pedido está vacío.</p>';
+  var h=Object.keys(cart).map(function(k){var it=cart[k];return '<div class="it"><div class="nm">'+esc(it.v||it.n)+'<small>'+money(it.p)+TX.cu+'</small></div><div class="qty"><button type="button" data-m="'+esc(k)+'" aria-label="'+TX.quitar+'">−</button><span>'+it.q+'</span><button type="button" data-p="'+esc(k)+'" aria-label="'+TX.mas+'">+</button></div></div>'}).join("");
+  $("items").innerHTML=h||'<p class="empty">'+TX.pedVacio+'</p>';
 }
-function add(id){var p=prods.find(function(x){return String(x.id)===String(id)});if(!p)return;if(!cart[id])cart[id]={n:p.n,p:p.p,q:0};cart[id].q++;paintCart()}
+function add(id){var p=prods.find(function(x){return String(x.id)===String(id)});if(!p)return;if(!cart[id])cart[id]={n:p.n,v:nm(p),p:p.p,q:0};cart[id].q++;paintCart()}
 function openD(o){$("drawer").classList.toggle("open",o);document.body.style.overflow=o?"hidden":""}
 // Enlace que crea el evento en Google Calendar (hora de Madrid, 2 horas)
 function calLink(titulo,fecha,hora,detalles,lugar){
@@ -513,7 +542,7 @@ document.addEventListener("error",function(e){
 },true);
 $("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var c=b.getAttribute("data-c");cat=(cat===c)?"":c;chips();render();if($("carta").getBoundingClientRect().top<0)$("menu").scrollIntoView({behavior:"smooth"})});
 $("q").addEventListener("input",render);
-$("carta").addEventListener("click",function(e){var b=e.target.closest(".add");if(!b)return;add(b.getAttribute("data-id"));b.textContent="✓ Añadido";setTimeout(function(){b.textContent="Añadir"},900)});
+$("carta").addEventListener("click",function(e){var b=e.target.closest(".add");if(!b)return;add(b.getAttribute("data-id"));b.textContent=TX.added;setTimeout(function(){b.textContent=TX.add},900)});
 $("cartBtn").addEventListener("click",function(){openD(true)});
 $("drawer").addEventListener("click",function(e){
   if(e.target.closest("[data-close]")){openD(false);return}
@@ -526,21 +555,22 @@ $("p-modo").addEventListener("change",function(){$("p-dir-box").hidden=this.valu
 $("pedido").addEventListener("submit",function(e){
   e.preventDefault();var s=cartTotal();if(!s.n)return;
   var lines=Object.keys(cart).map(function(k){var it=cart[k];return "• "+it.q+" × "+it.n+" — "+money(it.p*it.q)});
-  var t="[DEMO] Pedido para La Encina\n\n"+lines.join("\n")+"\n\nTotal: "+money(s.t)+"\nEntrega: "+$("p-modo").selectedOptions[0].text+"\nNombre: "+$("p-nombre").value.trim();
+  var t="[DEMO] Pedido para La Encina\n\n"+lines.join("\n")+"\n\nTotal: "+money(s.t)+"\nEntrega: "+($("p-modo").value==="Delivery"?"A domicilio":$("p-modo").value)+"\nNombre: "+$("p-nombre").value.trim();
   if($("p-modo").value==="Delivery")t+="\nDirección: "+$("p-dir").value.trim();
   t+="\nTeléfono: "+$("p-tel").value.trim();
   if($("p-nota").value.trim())t+="\nNota: "+$("p-nota").value.trim();
+  t+=IDIOMA_CLIENTE;
   wa(t);
   /* El pedido queda guardado en el panel del restaurante */
   var C=window.HOY_CONFIG||{},ok=$("p-ok");
   if(!C.url||!C.key)return;
-  ok.style.color="#86e0a0";ok.textContent="Guardando el pedido…";
+  ok.style.color="#86e0a0";ok.textContent=TX.guardaP;
   var items=Object.keys(cart).map(function(k){return{id:k,q:cart[k].q}});
   fetch(C.url.replace(/\/$/,"")+"/rest/v1/rpc/crear_pedido",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:C.key},
     body:JSON.stringify({p_slug:NEGOCIO,p_nombre:$("p-nombre").value,p_telefono:$("p-tel").value,p_entrega:$("p-modo").value,p_direccion:$("p-dir").value||null,p_nota:$("p-nota").value||null,p_items:items})})
   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-  .then(function(x){if(x.ok){ok.textContent="✅ Pedido guardado en el panel del restaurante. Termina de enviarlo por WhatsApp."}else{ok.style.color="#ff9a8a";ok.textContent="⚠️ "+((x.j&&x.j.message)||"No se pudo guardar; envíalo por WhatsApp.")}})
-  .catch(function(){ok.style.color="#ff9a8a";ok.textContent="⚠️ No se pudo guardar; envíalo por WhatsApp."});
+  .then(function(x){if(x.ok){ok.textContent=TX.okP}else{ok.style.color="#ff9a8a";ok.textContent="⚠️ "+((!EN&&x.j&&x.j.message)||TX.errP)}})
+  .catch(function(){ok.style.color="#ff9a8a";ok.textContent="⚠️ "+TX.errP});
 });
 $("reserva").addEventListener("submit",function(e){
   e.preventDefault();
@@ -548,16 +578,17 @@ $("reserva").addEventListener("submit",function(e){
   var t="[DEMO] Reserva en La Encina\n\nNombre: "+$("r-nombre").value.trim()+"\nTeléfono: "+$("r-tel").value.trim()+"\nFecha: "+$("r-fecha").value+"\nHora: "+$("r-hora").value+"\nComensales: "+comens;
   if(platos)t+="\nPlatos / encargo: "+platos;
   if(nota)t+="\nComentario: "+nota;
+  t+=IDIOMA_CLIENTE;
   t+="\n\n📅 Agendar en Google Calendar:\n"+calLink("Reserva: "+$("r-nombre").value.trim()+" ("+(masDe8?"más de 8":pers)+" pers.)",$("r-fecha").value,$("r-hora").value,"La Encina\nCliente: "+$("r-nombre").value.trim()+"\nTeléfono: "+$("r-tel").value.trim()+"\nComensales: "+comens+(platos?"\nPlatos / encargo: "+platos:"")+(nota?"\nComentario: "+nota:""),"La Encina, Calle de Ejemplo 12, Valladolid");
   wa(t);
   var C=window.HOY_CONFIG||{},ok=$("r-ok");
   if(!C.url||!C.key)return;
-  ok.style.color="#86e0a0";ok.textContent="Guardando en la agenda…";
+  ok.style.color="#86e0a0";ok.textContent=TX.guardaR;
   fetch(C.url.replace(/\/$/,"")+"/rest/v1/rpc/crear_reserva",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:C.key},
     body:JSON.stringify({p_slug:NEGOCIO,p_nombre:$("r-nombre").value,p_telefono:$("r-tel").value,p_fecha:$("r-fecha").value,p_hora:$("r-hora").value,p_personas:masDe8?9:parseInt(pers,10),p_notas:((masDe8?"Grupo de más de 8. ":"")+(platos?"Encargo: "+platos+". ":"")+nota).trim()||null})})
   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-  .then(function(x){if(x.ok){ok.textContent="✅ Reserva guardada en la agenda. Termina de enviarla por WhatsApp."}else{ok.style.color="#ff9a8a";ok.textContent="⚠️ "+((x.j&&x.j.message)||"No se pudo guardar en la agenda; envíala por WhatsApp.")}})
-  .catch(function(){ok.style.color="#ff9a8a";ok.textContent="⚠️ No se pudo guardar en la agenda; envíala por WhatsApp."});
+  .then(function(x){if(x.ok){ok.textContent=TX.okR}else{ok.style.color="#ff9a8a";ok.textContent="⚠️ "+((!EN&&x.j&&x.j.message)||TX.errR)}})
+  .catch(function(){ok.style.color="#ff9a8a";ok.textContent="⚠️ "+TX.errR});
 });
 (function(){var d=new Date();$("r-fecha").min=d.toISOString().slice(0,10)})();
 $("toggle").addEventListener("click",function(){var o=$("nav").classList.toggle("open");this.setAttribute("aria-expanded",o)});
@@ -576,6 +607,15 @@ window.MC_ASISTENTE = {
   sugerencias: ["¿Qué lleva el menú del día?", "¿Qué platos hay sin gluten?", "¿Cuánto cuesta el lechazo?", "¿Abrís el domingo por la noche?"],
   whatsapp: function (t) { return "https://wa.me/" + "34668580249?text=" + encodeURIComponent("[DEMO] La Encina: " + t); }
 };
+if (window.LANG === "en") Object.assign(window.MC_ASISTENTE, {
+  idioma: "en", titulo: "La Encina assistant",
+  saludo: "Hi! 👋 I'm La Encina's assistant (sample tavern). Ask me about the menu, allergens, the set lunch, opening hours or bookings.",
+  sugerencias: ["What's in the set lunch menu?", "Which dishes are gluten-free?", "How much is the roast lamb?", "Are you open on Sunday evening?"],
+  whatsapp: function (t) { return "https://wa.me/34668580249?text=" + encodeURIComponent("[DEMO] La Encina (EN): " + t); },
+  textos: { boton: "Ask our AI", asistenteDe: "Assistant of ", sub: "Instant replies · 24/7", cerrar: "Close the assistant", placeholder: "Type your question…", tuPregunta: "Your question", enviar: "Send",
+    pie: "AI-generated answers. Please confirm prices and availability on WhatsApp.", seguirWa: "💬 Continue on WhatsApp", consulta: "I have a question: ", consultaSola: "I have a question.",
+    limite: "I've answered a lot of questions today. Message us on WhatsApp and we'll help you right away.", no_configurado: "The assistant is being set up. Meanwhile, message us on WhatsApp.", defecto: "I can't answer right now. Message us on WhatsApp and we'll help you." }
+});
 </script>
 <script>
 /* Cuenta una visita por sesión para el «Resumen» del panel */

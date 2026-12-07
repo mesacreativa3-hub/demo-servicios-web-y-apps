@@ -68,7 +68,7 @@ function fecha(ts){var d=new Date(ts),t=d.toLocaleDateString("es-VE",{weekday:"l
 async function cargar(n){
   neg=n;
   $("titulo").textContent=P.negocios.length>1?"Pedidos":"Pedidos · "+n.nombre;
-  $("nota").textContent=n.slug==="demo"?"Demo: aquí ves los pedidos de prueba que hacen los visitantes en Casa Araguaney. Se borran solos a los 7 días.":"Los pedidos que hacen tus clientes en la web aparecen aquí al momento. Cambia su estado y avísales por WhatsApp con un toque.";
+  $("nota").textContent=/^demo(-es)?$/.test(n.slug)?"Demo: aquí ves los pedidos de prueba que hacen los visitantes en "+(n.slug==="demo-es"?"La Encina":"Casa Araguaney")+". Se borran solos a los 7 días.":"Los pedidos que hacen tus clientes en la web aparecen aquí al momento. Cambia su estado y avísales por WhatsApp con un toque.";
   var desde=new Date(Date.now()-30*864e5).toISOString();
   pedidos=await P.call("/rest/v1/pedidos?negocio_id=eq."+n.id+"&creado=gte."+desde+"&select=id,nombre,telefono,entrega,direccion,nota,items,total,estado,creado&order=creado.desc&limit=300",{cache:"no-store"});
   var nuevos=pedidos.filter(function(p){return p.estado==="nuevo"}).map(function(p){return p.id});

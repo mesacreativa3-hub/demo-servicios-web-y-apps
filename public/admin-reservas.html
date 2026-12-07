@@ -183,7 +183,7 @@ async function loadNegocios(){
 }
 async function loadReservas(){
   $("titulo").textContent=negocios.length>1?"Reservas":"Reservas · "+neg.nombre;
-  $("nota").textContent=neg.slug==="demo"
+  $("nota").textContent=/^demo(-es)?$/.test(neg.slug)
     ?"Demo: aquí ves las reservas de prueba que hacen los visitantes en las webs de ejemplo. Se borran solas a los 7 días."
     :"Las reservas que hacen tus clientes en la web aparecen aquí. Confírmalas y escríbeles por WhatsApp con un toque.";
   var desde=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
