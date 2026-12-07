@@ -185,6 +185,17 @@ body:has(#cartBtn:not([hidden])) .wa-fab{transform:translateY(-70px)}
 body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale(1.06)}
 @media (prefers-reduced-motion:reduce){.wa-fab{transition:none}}
 </style>
+<script>
+/* Idioma de la web: ?lang=en|es (se recuerda en este navegador). El restaurante recibe siempre los pedidos y reservas en español. */
+window.LANG=(function(){var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="es"){try{localStorage.setItem("mc_lang_araguaney",q)}catch(e){}return q}try{return localStorage.getItem("mc_lang_araguaney")==="en"?"en":"es"}catch(e){return "es"}})();
+if(window.LANG==="en")document.documentElement.lang="en";
+</script>
+<style>
+.lang{display:inline-flex;border:1px solid rgba(201,162,39,.45);border-radius:99px;overflow:hidden;margin-left:14px;flex:none}
+.lang a{padding:6px 11px;font-size:.72rem;letter-spacing:.12em;text-decoration:none;color:var(--cream-dim)}
+.lang a[aria-current]{background:var(--gold);color:#17140c;font-weight:700}
+@media(max-width:899px){.lang{margin-left:auto;margin-right:10px}}
+</style>
 </head>
 <body>
 
@@ -199,6 +210,7 @@ body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale
     <nav class="nav-links" id="links" aria-label="Secciones">
       <a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#menu">Menú</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
     </nav>
+    <span class="lang" role="group" aria-label="Idioma / Language"><a href="?lang=es" id="l-es">ES</a><a href="?lang=en" id="l-en">EN</a></span>
     <button class="nav-toggle" id="toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -353,7 +365,7 @@ body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale
       <div class="total"><span>Total</span><span id="dTotal">$0.00</span></div>
       <form class="form" id="pedido">
         <div class="two">
-          <div><label for="p-modo">Entrega</label><select id="p-modo"><option>Para llevar</option><option>Delivery</option><option>Comer aquí</option></select></div>
+          <div><label for="p-modo">Entrega</label><select id="p-modo"><option value="Para llevar">Para llevar</option><option value="Delivery">Delivery</option><option value="Comer aquí">Comer aquí</option></select></div>
           <div><label for="p-nombre">Nombre</label><input id="p-nombre" required maxlength="60" autocomplete="name"></div>
         </div>
         <div><label for="p-tel">Teléfono</label><input id="p-tel" type="tel" required maxlength="20" autocomplete="tel" placeholder="0414 000 0000"></div>
@@ -366,6 +378,17 @@ body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale
   </div>
 </div>
 
+<script>
+/* Traducción de los textos fijos (solo si el visitante eligió EN) */
+(function(){var L=window.LANG;document.getElementById(L==="en"?"l-en":"l-es").setAttribute("aria-current","true");if(L!=="en")return;
+var T={"Ver planes →": "See plans →", "Nosotros": "About", "Servicios": "Services", "Menú": "Menu", "Galería": "Gallery", "Contacto": "Contact", "Restaurante de ejemplo · Caracas": "Sample restaurant · Caracas", "La cocina caraqueña <em>de siempre</em>, hecha al momento.": "<em>Classic</em> Caracas cooking, made to order.", "Arepas, cachapas, pabellón y parrilla para comer aquí, llevar o pedir a domicilio. Haz tu pedido por WhatsApp en un minuto.": "Arepas, cachapas, pabellón and grilled meats to eat in, take away or have delivered. Order via WhatsApp in a minute.", "Ver el menú": "See the menu", "Reservar mesa": "Book a table", "Lun a sáb · 7:00 a 22:00": "Mon–Sat · 7:00–22:00", "Dom · 8:00 a 17:00": "Sun · 8:00–17:00", "Delivery en la zona": "Local delivery", "Cocina criolla venezolana, hecha como en casa": "Venezuelan home-style cooking", "Casa Araguaney es un restaurante ficticio creado para mostrar cómo luce una web completa. Aquí iría la historia real del negocio: quién lo fundó, qué lo hace distinto y por qué la gente vuelve.": "Casa Araguaney is a fictional restaurant created to show what a complete website looks like. This is where the real story of the business would go: who founded it, what makes it different and why people come back.", "Cocinamos cada día con ingredientes del mercado: maíz pilado para las arepas, queso de mano de Guárico y carne mechada a fuego lento.": "We cook every day with market ingredients: hulled corn for the arepas, hand-made cheese from Guárico and slow-cooked shredded beef.", "Como prefieras disfrutarlo": "Enjoy it your way", "Comer aquí": "Dine in", "Salón para 40 personas y terraza. Mesas para grupos con reserva previa.": "Dining room for 40 and a terrace. Group tables by reservation.", "Para llevar": "Takeaway", "Pide por WhatsApp y recoge sin esperar. Te avisamos cuando esté listo.": "Order on WhatsApp and pick up without waiting. We let you know when it is ready.", "Delivery": "Delivery", "Llevamos tu pedido en la zona. El costo del envío se confirma por WhatsApp.": "We deliver in the area. The delivery fee is confirmed on WhatsApp.", "Eventos y catering": "Events & catering", "Pasapalos, parrillas y menús para cumpleaños, oficinas y celebraciones.": "Finger food, grills and menus for birthdays, offices and celebrations.", "Elige y arma tu pedido": "Choose and build your order", "Toca «Añadir» en cada plato. Al final envías el pedido con el total por WhatsApp.": "Tap “Add” on each dish. Then send your order with the total via WhatsApp.", "Precios de ejemplo en dólares (USD), calculados con precios habituales de restaurantes de Caracas. Las fotos son de referencia: en la web real van las fotos que aporta el restaurante.": "Sample prices in US dollars, based on usual restaurant prices in Caracas. Photos are for reference: the real website uses the restaurant’s own photos.", "Un vistazo a la casa": "A look inside", "Arepa de pabellón": "Pabellón arepa", "Pescado frito con tostones": "Fried fish with tostones", "Tequeños recién hechos": "Freshly made tequeños", "El pabellón de la casa": "Our house pabellón", "Cachapa con queso de mano": "Cachapa with hand-made cheese", "Sopa de res, como en casa": "Home-style beef soup", "Quesillo para el postre": "Quesillo for dessert", "Jugos naturales del día": "Fresh juices of the day", "Contacto y reservas": "Contact & bookings", "Te esperamos": "We look forward to seeing you", "<b>Dirección:</b> Av. Principal de Ejemplo, local 3, Chacao, Caracas (dirección ficticia)": "<b>Address:</b> Av. Principal de Ejemplo, local 3, Chacao, Caracas (fictional address)", "<b>Horario:</b> lunes a sábado de 7:00 a 22:00 · domingo de 8:00 a 17:00": "<b>Opening hours:</b> Monday to Saturday 7:00–22:00 · Sunday 8:00–17:00", "<b>Pagos:</b> efectivo en dólares, pago móvil, punto de venta y Zelle": "<b>Payment:</b> cash in dollars, pago móvil, card terminal and Zelle", "<b>WhatsApp:</b> pedidos, reservas y eventos": "<b>WhatsApp:</b> orders, bookings and events", "📍 Cómo llegar": "📍 Directions", "⭐ Déjanos una reseña": "⭐ Leave us a review", "Toca para ver el mapa": "Tap to see the map", "Demo: la dirección es ficticia y los botones apuntan a Chacao. En tu web llevan a tu local y a tu ficha de Google para dejar reseñas.": "Demo: the address is fictional and the buttons point to Chacao. On your website they lead to your venue and your Google profile for reviews.", "Nombre": "Name", "Teléfono": "Phone", "Fecha": "Date", "Hora": "Time", "Personas": "Guests", "Más de 8": "More than 8", "Comentario (opcional)": "Comment (optional)", "Reservar": "Book", "Tu reserva queda en la agenda del restaurante y se abre WhatsApp para confirmarla. Demo: se borra sola a los 7 días.": "Your booking goes into the restaurant’s diary and WhatsApp opens to confirm it. Demo: deleted automatically after 7 days.", "Casa Araguaney es un restaurante ficticio. Esta web es un ejemplo del plan <b>Web Pro a Medida</b> de Mesa Creativa.": "Casa Araguaney is a fictional restaurant. This website is an example of Mesa Creativa’s <b>Web Pro</b> plan.", "Quiero una web así": "I want a website like this", "Administrar": "Admin", "Tu pedido": "Your order", "Total": "Total", "Entrega": "Order type", "Dirección de entrega": "Delivery address", "Nota (opcional)": "Note (optional)", "Enviar pedido": "Send order", "Novedades": "News", "Plato del día": "Dish of the day", "Postre del día": "Dessert of the day"},A={"Secciones": "Sections", "Abrir menú": "Open menu", "Panorámica del cerro El Ávila visto desde Caracas": "Panoramic view of El Ávila mountain from Caracas", "Cocina criolla venezolana en Casa Araguaney": "Venezuelan cooking at Casa Araguaney", "Buscar: arepa, parrilla, postre…": "Search: arepa, grill, dessert…", "Buscar en el menú": "Search the menu", "Categorías": "Categories", "Arepa de pabellón": "Pabellón arepa", "Pescado frito con tostones": "Fried fish with tostones", "Tequeños recién hechos": "Freshly made tequeños", "Pabellón criollo": "Pabellón criollo", "Cachapa con queso de mano": "Cachapa with hand-made cheese", "Sopa de res": "Beef soup", "Quesillo": "Quesillo", "Jugos naturales": "Fresh juices", "Ver el mapa de Google con la ubicación": "See the location on Google Maps", "Cumpleaños, silla para bebé…": "Birthday, high chair…", "Escríbenos por WhatsApp": "Message us on WhatsApp", "Cerrar": "Close", "Sin cebolla, salsa aparte…": "No onion, sauce on the side…"};
+document.querySelectorAll("p,h1,h2,h3,a,span,li,label,button,option,figcaption,small").forEach(function(el){if(el.closest("#carta,#items,.mca-panel"))return;var k=el.innerHTML.trim();if(T.hasOwnProperty(k))el.innerHTML=T[k]});
+var brand=document.querySelector(".brand small");if(brand)brand.textContent="Caracas cooking";
+var bar=document.querySelector(".demo-bar > span");if(bar)bar.innerHTML='Sample website <span class="long">· Mesa Creativa’s Web Pro plan</span>';
+var cb=document.querySelector("#cartBtn > span:last-child");if(cb)cb.innerHTML='View order · <span id="cartT">$0.00</span>';
+document.querySelectorAll("[placeholder],[aria-label],[alt]").forEach(function(el){["placeholder","aria-label","alt"].forEach(function(a){var v=el.getAttribute(a);if(v&&A.hasOwnProperty(v))el.setAttribute(a,A[v])})});
+document.title="Casa Araguaney · Sample restaurant · Mesa Creativa";})();
+</script>
 <script>
 (function(){
 "use strict";
@@ -402,6 +425,12 @@ var ICONS={
 var DEF_ICON='<circle cx="12" cy="12" r="8"/>';
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var EN=window.LANG==="en";
+var TX=EN?{rec:"★ Chef’s pick",add:"Add",added:"✓ Added",vacio:"No dishes match your search.",cu:" each",quitar:"Remove one",mas:"Add one",pedVacio:"Your order is empty.",guardaP:"Saving your order…",okP:"✅ Order saved in the restaurant’s panel. Finish sending it on WhatsApp.",errP:"Could not be saved; send it on WhatsApp.",guardaR:"Saving to the diary…",okR:"✅ Booking saved in the diary. Finish sending it on WhatsApp.",errR:"Could not be saved in the diary; send it on WhatsApp.",G:{"Desayunos":"Breakfast","Almuerzos":"Lunch","Cenas":"Dinner","Postres y bebidas":"Desserts & drinks"}}
+  :{rec:"★ Recomendado",add:"Añadir",added:"✓ Añadido",vacio:"No encontramos platos con esa búsqueda.",cu:" c/u",quitar:"Quitar uno",mas:"Añadir uno",pedVacio:"Tu pedido está vacío.",guardaP:"Guardando el pedido…",okP:"✅ Pedido guardado en el panel del restaurante. Termina de enviarlo por WhatsApp.",errP:"No se pudo guardar; envíalo por WhatsApp.",guardaR:"Guardando en la agenda…",okR:"✅ Reserva guardada en la agenda. Termina de enviarla por WhatsApp.",errR:"No se pudo guardar en la agenda; envíala por WhatsApp.",G:{}};
+function gl(g){return TX.G[g]||g}
+function nm(p){return (EN&&p.ne)||p.n}function ds(p){return (EN&&p.de)||p.d}
+var IDIOMA_CLIENTE=EN?"\n🇬🇧 El cliente usó la web en inglés.":"";
 function money(n){return "$"+Number(n).toFixed(2)}
 function safeImg(u){u=String(u||"");return /^(https:\/\/|\/media\/|\/storage\/)/.test(u)?u:""}
 
@@ -424,17 +453,17 @@ async function load(){
   if(!U||!K){useLocal();return}
   try{
     var ctl=new AbortController();setTimeout(function(){ctl.abort()},6000);
-    var r=await fetch(U+"/rest/v1/catalogo_publico?negocio=eq."+NEGOCIO+"&select=id,categoria,cat_orden,nombre,descripcion,precio,foto,destacado,orden&order=cat_orden.asc,orden.asc",{headers:{apikey:K},signal:ctl.signal,cache:"no-store"});
+    var r=await fetch(U+"/rest/v1/catalogo_publico?negocio=eq."+NEGOCIO+"&select=id,categoria,cat_orden,nombre,descripcion,precio,foto,destacado,orden,nombre_en,descripcion_en&order=cat_orden.asc,orden.asc",{headers:{apikey:K},signal:ctl.signal,cache:"no-store"});
     if(!r.ok)throw 0;
     var a=await r.json();if(!a.length)throw 0;
-    cats=[];prods=a.map(function(p){if(cats.indexOf(p.categoria)<0)cats.push(p.categoria);return{id:p.id,c:p.categoria,n:p.nombre,d:p.descripcion,p:Number(p.precio),x:p.destacado,f:p.foto}});
+    cats=[];prods=a.map(function(p){if(cats.indexOf(p.categoria)<0)cats.push(p.categoria);return{id:p.id,c:p.categoria,n:p.nombre,d:p.descripcion,ne:p.nombre_en,de:p.descripcion_en,p:Number(p.precio),x:p.destacado,f:p.foto}});
   }catch(e){useLocal()}
 }
 
 function visible(p){return !SOLO_CON_FOTO||!!safeImg(p.f)}
 function gruposVisibles(){return GRUPOS.filter(function(g){return prods.some(function(p){return grupoDe(p)===g&&visible(p)})})}
 function chips(){
-  var h=gruposVisibles().map(function(c){return '<button class="chip" type="button" data-c="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>'}).join("");
+  var h=gruposVisibles().map(function(c){return '<button class="chip" type="button" data-c="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(gl(c))+'</button>'}).join("");
   $("chips").innerHTML=h;
 }
 function render(){
@@ -445,29 +474,29 @@ function render(){
     var list=prods.filter(function(p){
       if(grupoDe(p)!==c||!visible(p))return false;
       if(!q)return true;
-      return (p.n+" "+(p.d||"")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").indexOf(q)>=0;
+      return (p.n+" "+(p.d||"")+" "+(p.ne||"")+" "+(p.de||"")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").indexOf(q)>=0;
     });
     if(!list.length)return;
     total+=list.length;
-    out+='<h3 class="cat-title">'+esc(c)+'</h3><div class="dishes">';
+    out+='<h3 class="cat-title">'+esc(gl(c))+'</h3><div class="dishes">';
     list.forEach(function(p){
       var img=safeImg(p.f);
       var ph=img?'<img src="'+esc(img)+'" alt="'+esc(p.n)+'" loading="lazy">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[p.c]||DEF_ICON)+'</svg>';
-      out+='<article class="dish"><div class="ph" data-c="'+esc(p.c)+'">'+ph+'</div><div class="body">'+(p.x?'<span class="star">★ Recomendado</span>':'')+'<h4>'+esc(p.n)+'</h4><p>'+esc(p.d)+'</p><div class="row"><span class="price">'+money(p.p)+'</span><button class="add" type="button" data-id="'+esc(p.id)+'">Añadir</button></div></div></article>';
+      out+='<article class="dish"><div class="ph" data-c="'+esc(p.c)+'">'+ph+'</div><div class="body">'+(p.x?'<span class="star">'+TX.rec+'</span>':'')+'<h4>'+esc(nm(p))+'</h4><p>'+esc(ds(p))+'</p><div class="row"><span class="price">'+money(p.p)+'</span><button class="add" type="button" data-id="'+esc(p.id)+'">'+TX.add+'</button></div></div></article>';
     });
     out+='</div>';
   });
-  $("carta").innerHTML=total?out:'<p class="empty">No encontramos platos con esa búsqueda.</p>';
+  $("carta").innerHTML=total?out:'<p class="empty">'+TX.vacio+'</p>';
 }
 
 function cartTotal(){var t=0,n=0;Object.keys(cart).forEach(function(k){t+=cart[k].p*cart[k].q;n+=cart[k].q});return{t:t,n:n}}
 function paintCart(){
   var s=cartTotal();
   $("cartBtn").hidden=s.n===0;$("cartN").textContent=s.n;$("cartT").textContent=money(s.t);$("dTotal").textContent=money(s.t);
-  var h=Object.keys(cart).map(function(k){var it=cart[k];return '<div class="it"><div class="nm">'+esc(it.n)+'<small>'+money(it.p)+' c/u</small></div><div class="qty"><button type="button" data-m="'+esc(k)+'" aria-label="Quitar uno">−</button><span>'+it.q+'</span><button type="button" data-p="'+esc(k)+'" aria-label="Añadir uno">+</button></div></div>'}).join("");
-  $("items").innerHTML=h||'<p class="empty">Tu pedido está vacío.</p>';
+  var h=Object.keys(cart).map(function(k){var it=cart[k];return '<div class="it"><div class="nm">'+esc(it.v||it.n)+'<small>'+money(it.p)+TX.cu+'</small></div><div class="qty"><button type="button" data-m="'+esc(k)+'" aria-label="'+TX.quitar+'">−</button><span>'+it.q+'</span><button type="button" data-p="'+esc(k)+'" aria-label="'+TX.mas+'">+</button></div></div>'}).join("");
+  $("items").innerHTML=h||'<p class="empty">'+TX.pedVacio+'</p>';
 }
-function add(id){var p=prods.find(function(x){return String(x.id)===String(id)});if(!p)return;if(!cart[id])cart[id]={n:p.n,p:p.p,q:0};cart[id].q++;paintCart()}
+function add(id){var p=prods.find(function(x){return String(x.id)===String(id)});if(!p)return;if(!cart[id])cart[id]={n:p.n,v:nm(p),p:p.p,q:0};cart[id].q++;paintCart()}
 function openD(o){$("drawer").classList.toggle("open",o);document.body.style.overflow=o?"hidden":""}
 // Enlace que crea el evento en Google Calendar (hora de Caracas, 2 horas)
 function calLink(titulo,fecha,hora,detalles,lugar){
@@ -498,7 +527,7 @@ document.addEventListener("error",function(e){
 },true);
 $("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var c=b.getAttribute("data-c");cat=(cat===c)?"":c;chips();render();if($("carta").getBoundingClientRect().top<0)$("menu").scrollIntoView({behavior:"smooth"})});
 $("q").addEventListener("input",render);
-$("carta").addEventListener("click",function(e){var b=e.target.closest(".add");if(!b)return;add(b.getAttribute("data-id"));b.textContent="✓ Añadido";setTimeout(function(){b.textContent="Añadir"},900)});
+$("carta").addEventListener("click",function(e){var b=e.target.closest(".add");if(!b)return;add(b.getAttribute("data-id"));b.textContent=TX.added;setTimeout(function(){b.textContent=TX.add},900)});
 $("cartBtn").addEventListener("click",function(){openD(true)});
 $("drawer").addEventListener("click",function(e){
   if(e.target.closest("[data-close]")){openD(false);return}
@@ -515,33 +544,35 @@ $("pedido").addEventListener("submit",function(e){
   if($("p-modo").value==="Delivery")t+="\nDirección: "+$("p-dir").value.trim();
   t+="\nTeléfono: "+$("p-tel").value.trim();
   if($("p-nota").value.trim())t+="\nNota: "+$("p-nota").value.trim();
+  t+=IDIOMA_CLIENTE;
   wa(t);
   /* El pedido queda guardado en el panel del restaurante */
   var C=window.HOY_CONFIG||{},ok=$("p-ok");
   if(!C.url||!C.key)return;
-  ok.style.color="#86e0a0";ok.textContent="Guardando el pedido…";
+  ok.style.color="#86e0a0";ok.textContent=TX.guardaP;
   var items=Object.keys(cart).map(function(k){return{id:k,q:cart[k].q}});
   fetch(C.url.replace(/\/$/,"")+"/rest/v1/rpc/crear_pedido",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:C.key},
     body:JSON.stringify({p_slug:NEGOCIO,p_nombre:$("p-nombre").value,p_telefono:$("p-tel").value,p_entrega:$("p-modo").value,p_direccion:$("p-dir").value||null,p_nota:$("p-nota").value||null,p_items:items})})
   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-  .then(function(x){if(x.ok){ok.textContent="✅ Pedido guardado en el panel del restaurante. Termina de enviarlo por WhatsApp."}else{ok.style.color="#ff9a8a";ok.textContent="⚠️ "+((x.j&&x.j.message)||"No se pudo guardar; envíalo por WhatsApp.")}})
-  .catch(function(){ok.style.color="#ff9a8a";ok.textContent="⚠️ No se pudo guardar; envíalo por WhatsApp."});
+  .then(function(x){if(x.ok){ok.textContent=TX.okP}else{ok.style.color="#ff9a8a";ok.textContent="⚠️ "+((!EN&&x.j&&x.j.message)||TX.errP)}})
+  .catch(function(){ok.style.color="#ff9a8a";ok.textContent="⚠️ "+TX.errP});
 });
 $("reserva").addEventListener("submit",function(e){
   e.preventDefault();
   var pers=$("r-pers").value,masDe8=pers==="9",nota=$("r-nota").value.trim();
   var t="[DEMO] Reserva en Casa Araguaney\n\nNombre: "+$("r-nombre").value.trim()+"\nTeléfono: "+$("r-tel").value.trim()+"\nFecha: "+$("r-fecha").value+"\nHora: "+$("r-hora").value+"\nPersonas: "+(masDe8?"más de 8":pers);
   if(nota)t+="\nComentario: "+nota;
+  t+=IDIOMA_CLIENTE;
   t+="\n\n📅 Agendar en Google Calendar:\n"+calLink("Reserva: "+$("r-nombre").value.trim()+" ("+(masDe8?"más de 8":pers)+" pers.)",$("r-fecha").value,$("r-hora").value,"Casa Araguaney\nTeléfono: "+$("r-tel").value.trim()+(nota?"\nComentario: "+nota:""),"Casa Araguaney, Chacao, Caracas");
   wa(t);
   var C=window.HOY_CONFIG||{},ok=$("r-ok");
   if(!C.url||!C.key)return;
-  ok.style.color="#86e0a0";ok.textContent="Guardando en la agenda…";
+  ok.style.color="#86e0a0";ok.textContent=TX.guardaR;
   fetch(C.url.replace(/\/$/,"")+"/rest/v1/rpc/crear_reserva",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:C.key},
     body:JSON.stringify({p_slug:NEGOCIO,p_nombre:$("r-nombre").value,p_telefono:$("r-tel").value,p_fecha:$("r-fecha").value,p_hora:$("r-hora").value,p_personas:masDe8?9:parseInt(pers,10),p_notas:(masDe8?"Grupo de más de 8. ":"")+nota||null})})
   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-  .then(function(x){if(x.ok){ok.textContent="✅ Reserva guardada en la agenda. Termina de enviarla por WhatsApp."}else{ok.style.color="#ff9a8a";ok.textContent="⚠️ "+((x.j&&x.j.message)||"No se pudo guardar en la agenda; envíala por WhatsApp.")}})
-  .catch(function(){ok.style.color="#ff9a8a";ok.textContent="⚠️ No se pudo guardar en la agenda; envíala por WhatsApp."});
+  .then(function(x){if(x.ok){ok.textContent=TX.okR}else{ok.style.color="#ff9a8a";ok.textContent="⚠️ "+((!EN&&x.j&&x.j.message)||TX.errR)}})
+  .catch(function(){ok.style.color="#ff9a8a";ok.textContent="⚠️ "+TX.errR});
 });
 (function(){var d=new Date();$("r-fecha").min=d.toISOString().slice(0,10)})();
 $("toggle").addEventListener("click",function(){var o=$("nav").classList.toggle("open");this.setAttribute("aria-expanded",o)});
@@ -560,6 +591,15 @@ window.MC_ASISTENTE = {
   sugerencias: ["¿Qué me recomiendas para almorzar?", "¿Hasta qué hora abren el domingo?", "¿Cuánto cuesta el pabellón?", "¿Hacen delivery?"],
   whatsapp: function (t) { return "https://wa.me/" + (window.DEMO_WA || "584145086400") + "?text=" + encodeURIComponent("[DEMO] Casa Araguaney: " + t); }
 };
+if (window.LANG === "en") Object.assign(window.MC_ASISTENTE, {
+  idioma: "en", titulo: "Casa Araguaney assistant",
+  saludo: "Hi! 👋 I'm Casa Araguaney's assistant (sample restaurant). Ask me about the menu, prices, opening hours, delivery or bookings.",
+  sugerencias: ["What do you recommend for lunch?", "What time do you close on Sunday?", "How much is the pabellón?", "Do you deliver?"],
+  whatsapp: function (t) { return "https://wa.me/" + (window.DEMO_WA || "584145086400") + "?text=" + encodeURIComponent("[DEMO] Casa Araguaney (EN): " + t); },
+  textos: { boton: "Ask our AI", asistenteDe: "Assistant of ", sub: "Instant replies · 24/7", cerrar: "Close the assistant", placeholder: "Type your question…", tuPregunta: "Your question", enviar: "Send",
+    pie: "AI-generated answers. Please confirm prices and availability on WhatsApp.", seguirWa: "💬 Continue on WhatsApp", consulta: "I have a question: ", consultaSola: "I have a question.",
+    limite: "I've answered a lot of questions today. Message us on WhatsApp and we'll help you right away.", no_configurado: "The assistant is being set up. Meanwhile, message us on WhatsApp.", defecto: "I can't answer right now. Message us on WhatsApp and we'll help you." }
+});
 </script>
 <script>
 /* Cuenta una visita por sesión para el «Resumen» del panel */
