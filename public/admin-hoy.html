@@ -76,6 +76,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
       <button class="link" type="button" id="b-out">Salir</button>
     </div>
     <p class="sub">Lo que publiques aquí aparece en la web al instante.</p>
+    <div id="sel-box" hidden style="margin:0 0 16px"><label class="l" for="sel">Restaurante</label><select id="sel"></select></div>
 
     <div class="card">
       <label class="l">Fotos del día (hasta 3)</label>
@@ -126,7 +127,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 
     <button class="btn big" type="button" id="b-pub">Publicar en la web</button>
     <p class="msg" id="m-edit" role="status"></p>
-    <p style="text-align:center;margin-top:18px"><a class="link" href="/mesa-creativa.html#hoy" target="_blank" rel="noopener">Ver cómo queda en la web</a></p>
+    <p style="text-align:center;margin-top:18px"><a class="link" id="ver" href="/mesa-creativa.html#hoy" target="_blank" rel="noopener">Ver cómo queda en la web</a></p>
   </section>
 
 </div>
@@ -135,6 +136,12 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 var C=window.HOY_CONFIG||{},U=(C.url||"").replace(/\/$/,""),K=C.key||"";
 var $=function(i){return document.getElementById(i)};
 var SK="hoy_admin_session",slots=[null,{url:null,blob:null},{url:null,blob:null},{url:null,blob:null}];
+// Cada restaurante tiene su fila en «hoy» (slug). España: textos de ejemplo y enlace a su demo.
+var FILAS=[],FILA=null;
+var EJ={"demo-es":{nov:"Ej: Esta noche, guitarra española y flamenco en directo a las 21:30",plato:"Ej: Cocido castellano",postre:"Ej: Leche frita casera",ver:"/demo-es.html#hoy"}};
+var EJ_DEF={nov:"Ej: Hoy tenemos música en vivo a las 8 pm",plato:"Ej: Arroz meloso de mariscos",postre:"Ej: Tarta de queso con frutos rojos",ver:"/mesa-creativa.html#hoy"};
+function filtro(){return FILA?"slug=eq."+encodeURIComponent(FILA.slug):"id=eq.1"}
+function carpeta(){return (!FILA||FILA.id===1)?"":FILA.slug+"/"}
 
 function getS(){try{return JSON.parse(localStorage.getItem(SK)||"null")}catch(e){return null}}
 function setS(s){try{if(s)localStorage.setItem(SK,JSON.stringify(s));else localStorage.removeItem(SK)}catch(e){}}
@@ -172,7 +179,19 @@ function toJpeg(file){return new Promise(function(res,rej){
 async function load(){
   msg("m-edit","");$("fecha").textContent="Se publicará con la fecha de hoy: "+fechaHoy();
   var tok=await token();
-  var r=await api("/rest/v1/hoy?id=eq.1&select=*",{cache:"no-store"},tok);
+  if(!FILAS.length){
+    var rn=await api("/rest/v1/negocio_usuarios?select=negocios(slug,nombre)",{cache:"no-store"},tok);
+    if(rn.status===401)throw new Error("login");
+    var neg=rn.ok?(await rn.json()).map(function(x){return x.negocios}).filter(Boolean):[];
+    var rf=await api("/rest/v1/hoy?select=id,slug&order=id.asc",{cache:"no-store"},tok);
+    var fil=rf.ok?await rf.json():[{id:1,slug:"demo"}];
+    FILAS=fil.map(function(f){var n=neg.find(function(x){return x.slug===f.slug});return n?{id:f.id,slug:f.slug,nombre:n.nombre}:null}).filter(Boolean);
+    if(!FILAS.length)FILAS=[{id:1,slug:"demo",nombre:""}];
+    $("sel").innerHTML=FILAS.map(function(f,i){return '<option value="'+i+'">'+String(f.nombre).replace(/[<>&"]/g,"")+'</option>'}).join("");
+    $("sel-box").hidden=FILAS.length<2;FILA=FILAS[0];
+  }
+  var e=EJ[FILA.slug]||EJ_DEF;$("t-nov").placeholder=e.nov;$("t-plato").placeholder=e.plato;$("t-postre").placeholder=e.postre;$("ver").href=e.ver;
+  var r=await api("/rest/v1/hoy?"+filtro()+"&select=*",{cache:"no-store"},tok);
   if(r.status===401)throw new Error("login");
   if(!r.ok)throw new Error("No se pudieron cargar los datos actuales.");
   var a=await r.json(),d=a[0]||{};
@@ -196,7 +215,8 @@ $("login").addEventListener("submit",async function(e){
   }catch(err){msg("m-login","No hay conexión. Inténtalo de nuevo.","err")}
   finally{$("b-login").disabled=false}
 });
-$("b-out").addEventListener("click",function(){setS(null);view("login")});
+$("b-out").addEventListener("click",function(){setS(null);FILAS=[];FILA=null;view("login")});
+$("sel").addEventListener("change",function(){FILA=FILAS[+this.value];show()});
 
 var orig={};
 [1,2,3].forEach(function(n){
@@ -225,14 +245,14 @@ $("b-pub").addEventListener("click",async function(){
     for(var n=1;n<=3;n++){
       var s=slots[n];
       if(s.blob){
-        var up=await api("/storage/v1/object/hoy/foto"+n+".jpg",{method:"POST",headers:{"Content-Type":"image/jpeg","x-upsert":"true"},body:s.blob},tok);
+        var up=await api("/storage/v1/object/hoy/"+carpeta()+"foto"+n+".jpg",{method:"POST",headers:{"Content-Type":"image/jpeg","x-upsert":"true"},body:s.blob},tok);
         if(up.status===401)throw new Error("login");
         if(!up.ok)throw new Error("No se pudo subir la foto "+n+".");
-        s.url=U+"/storage/v1/object/public/hoy/foto"+n+".jpg";s.blob=null;
+        s.url=U+"/storage/v1/object/public/hoy/"+carpeta()+"foto"+n+".jpg";s.blob=null;
       }
       row["foto"+n]=s.url||null;
     }
-    var r=await api("/rest/v1/hoy?id=eq.1",{method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)},tok);
+    var r=await api("/rest/v1/hoy?"+filtro(),{method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)},tok);
     if(r.status===401)throw new Error("login");
     if(!r.ok)throw new Error("No se pudo guardar. Inténtalo de nuevo.");
     for(var k=1;k<=3;k++){slots[k].v=row.updated_at;orig[k]={url:slots[k].url,v:row.updated_at};paint(k)}

@@ -184,6 +184,16 @@ footer.site p+p{margin-top:10px}
 body:has(#cartBtn:not([hidden])) .wa-fab{transform:translateY(-70px)}
 body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale(1.06)}
 @media (prefers-reduced-motion:reduce){.wa-fab{transition:none}}
+
+/* Novedades del día */
+.hoy-box{border:1px solid rgba(201,162,39,.35);border-radius:22px;padding:28px;background:linear-gradient(160deg,rgba(201,162,39,.1),rgba(247,243,236,.02));margin-top:36px}
+.hoy-fecha{margin:0 0 18px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hoy-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.hoy-fotos img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.hoy-fotos:empty{display:none}
+.hoy-item{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.hoy-item span{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.hoy-item p{margin:0;font-family:var(--serif);font-size:1.25rem;color:var(--cream)}
 </style>
 </head>
 <body>
@@ -197,7 +207,7 @@ body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale
   <div class="wrap nav-in">
     <a class="brand" href="#inicio">La Encina<small>Taberna · Valladolid</small></a>
     <nav class="nav-links" id="links" aria-label="Secciones">
-      <a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#menu">Carta</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
+      <a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#menu">Carta</a><a href="#hoy">Hoy</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
     </nav>
     <button class="nav-toggle" id="toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -258,6 +268,22 @@ body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale
     </div>
     <div id="carta" aria-live="polite"></div>
     <p class="note">Precios de ejemplo en euros, IVA incluido, con precios habituales de Valladolid. Cada plato indica sus alérgenos (Reglamento UE 1169/2011). Las fotos son de referencia: en la web real van las del restaurante.</p>
+  </div>
+</section>
+
+<!-- ===== NOVEDADES DEL DÍA ===== -->
+<section id="hoy">
+  <div class="wrap">
+    <p class="eyebrow rv">Hoy en La Encina</p>
+    <h2 class="rv">Novedades del día</h2>
+    <p class="lead rv" style="margin-top:18px">El dueño lo actualiza cada mañana desde su móvil: fotos, plato y postre del día, y lo que pasa esta noche.</p>
+    <div class="hoy-box rv">
+      <p class="hoy-fecha" id="hoy-fecha" hidden></p>
+      <div class="hoy-fotos" id="hoy-fotos"></div>
+      <div class="hoy-item" data-k="novedades" hidden><span>Novedades</span><p></p></div>
+      <div class="hoy-item" data-k="plato" hidden><span>Plato del día</span><p></p></div>
+      <div class="hoy-item" data-k="postre" hidden><span>Postre del día</span><p></p></div>
+    </div>
   </div>
 </section>
 
@@ -561,6 +587,16 @@ fetch(C.url.replace(/\/$/,"")+"/rest/v1/rpc/registrar_visita",{method:"POST",kee
 (function(){var b=document.getElementById("mapa");if(!b)return;b.addEventListener("click",function(){
   var f=document.createElement("iframe");f.src="https://www.google.com/maps?q=Plaza+Mayor%2C+Valladolid&z=16&output=embed";f.title="Mapa de ubicación";f.loading="lazy";f.referrerPolicy="no-referrer-when-downgrade";f.allowFullscreen=true;
   b.replaceChildren(f);b.style.cursor="default";b.setAttribute("aria-label","Mapa de Google");},{once:true});})();
+</script>
+<script>
+/* Novedades del día: las publica el dueño desde el panel (Administrar → Novedades) */
+(function(){var C=window.HOY_CONFIG||{},U=(C.url||"").replace(/\/$/,""),K=C.key||"",box=document.getElementById("hoy");if(!U||!K||!box)return;
+function src(u,v){u=String(u||"");if(/^\/media\//.test(u))return u;if(u.indexOf(U+"/storage/")===0)return u+"?v="+encodeURIComponent(v||"");return ""}
+fetch(U+"/rest/v1/hoy?slug=eq.demo-es&select=*",{headers:{apikey:K},cache:"no-store"}).then(function(r){return r.ok?r.json():[]}).then(function(a){var d=a&&a[0];if(!d){box.hidden=true;return}
+var f=document.getElementById("hoy-fecha");if(d.fecha){f.textContent=d.fecha;f.hidden=false}
+box.querySelectorAll(".hoy-item").forEach(function(el){var t=d[el.getAttribute("data-k")];if(t){el.querySelector("p").textContent=t;el.hidden=false}});
+var g=document.getElementById("hoy-fotos");["foto1","foto2","foto3"].forEach(function(k,i){var s=src(d[k],d.updated_at);if(!s)return;var im=new Image(600,600);im.alt="Foto "+(i+1)+" del día";im.loading="lazy";im.onerror=function(){im.remove()};im.src=s;g.appendChild(im)});
+}).catch(function(){box.hidden=true});})();
 </script>
 </body>
 </html>
