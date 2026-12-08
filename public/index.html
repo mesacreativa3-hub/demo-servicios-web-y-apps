@@ -426,6 +426,7 @@ body.ct-lock{overflow:hidden}
 }
 .mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(15,13,10,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(201,162,39,.25);box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .35s ease-out}
 .mbar.show{transform:none}
+.mbar{transform:none}
 .mbar a{flex:1;text-align:center;padding:12px 10px;border-radius:999px;font-size:.78rem;letter-spacing:.06em;text-decoration:none;font-weight:500}
 .mbar .m-wa{background:linear-gradient(120deg,var(--gold),var(--copper));color:#17140c}
 .mbar .m-sec{color:var(--gold);border:1px solid rgba(201,162,39,.4)}
@@ -1321,7 +1322,7 @@ if (heroMedia && !matchMedia("(prefers-reduced-motion: reduce)").matches){
   }, {passive:true});
 }
 </script>
-<script>(function(){var b=document.getElementById("mbar"),h=document.getElementById("top");if(!b||!h)return;if("IntersectionObserver"in window){new IntersectionObserver(function(e){var v=!e[0].isIntersecting;b.classList.toggle("show",v);document.body.classList.toggle("mbar-on",v)}).observe(h)}else{b.classList.add("show");document.body.classList.add("mbar-on")}})();</script>
+<script>/* Barra inferior del móvil: visible siempre, desde que se abre la página */(function(){var b=document.getElementById("mbar");if(!b)return;b.classList.add("show");document.body.classList.add("mbar-on")})();</script>
 <script>
 (function(){var scr=document.getElementById("bp-scr"),sel=document.getElementById("b-estilo"),btn=document.getElementById("b-btn"),note=document.querySelector("#brief .bp-note"),ps=document.querySelector("#brief .pp-screen");if(!scr||!sel)return;
 var MODELOS={
