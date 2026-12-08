@@ -28,11 +28,12 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@300;400;500;600&display=swap"></noscript>
 
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
 <link rel="alternate" hreflang="es-VE" href="https://mesacreativaccs.com/" />
-<script src="/hoy/config.js"></script>
 <style>
 :root{
   --carbon:#0e0d0b;
@@ -198,7 +199,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 .foot a{color:var(--cream-dim);text-decoration:none;font-size:.9rem}
 .foot a:hover{color:var(--gold)}
 .foot .logo{height:48px}
-.tiny{font-size:.72rem;color:rgba(200,191,177,.5);margin-top:22px}
+.tiny{font-size:.72rem;color:rgba(200,191,177,.82);margin-top:22px}
 .legal-links a{color:var(--cream-dim)}
 /* Portfolio: primera foto a todo el ancho, sin franjas laterales */
 .shot.light.wide{aspect-ratio:3/2}
@@ -325,7 +326,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="#top"><img class="logo" src="/media/Logo_mesa_creativa_blanco.png" alt="Mesa Creativa" /></a>
+    <a href="#top"><img decoding="async" width="256" height="256" sizes="112px" class="logo" src="/media/Logo_mesa_creativa_blanco-256.webp" srcset="/media/Logo_mesa_creativa_blanco-128.webp 128w, /media/Logo_mesa_creativa_blanco-256.webp 256w" alt="Mesa Creativa" /></a>
     <nav class="nav-links" id="nav-links">
       <a href="#planes-web">Webs</a>
       <a href="#demo">Demo</a>
@@ -344,17 +345,17 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 <!-- ============ A. HERO ============ -->
 <section class="hero" id="top">
   <div class="hero-media">
-    <img src="/media/hero-bg.jpg" alt="Plato de autor fotografiado en primer plano con luz y dirección de arte premium" fetchpriority="high" />
+    <img decoding="async" width="1024" height="1536" sizes="100vw" src="/media/hero-bg-1024.webp" srcset="/media/hero-bg-600.webp 600w, /media/hero-bg-1024.webp 1024w" alt="Plato de autor fotografiado en primer plano con luz y dirección de arte premium" fetchpriority="high" />
   </div>
   <div class="wrap hero-in">
-    <p class="eyebrow rv">Webs y fotografía para hostelería · España</p>
+    <p class="eyebrow">Webs y fotografía para hostelería · España</p>
     <h1 class="hero-title-block">Tu restaurante, con web propia que se <em>saborea</em> con la vista</h1>
     <p class="lead hero-title-block">Carta digital con alérgenos, pedidos y reservas por WhatsApp, un asistente con IA que responde a tus clientes las 24 horas… y fotos de tus platos que abren el apetito. Todo hecho por Mesa Creativa.</p>
-    <div class="hero-cta rv">
+    <div class="hero-cta">
       <a class="btn btn-primary btn-lg" href="/demo-es.html">Ver la demo</a>
       <a class="btn btn-ghost btn-lg" href="#planes-web">Ver planes y precios</a>
     </div>
-    <p class="scrollhint rv">Desliza para ver los planes</p>
+    <p class="scrollhint">Desliza para ver los planes</p>
   </div>
 </section>
 
@@ -398,7 +399,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
       <p class="lead rv" style="margin-top:18px">Combinamos dirección de arte, food styling y técnica fotográfica y de vídeo para crear contenido que funciona en redes sociales, cartas digitales, catálogos y sitios web.</p>
     </div>
     <div class="about-img rv">
-      <img loading="lazy" src="/media/studio-about.jpg" alt="Sesión de fotografía gastronómica en un restaurante de alta cocina" />
+      <img decoding="async" width="1024" height="1280" sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" src="/media/studio-about-1024.webp" srcset="/media/studio-about-600.webp 600w, /media/studio-about-1024.webp 1024w" alt="Sesión de fotografía gastronómica en un restaurante de alta cocina" />
     </div>
   </div>
 </section>
@@ -447,7 +448,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Dominio .es o .com</b> el primer año</span></li>
           <li class="ver"><button type="button" class="ver-det" data-det="landing">Ver todo lo que incluye →</button></li>
         </ul>
-        <a class="btn btn-ghost" href="#" data-wa data-plan="Landing Hostelería">La quiero</a>
+        <a class="btn btn-ghost" href="#" data-wa data-plan="Landing Hostelería" aria-label="La quiero: Landing Hostelería">La quiero</a>
       </div>
       <div class="card pack rv">
         <span class="tag">Web Carta + Reservas</span>
@@ -460,7 +461,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Reservas por WhatsApp con un enlace para guardarlas en tu <b>Google Calendar</b> con comensales y platos encargados</span></li>
           <li class="ver"><button type="button" class="ver-det" data-det="carta">Ver todo lo que incluye →</button></li>
         </ul>
-        <a class="btn btn-ghost" href="#" data-wa data-plan="Web Carta + Reservas">La quiero</a>
+        <a class="btn btn-ghost" href="#" data-wa data-plan="Web Carta + Reservas" aria-label="La quiero: Web Carta + Reservas">La quiero</a>
       </div>
       <div class="card pack featured rv">
         <span class="tag">★ Recomendado · Carta Autogestionable</span>
@@ -473,7 +474,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Dominio y correo</b> propios</span></li>
           <li class="ver"><button type="button" class="ver-det" data-det="auto">Ver todo lo que incluye →</button></li>
         </ul>
-        <a class="btn btn-primary" href="#" data-wa data-plan="Carta Autogestionable">La quiero</a>
+        <a class="btn btn-primary" href="#" data-wa data-plan="Carta Autogestionable" aria-label="La quiero: Carta Autogestionable">La quiero</a>
         <a class="adm" href="/admin-hoy.html" rel="nofollow">Administrar →</a>
       </div>
       <div class="card pack rv">
@@ -487,7 +488,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>1 hora de cambios</b> al mes hechos por nosotros</span></li>
           <li class="ver"><button type="button" class="ver-det" data-det="pro">Ver todo lo que incluye →</button></li>
         </ul>
-        <a class="btn btn-ghost btn-gold-outline" href="#" data-wa data-plan="Web Pro a Medida">Pedir presupuesto</a>
+        <a class="btn btn-ghost btn-gold-outline" href="#" data-wa data-plan="Web Pro a Medida" aria-label="Pedir presupuesto: Web Pro a Medida">Pedir presupuesto</a>
         <a class="adm" href="/demo-es.html">Ver una web de ejemplo →</a>
       </div>
     </div>
@@ -513,7 +514,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
     <p class="eyebrow rv">Demo en vivo</p>
     <h2 class="rv">Pruébala como si fueras tu cliente</h2>
     <div class="demo-box">
-      <a class="demo-shot rv" href="/demo-es.html"><img src="/media/Burrata_cremosa_con_tomate_de_temporada.jpg" alt="Web de ejemplo de La Encina, taberna en Valladolid" loading="lazy"><span>La Encina · Taberna de ejemplo en Valladolid</span></a>
+      <a class="demo-shot rv" href="/demo-es.html"><img decoding="async" width="900" height="900" sizes="(min-width: 900px) 50vw, 100vw" src="/media/Burrata_cremosa_con_tomate_de_temporada-900.webp" srcset="/media/Burrata_cremosa_con_tomate_de_temporada-600.webp 600w, /media/Burrata_cremosa_con_tomate_de_temporada-900.webp 900w" alt="Web de ejemplo de La Encina, taberna en Valladolid" loading="lazy"><span>La Encina · Taberna de ejemplo en Valladolid</span></a>
       <div class="rv">
         <p class="lead">La Encina es una taberna ficticia que hemos creado para que veas todo funcionando de verdad:</p>
         <ol class="prueba">
@@ -537,11 +538,11 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
     <h2 class="rv">Trabajo seleccionado</h2>
     <p class="note rv" style="margin-top:14px">Fotografías en alta resolución, listas para tu web, tu carta y tus redes.</p>
     <div class="masonry rv" style="margin-top:40px">
-      <div class="shot light wide"><img loading="lazy" src="/media/bandeja-desayuno.jpg" alt="Bandeja de desayuno con bollería, wraps y bebidas" /></div>
-      <div class="shot light"><img loading="lazy" src="/media/croissant-chocolate.jpg" alt="Croissants de chocolate con chocolate caliente" /></div>
-      <div class="shot light"><img loading="lazy" src="/media/rollos-canela.jpg" alt="Rollos de canela con capuchino sobre mármol" /></div>
-      <div class="shot light"><img loading="lazy" src="/media/wraps-crujientes.jpg" alt="Trío de wraps crujientes con refresco" /></div>
-      <div class="shot light"><img loading="lazy" src="/media/evento-boda.jpg" alt="Bocados gourmet en catering de boda" /></div>
+      <div class="shot light wide"><img decoding="async" width="1200" height="960" sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" src="/media/bandeja-desayuno-1200.webp" srcset="/media/bandeja-desayuno-600.webp 600w, /media/bandeja-desayuno-1200.webp 1200w" alt="Bandeja de desayuno con bollería, wraps y bebidas" /></div>
+      <div class="shot light"><img decoding="async" width="1200" height="799" sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" src="/media/croissant-chocolate-1200.webp" srcset="/media/croissant-chocolate-600.webp 600w, /media/croissant-chocolate-1200.webp 1200w" alt="Croissants de chocolate con chocolate caliente" /></div>
+      <div class="shot light"><img decoding="async" width="1200" height="799" sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" src="/media/rollos-canela-1200.webp" srcset="/media/rollos-canela-600.webp 600w, /media/rollos-canela-1200.webp 1200w" alt="Rollos de canela con capuchino sobre mármol" /></div>
+      <div class="shot light"><img decoding="async" width="1200" height="849" sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" src="/media/wraps-crujientes-1200.webp" srcset="/media/wraps-crujientes-600.webp 600w, /media/wraps-crujientes-1200.webp 1200w" alt="Trío de wraps crujientes con refresco" /></div>
+      <div class="shot light"><img decoding="async" width="1200" height="799" sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" src="/media/evento-boda-1200.webp" srcset="/media/evento-boda-600.webp 600w, /media/evento-boda-1200.webp 1200w" alt="Bocados gourmet en catering de boda" /></div>
     </div>
 
   </div>
@@ -608,7 +609,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Listas para tu carta, Google y redes</span></li>
           <li class="ver"><button type="button" class="ver-det" data-det="fbasico">Ver todo lo que incluye →</button></li>
         </ul>
-        <a class="btn btn-ghost" href="#" data-wa data-plan="Pack Básico de fotografía">Lo quiero</a>
+        <a class="btn btn-ghost" href="#" data-wa data-plan="Pack Básico de fotografía" aria-label="Lo quiero: Pack Básico de fotografía">Lo quiero</a>
       </div>
       <div class="card pack rv">
         <span class="tag">Pack Esencial</span>
@@ -620,7 +621,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>1 pieza para Instagram / Facebook Ads</span></li>
           <li class="ver"><button type="button" class="ver-det" data-det="fesencial">Ver todo lo que incluye →</button></li>
         </ul>
-        <a class="btn btn-ghost" href="#" data-wa data-plan="Pack Esencial de fotografía">Lo quiero</a>
+        <a class="btn btn-ghost" href="#" data-wa data-plan="Pack Esencial de fotografía" aria-label="Lo quiero: Pack Esencial de fotografía">Lo quiero</a>
       </div>
       <div class="card pack featured rv">
         <span class="tag">★ Recomendado · Pack Profesional</span>
@@ -633,7 +634,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>QR, Google Maps, dominio y correo</span></li>
           <li class="ver"><button type="button" class="ver-det" data-det="fpro">Ver todo lo que incluye →</button></li>
         </ul>
-        <a class="btn btn-primary" href="#" data-wa data-plan="Pack Profesional (fotos + web)">Lo quiero</a>
+        <a class="btn btn-primary" href="#" data-wa data-plan="Pack Profesional (fotos + web)" aria-label="Lo quiero: Pack Profesional (fotos + web)">Lo quiero</a>
         <a class="ver-demo" href="/demo-es.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>Ver la web de ejemplo →</a>
       </div>
       <div class="card pack rv">
@@ -647,7 +648,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Retrato del chef o del equipo</span></li>
           <li class="ver"><button type="button" class="ver-det" data-det="fpremium">Ver todo lo que incluye →</button></li>
         </ul>
-        <a class="btn btn-ghost btn-gold-outline" href="#" data-wa data-plan="Pack Premium (fotos + web)">Solicitar propuesta</a>
+        <a class="btn btn-ghost btn-gold-outline" href="#" data-wa data-plan="Pack Premium (fotos + web)" aria-label="Solicitar propuesta: Pack Premium (fotos + web)">Solicitar propuesta</a>
         <a class="ver-demo" href="/demo-premium.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>Ver la web de ejemplo →</a>
       </div>
     </div>
@@ -658,12 +659,12 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <img class="logo" loading="lazy" src="/media/Logo_mesa_creativa_blanco.png" alt="Mesa Creativa" />
+      <img decoding="async" width="256" height="256" sizes="112px" class="logo" loading="lazy" src="/media/Logo_mesa_creativa_blanco-256.webp" srcset="/media/Logo_mesa_creativa_blanco-128.webp 128w, /media/Logo_mesa_creativa_blanco-256.webp 256w" alt="Mesa Creativa" />
       <a href="mailto:hola@mesacreativaccs.com">hola@mesacreativaccs.com</a>
     </div>
     <nav class="foot-links" aria-label="Secciones">
       <a href="#planes-web">Webs</a>
-      <a href="/demo-es.html">Demo</a>
+      <a href="/demo-es.html">Web de ejemplo</a>
       <a href="#paquetes">Fotografía</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#contacto">Contacto</a>
@@ -750,7 +751,7 @@ function setHeaderH(){
   if(!nav) return;
   document.documentElement.style.setProperty("--header-h", Math.round(nav.getBoundingClientRect().height) + "px");
 }
-setHeaderH();
+requestAnimationFrame(setHeaderH);
 addEventListener("resize", setHeaderH, {passive:true});
 addEventListener("orientationchange", setHeaderH);
 addEventListener("load", setHeaderH);
@@ -795,6 +796,7 @@ window.MC_ASISTENTE = {
   whatsapp: function (t) { return "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent("Hola, vengo de la web de Mesa Creativa: " + t); }
 };
 </script>
+<script src="/hoy/config.js"></script>
 <script>
 /* Cuenta una visita por sesión para el «Resumen» del panel */
 (function(){try{if(sessionStorage.getItem("mc_visita_mc_es"))return;sessionStorage.setItem("mc_visita_mc_es","1")}catch(e){}
