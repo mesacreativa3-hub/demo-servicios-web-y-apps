@@ -365,8 +365,19 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 .form-msg{display:none;font-size:.85rem;color:#e05252;margin-top:4px}
 .form-msg.show{display:block}
 
-.foot-admin{display:block;width:fit-content;margin:14px auto 0;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);opacity:.8;text-decoration:none;padding:6px 10px}
-.foot-admin:hover,.foot-admin:focus-visible{opacity:1;color:var(--gold)}
+.foot-admin{display:inline-flex;align-items:center;gap:8px;width:fit-content;margin:18px auto 0;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);text-decoration:none;padding:11px 20px;border:1px solid var(--cream-dim);border-radius:999px}
+.foot-admin:hover,.foot-admin:focus-visible{border-color:var(--gold);color:var(--gold)}
+.foot-admin svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.legal-links{margin-top:14px;font-size:.78rem}
+.legal-links a{color:var(--cream-dim)}
+.feat li.ia{align-items:center}
+.ia-ico{position:relative;flex:0 0 26px;width:26px;height:26px;margin:-2px -2px -2px -4px}
+.ia-ico img{position:absolute;inset:0;width:100%;height:100%}
+.ia-ico .parp{opacity:0;animation:ia-parp 4.6s infinite}
+@keyframes ia-parp{0%,90%,95%,97%,100%{opacity:0}91.5%,93.5%,98.5%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ia-ico .parp{animation:none}}
+.pf-cta.grande{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:12px 20px;border:1.5px solid var(--gold);border-radius:999px;font-size:.95rem;background:rgba(201,162,39,.08)}
+.pf-cta.grande svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
 /* ===== Novedades del día ===== */
 .hoy-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}
 .menu-cat .hoy-head h3{border:0;padding:0;margin:0}
@@ -662,7 +673,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
           <span class="pf-tag">Web Pro a Medida</span>
           <h3>Casa Araguaney, restaurante de ejemplo</h3>
           <p>Web completa con inicio, nosotros, servicios, galería y menú de cocina caraqueña. Tus clientes eligen platos y te los piden por WhatsApp en un minuto.</p>
-          <span class="pf-cta">Ver la web de ejemplo →</span>
+          <span class="pf-cta grande"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>Ver la web de ejemplo →</span>
         </div>
       </a>
       <div class="card ex-card ex-panel rv">
@@ -860,7 +871,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
     <div class="como-grid">
       <div class="timeline">
         <div class="tl rv"><span>Paso 1 · Eliges tu plan</span><p>Lo hablamos por WhatsApp y reservas la fecha de inicio con un <b>anticipo del 50 %</b>. La cotización es válida durante 15 días.</p></div>
-        <div class="tl rv"><span>Paso 2 · Nos envías tu material</span><p>Tu logo, tus fotos, los textos y la lista de productos o platos con precios. <b>Las fotos y los videos los pones tú</b>; si no tienes, cotizamos una sesión aparte.</p></div>
+        <div class="tl rv"><span>Paso 2 · Nos envías tu material</span><p>Tu logo, tus fotos, los textos y la lista de productos o platos con precios. <b>Las fotos y los videos los pones tú</b>: con las fotos de tu celular basta, y nosotros las optimizamos para que carguen rápido.</p></div>
         <div class="tl rv"><span>Paso 3 · Diseñamos y revisas</span><p>Te mandamos un enlace para ver tu web antes de publicarla y pides los ajustes que incluye tu plan.</p></div>
         <div class="tl rv"><span>Paso 4 · Entrega</span><p>Pagas el <b>50 % restante</b>, publicamos tu web y te entregamos su código QR. Si tu plan tiene panel, te enseñamos a usarlo.</p></div>
       </div>
@@ -974,7 +985,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Presentación de hasta 5 servicios o productos</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Hasta 6 fotos optimizadas para celular</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Botones directos a WhatsApp</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Asistente con IA 24/7</b> que responde por ti a tus clientes <em class="nuevo">Nuevo</em></span></li>
+          <li class="ia"><span class="ia-ico" aria-hidden="true"><img src="/media/ia-robot.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cerrado.webp" alt="" width="26" height="26"></span><span><b>Asistente con IA 24/7</b> que responde por ti a tus clientes <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Ubicación en Google Maps y enlaces a tus redes</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Código QR listo para imprimir</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Publicada en enlace gratuito · 1 ronda de ajustes</span></li>
@@ -992,7 +1003,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Fotos organizadas por categorías</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Buscador y filtros</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Botón «Pedir por WhatsApp» en cada producto</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Asistente con IA 24/7</b> que conoce tu catálogo y tus precios <em class="nuevo">Nuevo</em></span></li>
+          <li class="ia"><span class="ia-ico" aria-hidden="true"><img src="/media/ia-robot.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cerrado.webp" alt="" width="26" height="26"></span><span><b>Asistente con IA 24/7</b> que conoce tu catálogo y tus precios <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Código QR digital para compartir</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>2 rondas de ajustes</span></li>
         </ul>
@@ -1009,7 +1020,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Hasta 50 productos o platos</b> <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Agenda de reservas</b> en tu panel: el cliente reserva en tu web y tú confirmas desde el celular <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Pedidos en tu panel</b>: llegan por WhatsApp con el total y quedan guardados con su estado <em class="nuevo">Nuevo</em></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tú decides qué sabe tu asistente IA</b>: horario, delivery y promociones, desde el celular <em class="nuevo">Nuevo</em></span></li>
+          <li class="ia"><span class="ia-ico" aria-hidden="true"><img src="/media/ia-robot.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cerrado.webp" alt="" width="26" height="26"></span><span><b>Tú decides qué sabe tu asistente IA</b>: horario, delivery y promociones, desde el celular <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Resumen del mes</b>: visitas, preguntas a la IA, pedidos y reservas <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Alta en Google Maps</b> y QR para que tus clientes te dejen reseñas <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Dominio .com propio incluido el primer año (renovación opcional: $22 al año)</span></li>
@@ -1027,7 +1038,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
         <p class="note" style="margin-top:-8px">Cotización según alcance · + $20/mes: panel, servidor, respaldos y cambios</p>
         <ul class="feat">
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo del Catálogo Autogestionable: panel, pedidos, reservas, asistente IA, resumen del mes, Google Maps y correo</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Asistente con IA</b> que conoce todos tus servicios, políticas y eventos <em class="nuevo">Nuevo</em></span></li>
+          <li class="ia"><span class="ia-ico" aria-hidden="true"><img src="/media/ia-robot.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cerrado.webp" alt="" width="26" height="26"></span><span><b>Asistente con IA</b> que conoce todos tus servicios, políticas y eventos <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Múltiples secciones: inicio, nosotros, servicios, galería y contacto</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Catálogo sin límite de productos</b> y categorías a tu medida <em class="nuevo">Nuevo</em><br><small style="opacity:.75">Incluye la carga de hasta 100 productos. Cada 50 adicionales: +$60, o cárgalos tú gratis desde tu panel.</small></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Cotizador por WhatsApp</span></li>
@@ -1049,7 +1060,6 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
         <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Dominio .com propio:</b> $22 al año (registro y renovación)</span></li>
         <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Plan Cuidado:</b> $10/mes para Landing y Catálogo: mantenimiento, respaldo y 1 cambio pequeño al mes</span></li>
         <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cambios puntuales:</b> desde $5 (precios, textos o fotos)</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Fotos y video de tu negocio:</b> se cotiza aparte</span></li>
       </ul>
     </div>
 
@@ -1088,7 +1098,8 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
     </nav>
     <p class="tiny">Páginas web y apps para negocios · Caracas, Venezuela</p>
     <p class="tiny"><a href="/es" style="color:var(--gold)">🇪🇸 ¿Tu negocio está en España? Mira nuestros planes en euros →</a></p>
-    <a class="foot-admin" href="/admin-hoy.html" target="_top" rel="nofollow">Administrar</a>
+    <p class="legal-links"><a href="/privacidad.html">Política de privacidad</a> · <a href="/cookies.html">Política de cookies</a></p>
+    <a class="foot-admin" href="/admin-hoy.html" target="_top" rel="nofollow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Administrar</a>
   </div>
 </footer>
 
