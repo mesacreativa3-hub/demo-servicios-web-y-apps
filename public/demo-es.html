@@ -215,6 +215,12 @@ body:has(#cartBtn:not([hidden])) .wa-fab:hover{transform:translateY(-70px) scale
 .vpanel video.vert{display:block;aspect-ratio:9/16;height:min(78vh,720px);max-width:100%;margin:0 auto;border-radius:18px;object-fit:cover;background:#000}
 .video-box{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 .video-box video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+
+/* Pantalla completa: el vídeo se ve entero, sin recortes */
+video{max-width:100%}
+.video-box video,.vpanel video.vert{object-fit:contain}
+video:fullscreen{width:100%!important;height:100%!important;max-width:none;aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;margin:0!important;background:#000}
+video:-webkit-full-screen{width:100%!important;height:100%!important;max-width:none;aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;margin:0!important;background:#000}
 </style>
 <script>
 /* Idioma de la web: ?lang=en|es (se recuerda en este navegador). El restaurante recibe siempre los pedidos y reservas en español. */
