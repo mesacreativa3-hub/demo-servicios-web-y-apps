@@ -573,6 +573,9 @@ h1,h2,h3,p,li,summary,figcaption{overflow-wrap:break-word}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{color:var(--cream-dim);font-size:.96rem;padding:0 0 22px;max-width:68ch}
 .ct-txt small{display:block;font-size:.78rem;color:var(--cream-dim)}
+.panel-aviso{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:13px 16px;border:1px dashed rgba(201,162,39,.55);border-radius:14px;background:rgba(201,162,39,.06);font-size:.88rem;line-height:1.5;color:var(--cream-dim);max-width:640px}
+.panel-aviso svg{flex:0 0 18px;width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--gold);stroke-width:2}
+.panel-aviso a{color:var(--gold);font-weight:600}
 </style>
 <script>/* Copia de /hoy/config.js: si cambias la clave allí, cámbiala también aquí. La clave "publishable" es pública por diseño. */
 window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_publishable_WKVMc4D0uwPLPaa0mm5s3A_fbmhmtrs" };</script>
@@ -757,6 +760,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
         <div class="hoy-item" data-k="plato" hidden><span class="hoy-tag">Plato del día</span><p></p></div>
         <div class="hoy-item" data-k="postre" hidden><span class="hoy-tag">Postre del día</span><p></p></div>
         <p class="hoy-vacio" id="hoy-vacio">Pronto compartiremos las novedades de hoy.</p>
+        <p class="panel-aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>¿Eres el dueño?</b> Para cambiar las fotos y publicar las novedades, el plato y el postre del día, entra en el <a href="/admin-hoy.html" rel="nofollow">panel de Novedades</a> desde tu celular. Lo que publiques aparece aquí al instante.</span></p>
       </div>
 
     </div>
