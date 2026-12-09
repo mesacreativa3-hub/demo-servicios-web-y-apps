@@ -7,7 +7,9 @@
 <meta name="description" content="Web de ejemplo de Mesa Creativa para hostelería en España: taberna ficticia en Valladolid con carta con alérgenos, pedidos, reservas y asistente con IA." />
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#0e0d0b" />
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/media/la-encina-favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/media/la-encina-favicon-192.png" />
+<link rel="apple-touch-icon" href="/media/la-encina-apple-touch.png" />
 <meta property="og:title" content="La Encina · Web de ejemplo de Mesa Creativa" />
 <meta property="og:description" content="Así se ve la web de un restaurante en España: carta con alérgenos, pedidos, reservas y asistente con IA." />
 <meta property="og:image" content="/media/og-image.jpg" />
@@ -222,6 +224,9 @@ video{max-width:100%}
 .video-box video,.vpanel video.vert{object-fit:contain}
 video:fullscreen{width:100%!important;height:100%!important;max-width:none;aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;margin:0!important;background:#000}
 video:-webkit-full-screen{width:100%!important;height:100%!important;max-width:none;aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;margin:0!important;background:#000}
+.brand{display:flex;align-items:center;gap:10px}.brand-ico{display:block;width:53px;height:46px;flex:none}.brand-tx{display:block}
+@media(max-width:600px){.brand{gap:8px}.brand-ico{width:38px;height:auto}.brand small{letter-spacing:.12em;white-space:nowrap}}
+.nav-toggle{flex:none}@media(max-width:388px){.brand-ico{width:36px}.brand{font-size:1.25rem;gap:8px}.brand small{display:none}}@media(max-width:340px){.brand-tx{display:none}.brand-ico{width:44px}}
 </style>
 <script>
 /* Idioma de la web: ?lang=en|es (se recuerda en este navegador). El restaurante recibe siempre los pedidos y reservas en español. */
@@ -244,7 +249,7 @@ if(window.LANG==="en")document.documentElement.lang="en";
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#inicio">La Encina<small>Taberna · Valladolid</small></a>
+    <a class="brand" href="#inicio"><img class="brand-ico" src="/media/la-encina-arbol-46.webp" srcset="/media/la-encina-arbol-46.webp 1x, /media/la-encina-arbol-92.webp 2x" width="53" height="46" alt="" decoding="async"><span class="brand-tx">La Encina<small>Taberna · Valladolid</small></span></a>
     <nav class="nav-links" id="links" aria-label="Secciones">
       <a href="#nosotros">Nosotros</a><a href="#video">Vídeo</a><a href="#servicios">Servicios</a><a href="#menu">Carta</a><a href="#hoy">Hoy</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a>
     </nav>
