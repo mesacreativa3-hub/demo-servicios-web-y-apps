@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mis proveedores · Administración</title>
+<link rel="stylesheet" href="/panel/panel.css">
+<style>
+.bar{display:flex;gap:10px;align-items:center;margin:8px 0 4px;flex-wrap:wrap}
+.bar input{flex:1;min-width:180px}
+.falta-res{display:flex;align-items:center;gap:12px;border-color:rgba(201,162,39,.55);background:rgba(201,162,39,.07)}
+.falta-res b{font-size:1.6rem;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.falta-res span{color:var(--dim);font-size:.9rem}
+.prov-top{display:flex;align-items:flex-start;gap:10px}
+.prov-nom{font-weight:700;font-size:1.08rem;line-height:1.3}
+.cat{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,162,39,.5);border-radius:999px;padding:3px 9px;margin-left:auto;white-space:nowrap}
+.acc .btn{flex:1 1 auto}
+.ins{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.ins-t{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.ins li{display:flex;align-items:center;gap:10px;padding:7px 0}
+.ins .nm{flex:1;min-width:0;line-height:1.3}
+.ins .nm small{display:block;color:var(--dim);font-size:.8rem}
+.ins li.falta .nm{color:var(--gold);font-weight:600}
+.chk{flex:none;font:inherit;font-size:.78rem;border:1px solid var(--line);background:none;color:var(--dim);border-radius:999px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+.chk.on{border-color:var(--gold);background:var(--gold);color:#17140c;font-weight:700}
+.cant{flex:none;width:70px!important;padding:7px 8px!important;text-align:center;font-size:.95rem!important}
+.x{flex:none;background:none;border:0;color:var(--dim);font-size:1.1rem;cursor:pointer;padding:4px 6px;border-radius:8px}
+.x:hover,.x:focus-visible{color:var(--err)}
+.add{display:flex;gap:8px;margin-top:8px}
+.add input{flex:1;min-width:0;padding:9px 12px}
+.pedir{width:100%;margin-top:12px}
+.hecho{width:100%;margin-top:8px}
+.demo-nota{border-style:dashed;color:var(--dim);font-size:.88rem}
+</style>
+<script src="/hoy/config.js"></script>
+</head>
+<body>
+<div class="box">
+
+  <section id="v-login" hidden>
+    <h1>Mis proveedores</h1>
+    <p class="sub">Entra con tu correo y contraseña para ver y llamar a tus proveedores.</p>
+    <form class="card" id="login" autocomplete="on">
+      <label class="l" for="em">Correo</label>
+      <input type="email" id="em" autocomplete="username" required>
+      <label class="l" for="pw">Contraseña</label>
+      <input type="password" id="pw" autocomplete="current-password" required>
+      <p class="msg" id="m-login" role="status"></p>
+      <button class="btn big" type="submit" id="b-login" style="margin-top:10px">Entrar</button>
+    </form>
+  </section>
+
+  <section id="v-panel" hidden>
+    <nav class="paneles" aria-label="Paneles">
+      <a href="/admin-catalogo.html">Catálogo</a>
+      <a href="/admin-pedidos.html">Pedidos</a>
+      <a href="/admin-reservas.html">Reservas</a>
+      <a href="/admin-asistente.html">Asistente IA</a>
+      <a href="/admin-resumen.html">Resumen</a>
+      <a href="/admin-hoy.html">Novedades</a>
+      <a href="/admin-proveedores.html" class="on" aria-current="page">Proveedores</a>
+    </nav>
+    <div class="top">
+      <h1 id="titulo">Proveedores</h1>
+      <button class="link" type="button" id="b-out">Salir</button>
+    </div>
+    <p class="sub">Tus proveedores y lo que les compras. Marca lo que se está acabando y pídelo por WhatsApp con un toque. Solo tú ves esta lista.</p>
+    <div id="sel-box" hidden><label class="l" for="sel">Negocio</label><select id="sel"></select></div>
+    <div class="card demo-nota" id="demo-nota" hidden>Demo: los proveedores y teléfonos son inventados. Aquí no se llama a nadie y WhatsApp se abre para que elijas tú el contacto. Puedes probar todo: los datos vuelven a su estado inicial cada hora.</div>
+    <div class="card falta-res" id="resumen" hidden><b id="n-faltan">0</b><span id="t-faltan"></span></div>
+    <div class="bar">
+      <input type="search" id="q" placeholder="Buscar proveedor o artículo…" aria-label="Buscar proveedor o artículo">
+      <button class="btn sm" type="button" id="b-new">+ Nuevo proveedor</button>
+    </div>
+    <div class="tabs" id="filtros" role="tablist"></div>
+    <p class="msg" id="m-panel" role="status"></p>
+    <div id="lista"></div>
+  </section>
+
+</div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="e-title">
+  <form class="card" id="edit">
+    <div class="top"><h1 id="e-title" style="font-size:1.2rem">Proveedor</h1><button class="link" type="button" id="e-close">Cerrar</button></div>
+    <label class="l" for="e-nombre">Empresa</label>
+    <input type="text" id="e-nombre" maxlength="120" required placeholder="Ej.: Bebidas Pisuerga">
+    <div class="two">
+      <div><label class="l" for="e-contacto">Persona de contacto</label><input type="text" id="e-contacto" maxlength="80" placeholder="Ej.: Javier"></div>
+      <div><label class="l" for="e-cat">Qué te vende</label><input type="text" id="e-cat" maxlength="40" list="cats" placeholder="Ej.: Bebidas"><datalist id="cats"></datalist></div>
+    </div>
+    <div class="two">
+      <div><label class="l" for="e-tel">Teléfono</label><input type="tel" id="e-tel" maxlength="30" autocomplete="off"></div>
+      <div><label class="l" for="e-wa">WhatsApp</label><input type="tel" id="e-wa" maxlength="30" autocomplete="off" placeholder="Si es otro número"></div>
+    </div>
+    <label class="l" for="e-dias">Días de pedido o reparto</label>
+    <input type="text" id="e-dias" maxlength="160" placeholder="Ej.: Pedir lunes y jueves antes de las 12">
+    <label class="l" for="e-notas">Notas</label>
+    <textarea id="e-notas" maxlength="600" placeholder="Pedido mínimo, forma de pago, horario…"></textarea>
+    <p class="msg" id="m-edit" role="status"></p>
+    <div class="acc" style="margin-top:14px">
+      <button class="btn" type="submit" id="e-save">Guardar</button>
+      <button class="btn danger" type="button" id="e-del">Borrar proveedor</button>
+    </div>
+  </form>
+</div>
+
+<script src="/panel/panel.js"></script>
+<script>
+(function(){
+"use strict";
+var P=window.Panel,$=P.$,esc=P.esc,neg=null,provs=[],ins=[],filtro="todos",editing=null,pedidos={};
+function demo(){return !!(neg&&/^demo(-es)?$/.test(neg.slug))}
+function negNombre(){return String(neg.nombre||"").replace(/\s*\((restaurante|negocio) de ejemplo\)\s*$/i,"")}
+function insDe(id){return ins.filter(function(i){return i.proveedor_id===id}).sort(function(a,b){return a.orden-b.orden||String(a.creado).localeCompare(b.creado)})}
+function faltan(id){return insDe(id).filter(function(i){return i.falta})}
+function waNum(p){return p.whatsapp||p.telefono||""}
+function waLink(p,texto){
+  if(demo()||!waNum(p))return "https://wa.me/?text="+encodeURIComponent(texto);
+  return P.wa(waNum(p),texto);
+}
+function saludo(p){return "Hola"+(p.contacto?" "+p.contacto:"")+", te escribo de "+negNombre()+"."}
+function textoPedido(p){
+  var l=faltan(p.id).map(function(i){
+    var q=String(i.cantidad||"").trim();
+    return "• "+(q?q+" × ":"")+i.nombre+(i.unidad?" ("+i.unidad+")":"");
+  });
+  return saludo(p)+" Quiero hacer un pedido:\n"+l.join("\n")+"\n\n¿Me confirmas cuándo lo traes? Gracias.";
+}
+
+async function cargar(n){
+  neg=n;
+  $("titulo").textContent=P.negocios.length>1?"Proveedores":"Proveedores · "+negNombre();
+  $("demo-nota").hidden=!demo();
+  $("e-tel").placeholder=n.moneda==="EUR"?"Ej.: +34 600 123 456":"Ej.: 0414 123 4567";
+  provs=await P.call("/rest/v1/proveedores?negocio_id=eq."+n.id+"&select=id,nombre,contacto,telefono,whatsapp,categoria,dias,notas,creado&order=creado.asc",{cache:"no-store"});
+  ins=await P.call("/rest/v1/insumos?negocio_id=eq."+n.id+"&select=id,proveedor_id,nombre,unidad,falta,cantidad,orden,creado&order=orden.asc",{cache:"no-store"});
+  pintar();
+}
+function cats(){var s={};provs.forEach(function(p){if(p.categoria)s[p.categoria]=1});return Object.keys(s).sort()}
+function pintarFiltros(){
+  var nf=provs.filter(function(p){return faltan(p.id).length}).length;
+  var h='<button type="button" data-f="todos"'+(filtro==="todos"?' class="on"':'')+'>Todos</button>'+
+        '<button type="button" data-f="faltan"'+(filtro==="faltan"?' class="on"':'')+'>Por pedir'+(nf?'<span class="badge">'+nf+'</span>':'')+'</button>';
+  cats().forEach(function(c){h+='<button type="button" data-f="c:'+esc(c)+'"'+(filtro==="c:"+c?' class="on"':'')+'>'+esc(c)+'</button>'});
+  $("filtros").innerHTML=h;
+  $("cats").innerHTML=cats().map(function(c){return '<option value="'+esc(c)+'">'}).join("");
+}
+function pintar(){
+  pintarFiltros();
+  var tot=ins.filter(function(i){return i.falta}).length,np=provs.filter(function(p){return faltan(p.id).length}).length;
+  $("resumen").hidden=!tot;$("n-faltan").textContent=tot;
+  $("t-faltan").textContent=(tot===1?"artículo por pedir":"artículos por pedir")+" a "+np+(np===1?" proveedor":" proveedores")+". Toca «Pedir por WhatsApp» en cada uno.";
+  var q=$("q").value.trim().toLowerCase();
+  var lista=provs.filter(function(p){
+    if(filtro==="faltan"&&!faltan(p.id).length)return false;
+    if(filtro.indexOf("c:")===0&&p.categoria!==filtro.slice(2))return false;
+    if(!q)return true;
+    var t=[p.nombre,p.contacto,p.categoria,p.notas].concat(insDe(p.id).map(function(i){return i.nombre})).join(" ").toLowerCase();
+    return t.indexOf(q)>=0;
+  });
+  if(!provs.length){$("lista").innerHTML='<div class="card"><p class="sub" style="margin:0">Todavía no tienes proveedores. Pulsa «+ Nuevo proveedor» para añadir el primero.</p></div>';return}
+  if(!lista.length){$("lista").innerHTML='<div class="card"><p class="sub" style="margin:0">'+(filtro==="faltan"?"No falta nada por pedir. 👍":"No hay proveedores que coincidan.")+'</p></div>';return}
+  $("lista").innerHTML=lista.map(tarjeta).join("");
+}
+function tarjeta(p){
+  var it=insDe(p.id),fl=it.filter(function(i){return i.falta}),tel=p.telefono||p.whatsapp;
+  var h='<div class="card" data-p="'+p.id+'">'+
+    '<div class="prov-top"><div><div class="prov-nom">'+esc(p.nombre)+'</div>'+
+    (p.contacto?'<div class="det">👤 '+esc(p.contacto)+(tel?' · '+esc(tel):'')+'</div>':(tel?'<div class="det">'+esc(tel)+'</div>':''))+'</div>'+
+    (p.categoria?'<span class="cat">'+esc(p.categoria)+'</span>':'')+'</div>'+
+    (p.dias?'<div class="det">🗓 '+esc(p.dias)+'</div>':'')+
+    (p.notas?'<div class="det">📝 '+esc(p.notas)+'</div>':'')+
+    '<div class="acc">'+
+      (tel?(demo()?'<button class="btn sm ghost" type="button" data-a="llamar-demo">📞 Llamar</button>':'<a class="btn sm ghost" href="tel:'+esc(String(tel).replace(/[^0-9+]/g,""))+'">📞 Llamar</a>'):'')+
+      (waNum(p)?'<a class="btn sm wa" target="_blank" rel="noopener" href="'+esc(waLink(p,saludo(p)+" "))+'">💬 WhatsApp</a>':'')+
+      '<button class="btn sm ghost" type="button" data-a="editar">✏️ Editar</button>'+
+    '</div>'+
+    '<ul class="ins"><li class="ins-t" style="padding:0">Lo que le compras · marca lo que falta</li>'+
+    it.map(function(i){
+      return '<li data-i="'+i.id+'"'+(i.falta?' class="falta"':'')+'>'+
+        '<button type="button" class="chk'+(i.falta?' on':'')+'" data-a="falta" aria-pressed="'+(i.falta?"true":"false")+'">'+(i.falta?'⚠ Falta':'✓ Hay')+'</button>'+
+        '<span class="nm">'+esc(i.nombre)+(i.unidad?'<small>'+esc(i.unidad)+'</small>':'')+'</span>'+
+        (i.falta?'<input class="cant" type="text" inputmode="decimal" maxlength="40" value="'+esc(i.cantidad||"")+'" placeholder="Cant." aria-label="Cantidad a pedir de '+esc(i.nombre)+'">':'')+
+        '<button type="button" class="x" data-a="quitar" aria-label="Quitar '+esc(i.nombre)+'">×</button></li>';
+    }).join("")+'</ul>'+
+    '<form class="add" data-add><input type="text" maxlength="120" placeholder="Ej.: Cerveza, caja de 24" aria-label="Nuevo artículo de '+esc(p.nombre)+'"><button class="btn sm ghost" type="submit">+ Añadir</button></form>'+
+    (fl.length&&waNum(p)?'<a class="btn wa pedir" target="_blank" rel="noopener" data-a="pedir" href="'+esc(waLink(p,textoPedido(p)))+'">🛒 Pedir lo que falta ('+fl.length+') por WhatsApp</a>':'')+
+    (fl.length&&!waNum(p)?'<p class="det" style="margin-top:10px">Añade su WhatsApp (✏️ Editar) para enviarle el pedido con un toque.</p>':'')+
+    (fl.length&&pedidos[p.id]?'<button class="btn ghost hecho" type="button" data-a="hecho">✓ Ya lo pedí: marcar todo como «Hay»</button>':'')+
+    '</div>';
+  return h;
+}
+function provDe(el){var c=el.closest("[data-p]");return c&&provs.find(function(p){return p.id===c.getAttribute("data-p")})}
+function insDeEl(el){var li=el.closest("[data-i]");return li&&ins.find(function(i){return i.id===li.getAttribute("data-i")})}
+async function patchIns(id,data){await P.call("/rest/v1/insumos?id=eq."+id,{method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(data)})}
+
+$("lista").addEventListener("click",async function(e){
+  var b=e.target.closest("[data-a]");if(!b)return;
+  var a=b.getAttribute("data-a"),p=provDe(b);
+  if(a==="pedir"){pedidos[p.id]=1;setTimeout(pintar,400);return}
+  if(a==="llamar-demo"){P.msg("m-panel","En la demo no se llama a nadie. En tu panel, este botón abre la llamada al momento.","");return}
+  if(a==="editar"){abrir(p);return}
+  if(a==="falta"){
+    var i=insDeEl(b),v=!i.falta;b.disabled=true;
+    try{await patchIns(i.id,v?{falta:true}:{falta:false,cantidad:null});i.falta=v;if(!v)i.cantidad=null;pintar();
+      if(v){var inp=document.querySelector('[data-i="'+i.id+'"] .cant');if(inp)inp.focus()}}
+    catch(err){P.fail(err);b.disabled=false}
+    return;
+  }
+  if(a==="quitar"){
+    var it=insDeEl(b);if(!confirm("¿Quitar «"+it.nombre+"» de "+p.nombre+"?"))return;
+    try{await P.call("/rest/v1/insumos?id=eq."+it.id,{method:"DELETE",headers:{Prefer:"return=minimal"}});ins=ins.filter(function(x){return x!==it});pintar()}
+    catch(err){P.fail(err)}
+    return;
+  }
+  if(a==="hecho"){
+    b.disabled=true;
+    try{await P.call("/rest/v1/insumos?proveedor_id=eq."+p.id+"&falta=is.true",{method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({falta:false,cantidad:null})});
+      faltan(p.id).forEach(function(i){i.falta=false;i.cantidad=null});delete pedidos[p.id];pintar();P.msg("m-panel","✅ Pedido a "+p.nombre+" anotado. Todo marcado como «Hay».","ok")}
+    catch(err){P.fail(err);b.disabled=false}
+  }
+});
+$("lista").addEventListener("change",async function(e){
+  if(!e.target.classList.contains("cant"))return;
+  var i=insDeEl(e.target),v=e.target.value.trim()||null;
+  try{await patchIns(i.id,{cantidad:v});i.cantidad=v;
+    var p=provs.find(function(x){return x.id===i.proveedor_id}),btn=document.querySelector('[data-p="'+p.id+'"] .pedir');
+    if(btn)btn.href=waLink(p,textoPedido(p));P.msg("m-panel","✅ Cantidad guardada","ok")}
+  catch(err){P.fail(err)}
+});
+$("lista").addEventListener("submit",async function(e){
+  var f=e.target.closest("[data-add]");if(!f)return;e.preventDefault();
+  var p=provDe(f),inp=f.querySelector("input"),txt=inp.value.trim();if(!txt)return;
+  var m=txt.match(/^(.+?),\s*(.+)$/),nombre=m?m[1]:txt,unidad=m?m[2]:null;
+  try{f.querySelector("button").disabled=true;
+    var r=await P.call("/rest/v1/insumos?select=id,proveedor_id,nombre,unidad,falta,cantidad,orden,creado",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=representation"},
+      body:JSON.stringify({negocio_id:neg.id,proveedor_id:p.id,nombre:nombre,unidad:unidad,orden:insDe(p.id).length+1})});
+    ins.push(r[0]);pintar();var ni=document.querySelector('[data-p="'+p.id+'"] [data-add] input');if(ni)ni.focus()}
+  catch(err){P.fail(err)}
+});
+$("filtros").addEventListener("click",function(e){var b=e.target.closest("button[data-f]");if(!b)return;filtro=b.getAttribute("data-f");pintar()});
+$("q").addEventListener("input",pintar);
+
+function abrir(p){
+  editing=p||null;P.msg("m-edit","");
+  $("e-title").textContent=p?"Editar proveedor":"Nuevo proveedor";
+  ["nombre","contacto","dias","notas"].forEach(function(k){$("e-"+k).value=p&&p[k]?p[k]:""});
+  $("e-cat").value=p&&p.categoria?p.categoria:"";$("e-tel").value=p&&p.telefono?p.telefono:"";$("e-wa").value=p&&p.whatsapp&&p.whatsapp!==p.telefono?p.whatsapp:"";
+  $("e-del").hidden=!p;$("sheet").hidden=false;$("sheet").querySelector(".card").scrollTop=0;setTimeout(function(){$("e-nombre").focus()},50);
+}
+function cerrar(){$("sheet").hidden=true;editing=null}
+$("b-new").addEventListener("click",function(){abrir(null)});
+$("e-close").addEventListener("click",cerrar);
+$("sheet").addEventListener("click",function(e){if(e.target===this)cerrar()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("sheet").hidden)cerrar()});
+$("edit").addEventListener("submit",async function(e){
+  e.preventDefault();var btn=$("e-save");btn.disabled=true;P.msg("m-edit","Guardando…");
+  var v=function(id){return $(id).value.trim()||null};
+  var data={nombre:v("e-nombre"),contacto:v("e-contacto"),categoria:v("e-cat"),telefono:v("e-tel"),whatsapp:v("e-wa")||v("e-tel"),dias:v("e-dias"),notas:v("e-notas")};
+  try{
+    if(!data.nombre)throw new Error("Escribe el nombre del proveedor.");
+    if(editing){await P.call("/rest/v1/proveedores?id=eq."+editing.id,{method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(data)});Object.assign(editing,data)}
+    else{data.negocio_id=neg.id;var r=await P.call("/rest/v1/proveedores?select=id,nombre,contacto,telefono,whatsapp,categoria,dias,notas,creado",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify(data)});provs.push(r[0])}
+    cerrar();filtro="todos";pintar();P.msg("m-panel","✅ Proveedor guardado.","ok");
+  }catch(err){if(err.message==="login"){cerrar();P.fail(err)}else P.msg("m-edit",err.message,"err")}
+  finally{btn.disabled=false}
+});
+$("e-del").addEventListener("click",async function(){
+  if(!editing)return;
+  if(!confirm("¿Borrar a «"+editing.nombre+"» y su lista de artículos? No se puede deshacer."))return;
+  try{await P.call("/rest/v1/proveedores?id=eq."+editing.id,{method:"DELETE",headers:{Prefer:"return=minimal"}});
+    var id=editing.id;provs=provs.filter(function(p){return p.id!==id});ins=ins.filter(function(i){return i.proveedor_id!==id});cerrar();pintar();P.msg("m-panel","Proveedor borrado.","ok")}
+  catch(err){P.fail(err,"m-edit")}
+});
+
+P.iniciar({alCargar:cargar,excluir:["mesa-creativa"]});
+})();
+</script>
+</body>
+</html>
