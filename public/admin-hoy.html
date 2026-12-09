@@ -136,7 +136,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 (function(){
 var C=window.HOY_CONFIG||{},U=(C.url||"").replace(/\/$/,""),K=C.key||"";
 var $=function(i){return document.getElementById(i)};
-var SK="hoy_admin_session",slots=[null,{url:null,blob:null},{url:null,blob:null},{url:null,blob:null}];
+var SK="catalogo_admin_session",slots=[null,{url:null,blob:null},{url:null,blob:null},{url:null,blob:null}];
 // Cada restaurante tiene su fila en «hoy» (slug). España: textos de ejemplo y enlace a su demo.
 var FILAS=[],FILA=null;
 var EJ={"demo-es":{nov:"Ej: Esta noche, guitarra española y flamenco en directo a las 21:30",plato:"Ej: Cocido castellano",postre:"Ej: Leche frita casera",ver:"/demo-es.html#hoy"}};
@@ -144,6 +144,7 @@ var EJ_DEF={nov:"Ej: Hoy tenemos música en vivo a las 8 pm",plato:"Ej: Arroz me
 function filtro(){return FILA?"slug=eq."+encodeURIComponent(FILA.slug):"id=eq.1"}
 function carpeta(){return (!FILA||FILA.id===1)?"":FILA.slug+"/"}
 
+try{if(!localStorage.getItem("catalogo_admin_session")&&localStorage.getItem("hoy_admin_session"))localStorage.setItem("catalogo_admin_session",localStorage.getItem("hoy_admin_session"));localStorage.removeItem("hoy_admin_session")}catch(e){}
 function getS(){try{return JSON.parse(localStorage.getItem(SK)||"null")}catch(e){return null}}
 function setS(s){try{if(s)localStorage.setItem(SK,JSON.stringify(s));else localStorage.removeItem(SK)}catch(e){}}
 function msg(id,t,cls){var m=$(id);m.textContent=t||"";m.className="msg"+(cls?" "+cls:"")}
