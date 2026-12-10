@@ -477,9 +477,10 @@ if(window.LANG==="en")document.documentElement.lang="en";
       <div><label for="r-nota">Comentario (opcional)</label><input id="r-nota" maxlength="140" placeholder="Cumpleaños, trona, terraza, celíaco…"></div>
       <label class="acepto" for="r-acepto"><input type="checkbox" id="r-acepto" required><span>He leído y acepto la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>, también para los datos de alergias que indique.</span></label>
       <small class="info-rgpd">Responsable: Mesa Creativa (en tu web, el propio restaurante). Finalidad: gestionar tu reserva o pedido. Puedes acceder, rectificar y suprimir tus datos. Más información en la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</small>
+      <p class="demo-aviso" role="note"></p>
       <button class="btn btn-primary" type="submit" style="margin-top:6px">Reservar</button>
       <p id="r-ok" role="status" style="min-height:1.4em;margin:8px 0 0;font-size:.9rem;color:#86e0a0"></p>
-      <p style="font-size:.78rem;color:var(--cream-dim);margin:0">Tu reserva queda en la agenda del restaurante y se abre WhatsApp para confirmarla. Demo: se borra sola a los 7 días.</p>
+      <p class="demo-solo-vivo" style="font-size:.78rem;color:var(--cream-dim);margin:0">Tu reserva queda en la agenda del restaurante y se abre WhatsApp para confirmarla. Demo: se borra sola a los 7 días.</p>
     </form>
   </div>
 </section>
@@ -514,6 +515,7 @@ if(window.LANG==="en")document.documentElement.lang="en";
         <div><label for="p-nota">Nota (opcional)</label><input id="p-nota" maxlength="160" placeholder="Sin cebolla, alergias, salsa aparte…"></div>
         <label class="acepto" for="p-acepto"><input type="checkbox" id="p-acepto" required><span>He leído y acepto la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>, también para los datos de alergias que indique.</span></label>
         <small class="info-rgpd">Responsable: Mesa Creativa (en tu web, el propio restaurante). Finalidad: gestionar tu reserva o pedido. Puedes acceder, rectificar y suprimir tus datos. Más información en la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</small>
+        <p class="demo-aviso" role="note"></p>
         <button class="btn btn-primary" type="submit">Enviar pedido</button>
         <p id="p-ok" role="status" style="min-height:1.2em;margin:6px 0 0;font-size:.88rem;color:#86e0a0"></p>
       </form>
@@ -521,6 +523,7 @@ if(window.LANG==="en")document.documentElement.lang="en";
   </div>
 </div>
 
+<script src="/demo/demo-comun.js"></script>
 <script>
 var WEBP_OK=["Arroz_meloso_de_marisco", "Burrata_cremosa_con_tomate_de_temporada", "Croquetas_caseras_de_jamon_iberico", "Ensaladilla_de_la_casa", "Entrecot_a_la_brasa", "Gambas_al_ajillo", "Tarta_de_queso_con_frutos_rojos", "Torrija_caramelizada", "bandeja-desayuno", "bikini_iberico_cortado_copia", "croissant-chocolate", "fajita_cherry_y_tres_quesos_copia_2", "rollos-canela", "sandwich", "sandwich_de_la_aldea_3_copia", "wraps-crujientes"];function wimg(u){var m=/^\/media\/([A-Za-z0-9_.-]+)\.jpg$/.exec(u||"");return m&&WEBP_OK.indexOf(m[1])>=0?"/media/"+m[1]+"-600.webp":u}
 
@@ -631,7 +634,8 @@ function paintCart(){
   $("items").innerHTML=h||'<p class="empty">'+TX.pedVacio+'</p>';
 }
 function add(id){var p=prods.find(function(x){return String(x.id)===String(id)});if(!p)return;if(!cart[id])cart[id]={n:p.n,v:nm(p),p:p.p,q:0};cart[id].q++;paintCart()}
-function openD(o){$("drawer").classList.toggle("open",o);document.body.style.overflow=o?"hidden":""}
+function openD(o){$("drawer").classList.toggle("open",o);document.body.style.overflow=o?"hidden":"";DemoComun.dialogo($("drawer"),o)}
+DemoComun.dialogo($("drawer"),false);
 // Enlace que crea el evento en Google Calendar (hora de Madrid, 2 horas)
 function calLink(titulo,fecha,hora,detalles,lugar){
   var f=String(fecha||"").replace(/-/g,""),h=String(hora||"00:00").slice(0,5).split(":");
@@ -679,6 +683,7 @@ $("pedido").addEventListener("submit",function(e){
   t+="\nTeléfono: "+$("p-tel").value.trim();
   if($("p-nota").value.trim())t+="\nNota: "+$("p-nota").value.trim();
   t+=IDIOMA_CLIENTE;
+  if(!DemoComun.vivo){DemoComun.simular($("p-ok"),t);return}
   wa(t);
   /* El pedido queda guardado en el panel del restaurante */
   var C=window.HOY_CONFIG||{},ok=$("p-ok");
@@ -699,6 +704,7 @@ $("reserva").addEventListener("submit",function(e){
   if(nota)t+="\nComentario: "+nota;
   t+=IDIOMA_CLIENTE;
   t+="\n\n📅 Agendar en Google Calendar:\n"+calLink("Reserva: "+$("r-nombre").value.trim()+" ("+(masDe8?"más de 8":pers)+" pers.)",$("r-fecha").value,$("r-hora").value,"La Encina\nCliente: "+$("r-nombre").value.trim()+"\nTeléfono: "+$("r-tel").value.trim()+"\nComensales: "+comens+(platos?"\nPlatos / encargo: "+platos:"")+(nota?"\nComentario: "+nota:""),"La Encina, Calle de Ejemplo 12, Valladolid");
+  if(!DemoComun.vivo){DemoComun.simular($("r-ok"),t);return}
   wa(t);
   var C=window.HOY_CONFIG||{},ok=$("r-ok");
   if(!C.url||!C.key)return;
@@ -751,13 +757,14 @@ tabs.forEach((t,i)=>{t.addEventListener("click",()=>sel(t));t.addEventListener("
 <script>
 /* Visor de la galería: tocar para ampliar, flechas y Esc */
 {const v=document.getElementById("visor"),bs=[...document.querySelectorAll(".gal-xl button")],im=v.querySelector("img"),cap=v.querySelector("p");let k=0;
-const show=i=>{k=(i+bs.length)%bs.length;const g=bs[k].querySelector("img");im.src=g.src;im.alt=g.alt;cap.textContent=bs[k].querySelector("span").textContent;v.hidden=false};
+const show=i=>{k=(i+bs.length)%bs.length;const g=bs[k].querySelector("img");im.src=g.src;im.alt=g.alt;cap.textContent=bs[k].querySelector("span").textContent;if(v.hidden){v.hidden=false;DemoComun.dialogo(v,true,v.querySelector(".x"))}};
+const cerrar=()=>{if(!v.hidden){v.hidden=true;DemoComun.dialogo(v,false)}};
 bs.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
-v.querySelector(".x").addEventListener("click",()=>v.hidden=true);
+v.querySelector(".x").addEventListener("click",cerrar);
 v.querySelector(".prev").addEventListener("click",e=>{e.stopPropagation();show(k-1)});
 v.querySelector(".next").addEventListener("click",e=>{e.stopPropagation();show(k+1)});
-v.addEventListener("click",e=>{if(e.target===v)v.hidden=true});
-document.addEventListener("keydown",e=>{if(v.hidden)return;if(e.key==="Escape")v.hidden=true;if(e.key==="ArrowLeft")show(k-1);if(e.key==="ArrowRight")show(k+1)});}
+v.addEventListener("click",e=>{if(e.target===v)cerrar()});
+document.addEventListener("keydown",e=>{if(v.hidden)return;if(e.key==="Escape")cerrar();if(e.key==="ArrowLeft")show(k-1);if(e.key==="ArrowRight")show(k+1)});}
 </script>
 <script src="/asistente/asistente.js" defer></script>
 <script>

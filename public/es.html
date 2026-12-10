@@ -319,6 +319,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 .det .feat{margin:0 0 16px}
 .det .det-ideal{font-size:.9rem;color:var(--cream-dim);margin:0 0 20px}
 .det-x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--cream);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px}
+.rutas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px;max-width:760px}.ruta{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid rgba(201,162,39,.45);border-radius:16px;background:rgba(14,13,11,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.ruta b{font-family:var(--serif,inherit);font-size:1.15rem;line-height:1.25;color:var(--cream)}.ruta span{font-size:.9rem;line-height:1.45;color:var(--cream-dim)}.ruta .ruta-precio{color:var(--gold);font-weight:600;font-size:.85rem}.ruta-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:4px}.ruta-links a{color:var(--cream);font-weight:600;font-size:.9rem;text-decoration:underline;text-decoration-color:rgba(201,162,39,.7);text-underline-offset:4px}.ruta-links a:first-child{color:var(--gold)}@media(max-width:640px){.rutas{grid-template-columns:1fr;margin-top:24px}.ruta{padding:15px 16px}}
 </style>
 </head>
 <body>
@@ -351,9 +352,19 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
     <p class="eyebrow">Webs y fotografía para hostelería · España</p>
     <h1 class="hero-title-block">Tu restaurante, con web propia que se <em>saborea</em> con la vista</h1>
     <p class="lead hero-title-block">Carta digital con alérgenos, pedidos y reservas por WhatsApp, un asistente con IA que responde a tus clientes las 24 horas… y fotos de tus platos que abren el apetito. Todo hecho por Mesa Creativa.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary btn-lg" href="/demo-es.html">Ver la demo</a>
-      <a class="btn btn-ghost btn-lg" href="#planes-web">Ver planes y precios</a>
+    <div class="rutas" role="group" aria-label="¿Qué necesitas?">
+      <div class="ruta">
+        <b>Quiero una carta que pueda actualizar</b>
+        <span>Web con tu carta, reservas y pedidos. Tú cambias precios y fotos desde el móvil.</span>
+        <span class="ruta-precio">Carta Autogestionable · 890 € + IVA</span>
+        <span class="ruta-links"><a href="/demo-es.html">Ver el ejemplo →</a><a href="#planes-web">Qué incluye</a></span>
+      </div>
+      <div class="ruta">
+        <b>Quiero web, fotos y vídeo</b>
+        <span>La misma web con una sesión de fotos de tus platos y un vídeo de 1 minuto.</span>
+        <span class="ruta-precio">Pack Profesional o Premium · desde 990 € + IVA</span>
+        <span class="ruta-links"><a href="/demo-premium.html">Ver el ejemplo →</a><a href="#paquetes">Qué incluye</a></span>
+      </div>
     </div>
     <p class="scrollhint">Desliza para ver los planes</p>
   </div>

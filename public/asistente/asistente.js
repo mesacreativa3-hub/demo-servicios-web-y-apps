@@ -27,6 +27,16 @@
     no_configurado: "El asistente se está activando. Mientras tanto, escríbenos por WhatsApp y te respondemos.",
     defecto: "Ahora mismo no puedo responder. Escríbenos por WhatsApp y te atendemos."
   }, O.textos || {});
+  var EN_A = O.idioma === "en";
+  T = Object.assign(EN_A ? {
+    borrar: "Delete this conversation",
+    borrada: "Conversation deleted from this browser.",
+    nota: "The chat is kept only in this tab while it is open; the 🗑 button deletes it."
+  } : {
+    borrar: "Borrar esta conversación",
+    borrada: "Conversación borrada de este navegador.",
+    nota: "La conversación se guarda solo en esta pestaña mientras está abierta; el botón 🗑 la borra."
+  }, T);
   var SK = "mc_asistente_" + O.slug;
   var historial = [];
   try { historial = JSON.parse(sessionStorage.getItem(SK) || "[]") || []; } catch (e) { historial = []; }
@@ -46,7 +56,7 @@
     ".mca-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(247,243,236,.12);background:linear-gradient(120deg,rgba(201,162,39,.16),rgba(184,115,51,.08))}" +
     ".mca-head b{display:block;font-size:.98rem}.mca-head small{color:#c8bfb1;font-size:.76rem}" +
     ".mca-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;font-size:1.05rem;flex:none}" +
-    ".mca-x{margin-left:auto;background:none;border:0;color:#f7f3ec;font-size:1.5rem;line-height:1;cursor:pointer;padding:4px 8px;border-radius:8px}.mca-x:hover{background:rgba(247,243,236,.08)}" +
+    ".mca-del{margin-left:auto;background:none;border:0;color:#c8bfb1;font-size:1.05rem;line-height:1;cursor:pointer;padding:6px 8px;border-radius:8px}.mca-del:hover,.mca-del:focus-visible{background:rgba(247,243,236,.08);color:#f7f3ec}.mca-del+.mca-x{margin-left:0}.mca-x{margin-left:auto;background:none;border:0;color:#f7f3ec;font-size:1.5rem;line-height:1;cursor:pointer;padding:4px 8px;border-radius:8px}.mca-x:hover{background:rgba(247,243,236,.08)}" +
     ".mca-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}" +
     ".mca-m{max-width:86%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}" +
     ".mca-a{align-self:flex-start;background:#1f1c16;border:1px solid rgba(247,243,236,.1);border-bottom-left-radius:6px}" +
@@ -94,6 +104,11 @@
   ht.appendChild(el("b", null, O.titulo || T.asistenteDe + nombre));
   ht.appendChild(el("small", null, T.sub));
   head.appendChild(ht);
+  var del = el("button", "mca-del", "🗑");
+  del.type = "button";
+  del.setAttribute("aria-label", T.borrar);
+  del.title = T.borrar;
+  head.appendChild(del);
   var x = el("button", "mca-x", "×");
   x.type = "button";
   x.setAttribute("aria-label", T.cerrar);
@@ -112,7 +127,7 @@
   send.type = "submit";
   form.appendChild(inp);
   form.appendChild(send);
-  var foot = el("div", "mca-foot", T.pie);
+  var foot = el("div", "mca-foot", T.pie + " " + T.nota);
   panel.appendChild(head);
   panel.appendChild(log);
   panel.appendChild(sug);
@@ -206,6 +221,14 @@
   }
   function cerrar() { panel.hidden = true; btn.hidden = false; btn.focus(); }
 
+  del.addEventListener("click", function () {
+    historial = [];
+    try { sessionStorage.removeItem(SK); } catch (e) {}
+    inicio();
+    foot.textContent = "✅ " + T.borrada;
+    setTimeout(function () { foot.textContent = T.pie + " " + T.nota; }, 4000);
+    inp.focus();
+  });
   btn.addEventListener("click", abrir);
   x.addEventListener("click", cerrar);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) cerrar(); });
