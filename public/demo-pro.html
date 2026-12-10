@@ -50,6 +50,9 @@ header.nav{position:fixed;top:38px;left:0;right:0;z-index:60;backdrop-filter:blu
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .brand{font-family:var(--serif);font-size:1.35rem;text-decoration:none;letter-spacing:-.01em}
 .brand small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:-2px}
+.brand{white-space:nowrap;min-width:0}.nav-toggle{flex:none}
+@media(max-width:480px){.brand{font-size:1.15rem}.brand small{font-size:.52rem;letter-spacing:.22em}}
+@media(max-width:350px){.brand{font-size:1.02rem}.brand small{letter-spacing:.14em}}
 .nav-links{display:none;gap:26px}
 .nav-links a{text-decoration:none;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
 .nav-links a:hover{color:var(--gold)}
