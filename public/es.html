@@ -320,6 +320,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 .det .det-ideal{font-size:.9rem;color:var(--cream-dim);margin:0 0 20px}
 .det-x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--cream);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px}
 .rutas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px;max-width:760px}.ruta{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid rgba(201,162,39,.45);border-radius:16px;background:rgba(14,13,11,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.ruta b{font-family:var(--serif,inherit);font-size:1.15rem;line-height:1.25;color:var(--cream)}.ruta span{font-size:.9rem;line-height:1.45;color:var(--cream-dim)}.ruta .ruta-precio{color:var(--gold);font-weight:600;font-size:.85rem}.ruta-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:4px}.ruta-links a{color:var(--cream);font-weight:600;font-size:.9rem;text-decoration:underline;text-decoration-color:rgba(201,162,39,.7);text-underline-offset:4px}.ruta-links a:first-child{color:var(--gold)}@media(max-width:640px){.rutas{grid-template-columns:1fr;margin-top:24px}.ruta{padding:15px 16px}}
+#precios .bloque-precios{scroll-margin-top:84px;margin-top:clamp(44px,6vw,72px)}#precios .bloque-precios+.bloque-precios{padding-top:clamp(40px,5vw,60px);border-top:1px solid rgba(201,162,39,.18)}#precios .h-sub{font-size:clamp(1.5rem,3.4vw,2.2rem)}
 </style>
 </head>
 <body>
@@ -356,14 +357,12 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
       <div class="ruta">
         <b>Quiero una carta que pueda actualizar</b>
         <span>Web con tu carta, reservas y pedidos. Tú cambias precios y fotos desde el móvil.</span>
-        <span class="ruta-precio">Carta Autogestionable · 890 € + IVA</span>
-        <span class="ruta-links"><a href="/demo-es.html">Ver el ejemplo →</a><a href="#planes-web">Qué incluye</a></span>
+        <span class="ruta-links"><a href="/demo-es.html">Ver el ejemplo →</a><a href="#planes-web">Ver precios ↓</a></span>
       </div>
       <div class="ruta">
         <b>Quiero web, fotos y vídeo</b>
         <span>La misma web con una sesión de fotos de tus platos y un vídeo de 1 minuto.</span>
-        <span class="ruta-precio">Pack Profesional o Premium · desde 990 € + IVA</span>
-        <span class="ruta-links"><a href="/demo-premium.html">Ver el ejemplo →</a><a href="#paquetes">Qué incluye</a></span>
+        <span class="ruta-links"><a href="/demo-premium.html">Ver el ejemplo →</a><a href="#paquetes">Ver precios ↓</a></span>
       </div>
     </div>
     <p class="scrollhint">Desliza para ver los planes</p>
@@ -441,83 +440,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 </section>
 
 <!-- ============ E2. LANDING PAGE PARA TU NEGOCIO ============ -->
-<section id="planes-web">
-  <div class="wrap">
-    <p class="eyebrow rv">Páginas web para hostelería</p>
-    <h2 class="rv">Elige la web de tu restaurante</h2>
-    <p class="lead rv" style="margin-top:26px">De menor a mayor: empieza con lo esencial y crece cuando tu negocio lo necesite. Todas se ven perfectas en el móvil, llevan tu QR para las mesas y un asistente con IA que atiende a tus clientes mientras tú cocinas.</p>
 
-    <div class="packs p4">
-      <div class="card pack rv">
-        <span class="tag">Landing Hostelería</span>
-        <div class="amount">290 €<span class="iva">+IVA</span></div>
-        <p class="sub">Pago único · tu web con dominio propio</p>
-        <ul class="feat">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Web de una página con tu logo y colores</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Asistente con IA 24/7</b></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>WhatsApp, llamar y <b>Google Maps</b></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Dominio .es o .com</b> el primer año</span></li>
-          <li class="ver"><button type="button" class="ver-det" data-det="landing">Ver todo lo que incluye →</button></li>
-        </ul>
-        <a class="btn btn-ghost" href="#" data-wa data-plan="Landing Hostelería" aria-label="La quiero: Landing Hostelería">La quiero</a>
-      </div>
-      <div class="card pack rv">
-        <span class="tag">Web Carta + Reservas</span>
-        <div class="amount">590 €<span class="iva">+IVA</span></div>
-        <p class="sub">Pago único · nosotros actualizamos tu carta</p>
-        <ul class="feat">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo de la Landing</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Carta de hasta 30 platos con <b>alérgenos</b></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Pedidos por WhatsApp con el total</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Reservas por WhatsApp con un enlace para guardarlas en tu <b>Google Calendar</b> con comensales y platos encargados</span></li>
-          <li class="ver"><button type="button" class="ver-det" data-det="carta">Ver todo lo que incluye →</button></li>
-        </ul>
-        <a class="btn btn-ghost" href="#" data-wa data-plan="Web Carta + Reservas" aria-label="La quiero: Web Carta + Reservas">La quiero</a>
-      </div>
-      <div class="card pack featured rv">
-        <span class="tag">★ Recomendado · Carta Autogestionable</span>
-        <div class="amount">890 €<span class="iva">+IVA</span></div>
-        <p class="sub">+ 29 €/mes · tú cambias precios y fotos</p>
-        <ul class="feat">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo de Web Carta + Reservas</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cambias tú</b> precios, platos y fotos desde el móvil</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Reservas, pedidos y <b>proveedores</b> en tu panel</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Dominio y correo</b> propios</span></li>
-          <li class="ver"><button type="button" class="ver-det" data-det="auto">Ver todo lo que incluye →</button></li>
-        </ul>
-        <a class="btn btn-primary" href="#" data-wa data-plan="Carta Autogestionable" aria-label="La quiero: Carta Autogestionable">La quiero</a>
-        <a class="adm" href="/admin-hoy.html" rel="nofollow">Administrar →</a>
-      </div>
-      <div class="card pack rv">
-        <span class="tag">Web Pro a Medida</span>
-        <div class="amount"><span class="desde">Desde</span>1.490 €<span class="iva">+IVA</span></div>
-        <p class="sub">Presupuesto según alcance · + 49 €/mes</p>
-        <ul class="feat">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo de la Carta Autogestionable</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Carta sin límite, en <b>español e inglés</b></span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Varias secciones: nosotros, eventos, galería</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>1 hora de cambios</b> al mes hechos por nosotros</span></li>
-          <li class="ver"><button type="button" class="ver-det" data-det="pro">Ver todo lo que incluye →</button></li>
-        </ul>
-        <a class="btn btn-ghost btn-gold-outline" href="#" data-wa data-plan="Web Pro a Medida" aria-label="Pedir presupuesto: Web Pro a Medida">Pedir presupuesto</a>
-        <a class="adm" href="/demo-es.html">Ver una web de ejemplo →</a>
-      </div>
-    </div>
-
-    <div class="card rv" style="margin-top:40px">
-      <h3>Servicios adicionales</h3>
-      <ul class="feat" style="margin-top:16px">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Web + fotografía:</b> los packs de fotos Profesional y Premium ya incluyen la web Carta Autogestionable; con los demás, 15 % de descuento</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Plan Cuidado:</b> 15 €/mes para Landing y Web Carta: mantenimiento, respaldo y 1 cambio pequeño al mes</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cambios puntuales:</b> desde 15 € (precios, textos o fotos)</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Renovación del dominio:</b> desde 15 € al año a partir del segundo año (el primero va incluido en todos los planes)</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Carta en otro idioma</b> (francés, alemán…): 90 € por idioma. El inglés va incluido en la Carta Autogestionable y la Web Pro</span></li>
-      </ul>
-    </div>
-
-    <p class="note rv">Precios en euros, sin IVA (21 %). Pago único salvo donde se indica cuota mensual: 50 % al empezar y 50 % a la entrega. Plazos: Landing en 5 días laborables; Web Carta y Autogestionable en unas 2 semanas.</p>
-  </div>
-</section>
 
 <!-- ============ DEMO EN VIVO ============ -->
 <section class="about" id="demo">
@@ -604,11 +527,78 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 </section>
 
 <!-- ============ E. PAQUETES Y PRECIOS ============ -->
-<section class="about" id="paquetes">
+<section class="about" id="precios">
   <div class="wrap">
-    <p class="eyebrow rv">Fotografía y vídeo gastronómico</p>
-    <h2 class="rv">Fotos que venden tus platos</h2>
+    <p class="eyebrow rv">Planes y precios</p>
+    <h2 class="rv">Tu web, tus fotos o las dos</h2>
 
+    <div id="planes-web" class="bloque-precios">
+      <p class="eyebrow rv">Páginas web para hostelería</p>
+      <h3 class="h-sub rv">Elige la web de tu restaurante</h3>
+    <p class="lead rv" style="margin-top:26px">De menor a mayor: empieza con lo esencial y crece cuando tu negocio lo necesite. Todas se ven perfectas en el móvil, llevan tu QR para las mesas y un asistente con IA que atiende a tus clientes mientras tú cocinas.</p>
+
+    <div class="packs p4">
+      <div class="card pack rv">
+        <span class="tag">Landing Hostelería</span>
+        <div class="amount">290 €<span class="iva">+IVA</span></div>
+        <p class="sub">Pago único · tu web con dominio propio</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Web de una página con tu logo y colores</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Asistente con IA 24/7</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>WhatsApp, llamar y <b>Google Maps</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Dominio .es o .com</b> el primer año</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="landing">Ver todo lo que incluye →</button></li>
+        </ul>
+        <a class="btn btn-ghost" href="#" data-wa data-plan="Landing Hostelería" aria-label="La quiero: Landing Hostelería">La quiero</a>
+      </div>
+      <div class="card pack rv">
+        <span class="tag">Web Carta + Reservas</span>
+        <div class="amount">590 €<span class="iva">+IVA</span></div>
+        <p class="sub">Pago único · nosotros actualizamos tu carta</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo de la Landing</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Carta de hasta 30 platos con <b>alérgenos</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Pedidos por WhatsApp con el total</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Reservas por WhatsApp con un enlace para guardarlas en tu <b>Google Calendar</b> con comensales y platos encargados</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="carta">Ver todo lo que incluye →</button></li>
+        </ul>
+        <a class="btn btn-ghost" href="#" data-wa data-plan="Web Carta + Reservas" aria-label="La quiero: Web Carta + Reservas">La quiero</a>
+      </div>
+      <div class="card pack featured rv">
+        <span class="tag">★ Recomendado · Carta Autogestionable</span>
+        <div class="amount">890 €<span class="iva">+IVA</span></div>
+        <p class="sub">+ 29 €/mes · tú cambias precios y fotos</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo de Web Carta + Reservas</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cambias tú</b> precios, platos y fotos desde el móvil</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Reservas, pedidos y <b>proveedores</b> en tu panel</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Dominio y correo</b> propios</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="auto">Ver todo lo que incluye →</button></li>
+        </ul>
+        <a class="btn btn-primary" href="#" data-wa data-plan="Carta Autogestionable" aria-label="La quiero: Carta Autogestionable">La quiero</a>
+        <a class="adm" href="/admin-hoy.html" rel="nofollow">Administrar →</a>
+      </div>
+      <div class="card pack rv">
+        <span class="tag">Web Pro a Medida</span>
+        <div class="amount"><span class="desde">Desde</span>1.490 €<span class="iva">+IVA</span></div>
+        <p class="sub">Presupuesto según alcance · + 49 €/mes</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo de la Carta Autogestionable</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Carta sin límite, en <b>español e inglés</b></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Varias secciones: nosotros, eventos, galería</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>1 hora de cambios</b> al mes hechos por nosotros</span></li>
+          <li class="ver"><button type="button" class="ver-det" data-det="pro">Ver todo lo que incluye →</button></li>
+        </ul>
+        <a class="btn btn-ghost btn-gold-outline" href="#" data-wa data-plan="Web Pro a Medida" aria-label="Pedir presupuesto: Web Pro a Medida">Pedir presupuesto</a>
+        <a class="adm" href="/demo-es.html">Ver una web de ejemplo →</a>
+      </div>
+    </div>
+    </div>
+
+    <div id="paquetes" class="bloque-precios">
+      <p class="eyebrow rv">Fotografía y vídeo gastronómico</p>
+      <h3 class="h-sub rv">Fotos que venden tus platos</h3>
+      <p class="lead rv" style="margin-top:18px">Los packs Profesional y Premium ya incluyen la web Carta Autogestionable con tus fotos cargadas.</p>
     <div class="packs p4">
       <div class="card pack rv">
         <span class="tag">Pack Básico</span>
@@ -663,6 +653,20 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
         <a class="ver-demo" href="/demo-premium.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>Ver la web de ejemplo →</a>
       </div>
     </div>
+    </div>
+
+    <div class="card rv" style="margin-top:40px">
+      <h3>Servicios adicionales</h3>
+      <ul class="feat" style="margin-top:16px">
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Web + fotografía:</b> los packs de fotos Profesional y Premium ya incluyen la web Carta Autogestionable; con los demás, 15 % de descuento</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Plan Cuidado:</b> 15 €/mes para Landing y Web Carta: mantenimiento, respaldo y 1 cambio pequeño al mes</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cambios puntuales:</b> desde 15 € (precios, textos o fotos)</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Renovación del dominio:</b> desde 15 € al año a partir del segundo año (el primero va incluido en todos los planes)</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Carta en otro idioma</b> (francés, alemán…): 90 € por idioma. El inglés va incluido en la Carta Autogestionable y la Web Pro</span></li>
+      </ul>
+    </div>
+
+    <p class="note rv">Precios en euros, sin IVA (21 %). Pago único salvo donde se indica cuota mensual: 50 % al empezar y 50 % a la entrega. Plazos: Landing en 5 días laborables; Web Carta y Autogestionable en unas 2 semanas.</p>
   </div>
 </section>
 
