@@ -36,9 +36,9 @@ nav.legal{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);
 </header>
 <main>
 <h1>Política de cookies</h1>
-<p class="fecha">Última actualización: 10 de diciembre de 2026</p>
+<p class="fecha">Última actualización: 11 de diciembre de 2026</p>
 
-<p>Esta web <b>no usa cookies de análisis ni de publicidad</b>, por eso no te pedimos que aceptes cookies al entrar. Solo usamos almacenamiento técnico, imprescindible para que la web funcione, que está exento de consentimiento según el artículo 22.2 de la LSSI-CE.</p>
+<p>Esta web <b>no usa cookies de publicidad</b>. Usa almacenamiento técnico, imprescindible para que funcione y exento de consentimiento según el artículo 22.2 de la LSSI-CE, y <b>cookies de análisis de Google Analytics solo si las aceptas</b> en el aviso que aparece al entrar. Puedes cambiar tu elección cuando quieras con el enlace <a href="#" data-cookies>Configurar cookies</a>, que también está al pie de cada página.</p>
 
 <h2>1. Qué guardamos en tu navegador</h2>
 <table>
@@ -49,12 +49,24 @@ nav.legal{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);
 <tr><td>mc_visita_demo</td><td>Almacenamiento de sesión, técnico</td><td>Contar tu visita a la demo una sola vez</td><td>Hasta que cierres la pestaña</td></tr>
 <tr><td>mc_asistente_…</td><td>Almacenamiento de sesión, técnico</td><td>Mantener tu conversación con el asistente mientras navegas por la web (los últimos 12 mensajes). El botón 🗑 del asistente la borra</td><td>Hasta que cierres la pestaña</td></tr>
 <tr><td>demo_vivo</td><td>Almacenamiento de sesión, técnico</td><td>Recordar que un asesor te está enseñando la demo en vivo</td><td>Hasta que cierres la pestaña</td></tr>
+<tr><td>mc_cookies</td><td>Almacenamiento local, técnico</td><td>Recordar si aceptaste o rechazaste las cookies de análisis, para no preguntártelo en cada visita</td><td>Hasta que borres los datos del navegador</td></tr>
 <tr><td>catalogo_admin_session</td><td>Almacenamiento local, técnico</td><td>Mantener abierta tu sesión en el panel de administración (solo clientes)</td><td>Hasta que cierres sesión</td></tr>
 </tbody>
 </table>
-<p>El recuento de visitas no usa cookies ni identifica a quien visita la web.</p>
+<p>El recuento de visitas propio no usa cookies ni identifica a quien visita la web.</p>
+
+<h3>Cookies de análisis (solo si las aceptas)</h3>
+<table>
+<thead><tr><th>Nombre</th><th>Tipo</th><th>Para qué</th><th>Duración</th></tr></thead>
+<tbody>
+<tr><td>_ga</td><td>Cookie de análisis de Google Analytics</td><td>Distinguir visitantes de forma estadística, para saber cuántas personas visitan la web</td><td>13 meses</td></tr>
+<tr><td>_ga_11Y0K5X19W</td><td>Cookie de análisis de Google Analytics</td><td>Mantener el estado de la sesión de visita</td><td>13 meses</td></tr>
+</tbody>
+</table>
+<p>Con ellas medimos qué páginas se visitan, desde dónde llegan las visitas (Instagram, Google…) y cuántas personas pulsan los botones de WhatsApp o abren una demo. No enviamos a Google nombres, teléfonos, direcciones ni mensajes, y tenemos desactivadas las funciones publicitarias de Google Analytics. Si rechazas o retiras el consentimiento, Google Analytics no se carga y borramos sus cookies.</p>
 
 <h2>2. Servicios de terceros</h2>
+<p><b>Google Analytics</b> (Google Ireland Limited): solo se carga si aceptas las cookies de análisis. Google puede tratar los datos fuera del Espacio Económico Europeo, según su <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad</a>.</p>
 <p><b>Google Fonts:</b> carga las tipografías de la web. No instala cookies, pero Google recibe tu dirección IP para enviarte los archivos.</p>
 <p><b>Google Maps:</b> el mapa no se carga hasta que lo pulsas. Al hacerlo, Google puede instalar sus propias cookies, según su <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener">política de cookies</a>.</p>
 <p><b>WhatsApp:</b> los botones solo abren WhatsApp cuando los pulsas; no instalan nada en esta web.</p>
@@ -63,7 +75,7 @@ nav.legal{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);
 <p>Puedes borrar el almacenamiento local y las cookies desde la configuración de tu navegador, en el apartado de privacidad o datos de sitios. Si lo haces, la demo volverá a mostrarse en español y tendrás que iniciar sesión de nuevo en el panel.</p>
 
 <h2>4. Cambios</h2>
-<p>Si algún día añadimos cookies de análisis o de publicidad, actualizaremos esta página y te pediremos el consentimiento antes de instalarlas.</p>
+<p>Si algún día añadimos otras cookies, por ejemplo de publicidad, actualizaremos esta página y te pediremos el consentimiento antes de instalarlas.</p>
 
 </main>
 <nav class="legal" aria-label="Textos legales">
@@ -72,5 +84,6 @@ nav.legal{display:flex;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);
   <a href="/cookies.html">Política de cookies</a>
 </nav>
 </div>
+<script src="/consent/consent.js" defer></script>
 </body>
 </html>

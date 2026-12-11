@@ -691,7 +691,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
       <a class="btn btn-ghost foot-wa" href="#" data-wa>WhatsApp</a>
     </nav>
     <p class="tiny">Páginas web, fotografía y vídeo para hostelería · España · Precios sin IVA, con validez de 15 días desde la propuesta.</p>
-    <p class="tiny legal-links"><!-- <a href="/aviso-legal.html">Aviso legal</a> · (activar al tener NIF) --><a href="/privacidad.html">Política de privacidad</a> · <a href="/cookies.html">Política de cookies</a></p>
+    <p class="tiny legal-links"><!-- <a href="/aviso-legal.html">Aviso legal</a> · (activar al tener NIF) --><a href="/privacidad.html">Política de privacidad</a> · <a href="/cookies.html">Política de cookies</a> · <a href="#" data-cookies>Configurar cookies</a></p>
     <p class="otro-pais">¿Tu negocio está en Venezuela? <a href="/">Mira nuestros planes en dólares →</a></p>
   </div>
 </footer>
@@ -834,5 +834,6 @@ $("det-ideal").textContent="Ideal para: "+d.ideal;$("det-wa").href="https://wa.m
 dlg.querySelector(".det-x").addEventListener("click",function(){dlg.close()});
 dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});})();
 </script>
+<script src="/consent/consent.js" defer></script>
 </body>
 </html>

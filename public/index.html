@@ -1112,7 +1112,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
     </nav>
     <p class="tiny">Páginas web y apps para negocios · Caracas, Venezuela</p>
     <p class="tiny"><a href="/es" style="color:var(--gold)">🇪🇸 ¿Tu negocio está en España? Mira nuestros planes en euros →</a></p>
-    <p class="legal-links"><a href="/privacidad.html">Política de privacidad</a> · <a href="/cookies.html">Política de cookies</a></p>
+    <p class="legal-links"><a href="/privacidad.html">Política de privacidad</a> · <a href="/cookies.html">Política de cookies</a> · <a href="#" data-cookies>Configurar cookies</a></p>
     <a class="foot-admin" href="/admin-hoy.html" target="_top" rel="nofollow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Administrar</a>
   </div>
 </footer>
@@ -1378,5 +1378,6 @@ var C=window.HOY_CONFIG||{};if(!C.url||!C.key)return;
 fetch(C.url.replace(/\/$/,"")+"/rest/v1/rpc/registrar_visita",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:C.key},body:JSON.stringify({p_slug:"mesa-creativa"})}).catch(function(){});})();
 </script>
 <script src="/asistente/asistente.js" defer></script>
+<script src="/consent/consent.js" defer></script>
 </body>
 </html>
