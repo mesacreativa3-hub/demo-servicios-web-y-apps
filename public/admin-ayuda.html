@@ -62,10 +62,6 @@ mark{background:rgba(201,162,39,.35);color:inherit;border-radius:3px;padding:0 1
   </nav>
   <h1>Ayuda</h1>
   <p class="sub">Todo lo que puedes hacer en tu panel, paso a paso. Busca lo que necesitas o toca una pantalla.</p>
-  <div class="pais" role="group" aria-label="Tu país">
-    <button type="button" data-p="ES">🇪🇸 España</button>
-    <button type="button" data-p="VE">🇻🇪 Venezuela</button>
-  </div>
   <div class="busca"><span aria-hidden="true">🔍</span><input type="search" id="q" placeholder="Ej.: cambiar precio, cerrar caja, foto…" aria-label="Buscar en la ayuda"></div>
   <nav class="indice" id="indice" aria-label="Pantallas"></nav>
   <div class="card nov" id="nov"></div>
@@ -103,7 +99,6 @@ function txt(x){return typeof x==="string"?x:(x.t||"")}
 function dfmt(f){var p=f.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 function pintar(){
   var q=norm($("q").value.trim()).split(/\s+/).filter(Boolean),hay=0,visto=ls("mc_ayuda_visto")||"";
-  document.querySelectorAll(".pais button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-p")===pais)});
   $("indice").innerHTML=A.secciones.map(function(s){return '<a href="#'+s.id+'">'+s.icono+" "+esc(s.titulo)+"</a>"}).join("");
   $("nov").hidden=!!q.length;
   $("nov").innerHTML='<h2>✨ Qué hay de nuevo</h2><ul>'+A.novedades.map(function(n){
@@ -127,8 +122,10 @@ function pintar(){
   }).join("");
   $("vacio").hidden=hay>0;
 }
-pais=ls("mc_pais")||(/Caracas/.test((Intl.DateTimeFormat().resolvedOptions().timeZone)||"")?"VE":"ES");
-document.querySelector(".pais").addEventListener("click",function(e){var b=e.target.closest("button[data-p]");if(!b)return;pais=b.getAttribute("data-p");ls("mc_pais",pais);pintar()});
+// País según el negocio del dueño (lo guarda el panel al entrar). ?pais=ES|VE solo para revisar.
+var pq=(location.search.match(/[?&]pais=(ES|VE)/)||[])[1];
+if(pq)ls("mc_pais",pq);
+pais=pq||ls("mc_pais")||(/Caracas/.test((Intl.DateTimeFormat().resolvedOptions().timeZone)||"")?"VE":"ES");
 $("q").addEventListener("input",pintar);
 pintar();
 // marcar novedades como vistas (el aviso «Nuevo» de las pestañas desaparece)

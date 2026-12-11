@@ -201,6 +201,7 @@ async function loadNegocios(){
 async function loadCatalogo(){
   $("titulo").textContent=neg.nombre;
   $("e-precio-l").textContent=eur()?"Precio (€)":"Precio ($)";
+  try{localStorage.setItem("mc_pais",eur()?"ES":"VE")}catch(e){}
   var w=$("ver-web");w.hidden=!neg.web;if(neg.web)w.href=neg.web;
   cats=await call("/rest/v1/categorias?negocio_id=eq."+neg.id+"&select=id,nombre,orden&order=orden.asc",{cache:"no-store"});
   prods=await call("/rest/v1/productos?negocio_id=eq."+neg.id+"&select=id,categoria_id,nombre,descripcion,precio,foto,destacado,disponible,orden,nombre_en,descripcion_en&order=orden.asc",{cache:"no-store"});
