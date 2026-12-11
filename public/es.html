@@ -212,9 +212,9 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 .feat li.ia{align-items:center}
 .ia-ico{position:relative;flex:0 0 26px;width:26px;height:26px;margin:-2px -2px -2px -4px}
 .ia-ico img{position:absolute;inset:0;width:100%;height:100%}
-.ia-ico .parp{opacity:0;animation:ia-parp 3s infinite}
-@keyframes ia-parp{0%,90%,95%,97%,100%{opacity:0}91.5%,93.5%,98.5%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.ia-ico .parp{animation:none}}
+.ia-ico{perspective:90px}.ia-ico .ia-casco{animation:ia-casco 5.1s infinite}.ia-ico .ia-cara{position:absolute;inset:0;clip-path:inset(33% 14% 22% 12.5% round 22%)}.ia-ico .ia-cara img{animation:ia-mira 5.1s infinite,ia-abre 5.1s infinite}.ia-ico .ia-cara .parp{opacity:0;animation:ia-mira 5.1s infinite,ia-cierra 5.1s infinite}
+@keyframes ia-mira{0%{transform:none}2%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}9%{transform:translateX(8%)}27%{transform:translateX(8%);animation-timing-function:cubic-bezier(.45,0,.35,1)}37%{transform:translateX(-5%)}40%{transform:translateX(-5%);animation-timing-function:cubic-bezier(.3,.6,.3,1)}45%,100%{transform:none}}@keyframes ia-casco{0%{transform:none}2%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}9%{transform:translateX(1.5%) rotateY(-16deg)}27%{transform:translateX(1.5%) rotateY(-16deg);animation-timing-function:cubic-bezier(.45,0,.35,1)}37%{transform:translateX(-1%) rotateY(10deg)}40%{transform:translateX(-1%) rotateY(10deg);animation-timing-function:cubic-bezier(.3,.6,.3,1)}45%,100%{transform:none}}@keyframes ia-cierra{0%,2.5%{opacity:0}3%,5.5%{opacity:1}6.5%,40.5%{opacity:0}41.5%,44%{opacity:1}45%,100%{opacity:0}}@keyframes ia-abre{0%,2.5%{opacity:1}3%,5.5%{opacity:0}6.5%,40.5%{opacity:1}41.5%,44%{opacity:0}45%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ia-ico .ia-casco,.ia-ico .ia-cara img,.ia-ico .ia-cara .parp{animation:none}.ia-ico .ia-cara .parp{opacity:0}}
 /* Botón Administrar del pie */
 .foot-links a.foot-adm{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border:1px solid var(--cream-dim);border-radius:999px;color:var(--cream)}
 .foot-links a.foot-adm:hover{border-color:var(--gold);color:var(--gold)}
@@ -322,6 +322,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 .rutas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px;max-width:760px}.ruta{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid rgba(201,162,39,.45);border-radius:16px;background:rgba(14,13,11,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.ruta b{font-family:var(--serif,inherit);font-size:1.15rem;line-height:1.25;color:var(--cream)}.ruta span{font-size:.9rem;line-height:1.45;color:var(--cream-dim)}.ruta .ruta-precio{color:var(--gold);font-weight:600;font-size:.85rem}.ruta-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:4px}.ruta-links a{color:var(--cream);font-weight:600;font-size:.9rem;text-decoration:underline;text-decoration-color:rgba(201,162,39,.7);text-underline-offset:4px}.ruta-links a:first-child{color:var(--gold)}@media(max-width:640px){.rutas{grid-template-columns:1fr;margin-top:24px}.ruta{padding:15px 16px}}
 #precios .bloque-precios{scroll-margin-top:84px;margin-top:clamp(44px,6vw,72px)}#precios .bloque-precios+.bloque-precios{padding-top:clamp(40px,5vw,60px);border-top:1px solid rgba(201,162,39,.18)}#precios .h-sub{font-size:clamp(1.5rem,3.4vw,2.2rem)}
 .app-def{margin:18px 0 0;max-width:62ch;font-size:clamp(.95rem,2vw,1.05rem);line-height:1.5;color:var(--cream);border-left:2px solid var(--gold);padding-left:14px}.app-def b{color:var(--gold);font-weight:600}
+@media(max-width:400px){.tag{letter-spacing:.1em;padding:5px 10px}.pack .btn{padding:14px 16px;letter-spacing:.06em;justify-content:center;text-align:center}.foot-links{gap:12px 14px}.foot-links a{letter-spacing:.08em;min-width:0;overflow-wrap:anywhere}.mbar a{padding:12px 6px;letter-spacing:.02em;white-space:nowrap;font-size:.74rem}.packs{grid-template-columns:minmax(0,1fr)}.pack{min-width:0}.pack .amount{font-size:2.2rem}}
 </style>
 </head>
 <body>
@@ -635,7 +636,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
         <ul class="feat">
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>20 fotos</b> + vídeo de 1 minuto</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Aplicación web</b> Carta Autogestionable incluida</span></li>
-          <li class="ia"><span class="ia-ico" aria-hidden="true"><img src="/media/ia-robot.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cerrado.webp" alt="" width="26" height="26"></span><span><b>Asistente con IA 24/7</b></span></li>
+          <li class="ia"><span class="ia-ico" aria-hidden="true"><img class="ia-casco" src="/media/ia-robot-casco.webp" alt="" width="26" height="26"><span class="ia-cara"><img src="/media/ia-robot-cara.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cara-cerrada.webp" alt="" width="26" height="26"></span></span><span><b>Asistente con IA 24/7</b></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>QR, Google Maps, dominio y correo</span></li>
           <li class="ver"><button type="button" class="ver-det" data-det="fpro">Ver todo lo que incluye →</button></li>
         </ul>
@@ -649,7 +650,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
         <ul class="feat">
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>35 fotos</b> + vídeo de 1 minuto</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Aplicación web</b> con las <b>fotos ya cargadas</b></span></li>
-          <li class="ia"><span class="ia-ico" aria-hidden="true"><img src="/media/ia-robot.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cerrado.webp" alt="" width="26" height="26"></span><span><b>Asistente con IA 24/7</b></span></li>
+          <li class="ia"><span class="ia-ico" aria-hidden="true"><img class="ia-casco" src="/media/ia-robot-casco.webp" alt="" width="26" height="26"><span class="ia-cara"><img src="/media/ia-robot-cara.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cara-cerrada.webp" alt="" width="26" height="26"></span></span><span><b>Asistente con IA 24/7</b></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Retrato del chef o del equipo</span></li>
           <li class="ver"><button type="button" class="ver-det" data-det="fpremium">Ver todo lo que incluye →</button></li>
         </ul>

@@ -258,6 +258,7 @@ video:-webkit-full-screen{width:100%!important;height:100%!important;max-width:n
 @media(max-width:600px){.brand{gap:8px}.brand-ico{width:38px;height:auto}.brand small{letter-spacing:.12em;white-space:nowrap}}
 .nav-toggle{flex:none}@media(max-width:388px){.brand-ico{width:36px}.brand{font-size:1.25rem;gap:8px}.brand small{display:none}}.brand-tx{white-space:nowrap}@media(max-width:400px){.nav-in{gap:8px}.lang{margin-right:8px}.lang a{padding:6px 9px;letter-spacing:.08em}}@media(max-width:340px){.brand-ico{width:30px}.brand{font-size:1.08rem;gap:6px}}@media(max-width:300px){.brand-tx{display:none}.brand-ico{width:40px}}
 .hoy-admin-p{margin:0}.foot-admin.hoy-admin{margin:14px 0 0;border-color:var(--gold);color:var(--gold)}.foot-admin.hoy-admin:hover,.foot-admin.hoy-admin:focus-visible{background:rgba(201,162,39,.1)}
+@media(max-width:400px){.vtabs button{padding:10px 12px;white-space:nowrap;font-size:.8rem}}
 </style>
 <script>
 /* Idioma de la web: ?lang=en|es (se recuerda en este navegador). El restaurante recibe siempre los pedidos y reservas en español. */
@@ -786,9 +787,10 @@ var g=document.getElementById("hoy-fotos");["foto1","foto2","foto3"].forEach(fun
 <script src="/consent/consent.js" defer></script>
 <script>
 /* La marca siempre en una línea: si no cabe (pantalla o letra ampliadas), reduce el nombre hasta un 25 %; solo si aun así no cabe, deja el logo solo */
-(function(){var t=document.querySelector(".brand-tx"),l=document.querySelector(".lang");if(!t||!l)return;
-function ajusta(){t.style.fontSize="";t.style.display="";var f=parseFloat(getComputedStyle(t).fontSize),min=f*.75;
-  function choca(){return t.getBoundingClientRect().right>l.getBoundingClientRect().left-6}
+(function(){var t=document.querySelector(".brand-tx"),l=document.querySelector(".lang"),n=document.querySelector(".nav-toggle");if(!t||!l)return;
+function ajusta(){var sm=t.querySelector("small");t.style.fontSize="";t.style.display="";if(sm)sm.style.display="";var f=parseFloat(getComputedStyle(t).fontSize),min=f*.75;
+  function choca(){return t.getBoundingClientRect().right>l.getBoundingClientRect().left-6||(n&&n.offsetWidth&&n.getBoundingClientRect().right>document.documentElement.clientWidth-4)}
+  if(choca()&&sm)sm.style.display="none";
   while(choca()&&f>min){f-=.5;t.style.fontSize=f+"px"}
   if(choca())t.style.display="none"}
 ajusta();addEventListener("resize",ajusta);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajusta)})();

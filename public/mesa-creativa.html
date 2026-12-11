@@ -110,7 +110,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<style>.fx-wait .hero-in{visibility:hidden}</style>
+<style>.fx-wait .hero-in{visibility:hidden}@media(max-width:400px){.tag{letter-spacing:.1em;padding:5px 10px}.pack .btn{padding:14px 16px;letter-spacing:.06em;justify-content:center;text-align:center}.foot-links{gap:12px 14px}.foot-links a{letter-spacing:.08em;min-width:0;overflow-wrap:anywhere}.mbar a{padding:12px 6px;letter-spacing:.02em;white-space:nowrap;font-size:.74rem}.packs{grid-template-columns:minmax(0,1fr)}.pack{min-width:0}.pack .amount{font-size:2.2rem}}
+</style>
 <script>(function(){var d=document.documentElement;if(!document.fonts||!document.fonts.load)return;d.classList.add("fx-wait");var done=function(){d.classList.remove("fx-wait")};setTimeout(done,900);window.mcFont=function(){document.fonts.load('400 1em Fraunces').then(done,done)};})();</script>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet';window.mcFont&&mcFont()">
 <noscript><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@300;400;500;600&display=swap">
@@ -375,9 +376,9 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 .feat li.ia{align-items:center}
 .ia-ico{position:relative;flex:0 0 26px;width:26px;height:26px;margin:-2px -2px -2px -4px}
 .ia-ico img{position:absolute;inset:0;width:100%;height:100%}
-.ia-ico .parp{opacity:0;animation:ia-parp 3s infinite}
-@keyframes ia-parp{0%,90%,95%,97%,100%{opacity:0}91.5%,93.5%,98.5%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.ia-ico .parp{animation:none}}
+.ia-ico{perspective:90px}.ia-ico .ia-casco{animation:ia-casco 5.1s infinite}.ia-ico .ia-cara{position:absolute;inset:0;clip-path:inset(33% 14% 22% 12.5% round 22%)}.ia-ico .ia-cara img{animation:ia-mira 5.1s infinite,ia-abre 5.1s infinite}.ia-ico .ia-cara .parp{opacity:0;animation:ia-mira 5.1s infinite,ia-cierra 5.1s infinite}
+@keyframes ia-mira{0%{transform:none}2%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}9%{transform:translateX(8%)}27%{transform:translateX(8%);animation-timing-function:cubic-bezier(.45,0,.35,1)}37%{transform:translateX(-5%)}40%{transform:translateX(-5%);animation-timing-function:cubic-bezier(.3,.6,.3,1)}45%,100%{transform:none}}@keyframes ia-casco{0%{transform:none}2%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}9%{transform:translateX(1.5%) rotateY(-16deg)}27%{transform:translateX(1.5%) rotateY(-16deg);animation-timing-function:cubic-bezier(.45,0,.35,1)}37%{transform:translateX(-1%) rotateY(10deg)}40%{transform:translateX(-1%) rotateY(10deg);animation-timing-function:cubic-bezier(.3,.6,.3,1)}45%,100%{transform:none}}@keyframes ia-cierra{0%,2.5%{opacity:0}3%,5.5%{opacity:1}6.5%,40.5%{opacity:0}41.5%,44%{opacity:1}45%,100%{opacity:0}}@keyframes ia-abre{0%,2.5%{opacity:1}3%,5.5%{opacity:0}6.5%,40.5%{opacity:1}41.5%,44%{opacity:0}45%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ia-ico .ia-casco,.ia-ico .ia-cara img,.ia-ico .ia-cara .parp{animation:none}.ia-ico .ia-cara .parp{opacity:0}}
 .pf-cta.grande{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:12px 20px;border:1.5px solid var(--gold);border-radius:999px;font-size:.95rem;background:rgba(201,162,39,.08)}
 .pf-cta.grande svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
 /* ===== Novedades del día ===== */
@@ -996,7 +997,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Presentación de hasta 5 servicios o productos</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Hasta 6 fotos optimizadas para celular</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Botones directos a WhatsApp</span></li>
-          <li class="ia"><span class="ia-ico" aria-hidden="true"><img src="/media/ia-robot.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cerrado.webp" alt="" width="26" height="26"></span><span><b>Asistente con IA 24/7</b> que responde por ti a tus clientes <em class="nuevo">Nuevo</em></span></li>
+          <li class="ia"><span class="ia-ico" aria-hidden="true"><img class="ia-casco" src="/media/ia-robot-casco.webp" alt="" width="26" height="26"><span class="ia-cara"><img src="/media/ia-robot-cara.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cara-cerrada.webp" alt="" width="26" height="26"></span></span><span><b>Asistente con IA 24/7</b> que responde por ti a tus clientes <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Ubicación en Google Maps y enlaces a tus redes</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Código QR listo para imprimir</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Publicada en enlace gratuito · 1 ronda de ajustes</span></li>
@@ -1014,7 +1015,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Fotos organizadas por categorías</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Buscador y filtros</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Botón «Pedir por WhatsApp» en cada producto</span></li>
-          <li class="ia"><span class="ia-ico" aria-hidden="true"><img src="/media/ia-robot.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cerrado.webp" alt="" width="26" height="26"></span><span><b>Asistente con IA 24/7</b> que conoce tu catálogo y tus precios <em class="nuevo">Nuevo</em></span></li>
+          <li class="ia"><span class="ia-ico" aria-hidden="true"><img class="ia-casco" src="/media/ia-robot-casco.webp" alt="" width="26" height="26"><span class="ia-cara"><img src="/media/ia-robot-cara.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cara-cerrada.webp" alt="" width="26" height="26"></span></span><span><b>Asistente con IA 24/7</b> que conoce tu catálogo y tus precios <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Código QR digital para compartir</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>2 rondas de ajustes</span></li>
         </ul>
@@ -1034,7 +1035,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Pedidos en tu panel</b>: llegan por WhatsApp con el total y quedan guardados con su estado <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tus proveedores en el panel</b>: llámalos con un toque y pídeles por WhatsApp lo que se está acabando <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cierre de caja</b>: cuánto ganas en el día, la semana, el mes y el año, con tasa BCV automática <em class="nuevo">Nuevo</em></span></li>
-          <li class="ia"><span class="ia-ico" aria-hidden="true"><img src="/media/ia-robot.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cerrado.webp" alt="" width="26" height="26"></span><span><b>Tú decides qué sabe tu asistente IA</b>: horario, delivery y promociones, desde el celular <em class="nuevo">Nuevo</em></span></li>
+          <li class="ia"><span class="ia-ico" aria-hidden="true"><img class="ia-casco" src="/media/ia-robot-casco.webp" alt="" width="26" height="26"><span class="ia-cara"><img src="/media/ia-robot-cara.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cara-cerrada.webp" alt="" width="26" height="26"></span></span><span><b>Tú decides qué sabe tu asistente IA</b>: horario, delivery y promociones, desde el celular <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Resumen del mes</b>: visitas, preguntas a la IA, pedidos y reservas <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Alta en Google Maps</b> y QR para que tus clientes te dejen reseñas <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Dominio .com propio incluido el primer año (renovación opcional: $22 al año)</span></li>
@@ -1053,7 +1054,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
         <ul class="feat">
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Aplicación web</b> a tu medida, que administras desde tu celular</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Todo lo del Catálogo Autogestionable: panel, pedidos, reservas, proveedores, cierre de caja, asistente IA, resumen del mes, Google Maps y correo</span></li>
-          <li class="ia"><span class="ia-ico" aria-hidden="true"><img src="/media/ia-robot.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cerrado.webp" alt="" width="26" height="26"></span><span><b>Asistente con IA</b> que conoce todos tus servicios, políticas y eventos <em class="nuevo">Nuevo</em></span></li>
+          <li class="ia"><span class="ia-ico" aria-hidden="true"><img class="ia-casco" src="/media/ia-robot-casco.webp" alt="" width="26" height="26"><span class="ia-cara"><img src="/media/ia-robot-cara.webp" alt="" width="26" height="26"><img class="parp" src="/media/ia-robot-cara-cerrada.webp" alt="" width="26" height="26"></span></span><span><b>Asistente con IA</b> que conoce todos tus servicios, políticas y eventos <em class="nuevo">Nuevo</em></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Múltiples secciones: inicio, nosotros, servicios, galería y contacto</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><b>Catálogo sin límite de productos</b> y categorías a tu medida <em class="nuevo">Nuevo</em><br><small style="opacity:.75">Incluye la carga de hasta 100 productos. Cada 50 adicionales: +$60, o cárgalos tú gratis desde tu panel.</small></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Cotizador por WhatsApp</span></li>
