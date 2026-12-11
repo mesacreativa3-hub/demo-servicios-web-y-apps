@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Caja · Administración</title>
+<link rel="stylesheet" href="/panel/panel.css">
+<style>
+.k4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.kt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 13px 12px;display:flex;flex-direction:column;min-width:0}
+.kt .per{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.kt b{display:block;font-size:1.5rem;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kt b.neg{color:var(--err)}
+.kt .lin{color:var(--dim);font-size:.78rem;line-height:1.35}
+.kt .cmp{margin-top:auto;padding-top:6px;font-size:.78rem;color:var(--dim)}
+.kt .cmp .up{color:var(--ok)}.kt .cmp .dn{color:var(--err)}
+.que{font-size:.8rem;color:var(--dim);margin:-4px 0 12px}
+.bars i.neg{background:var(--err);opacity:.75}
+.bars i.cero{background:var(--line)}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}
+.exp select{padding:9px 12px}
+.dia-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dia-top input[type=date]{width:auto;flex:1;min-width:150px}
+.dia-est{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;border:1px solid var(--line);white-space:nowrap}
+.dia-est.ok{color:var(--ok);border-color:rgba(134,224,160,.5)}.dia-est.pend{color:#ffd27a;border-color:rgba(255,210,122,.5)}
+.sec-t{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.sec-t span{font-size:1rem;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:700;font-variant-numeric:tabular-nums}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;padding:4px 0}
+.fila label{font-size:.95rem}
+.fila label small{display:block;color:var(--dim);font-size:.75rem}
+.num{position:relative}
+.num input{text-align:right;padding-right:42px;font-variant-numeric:tabular-nums}
+.num .u{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:.85rem;pointer-events:none}
+.eq{grid-column:2;text-align:right;color:var(--dim);font-size:.75rem;margin-top:-2px}
+.gasto{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px}
+.gasto .c1{grid-column:1/-1;display:flex;gap:8px}
+.gasto .c1 input{flex:1;min-width:0}
+.gasto select,.gasto input{padding:9px 11px}
+.gasto .mon{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}
+.gasto .mon select{width:auto}
+.res-dia{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:14px;border-radius:14px;background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.45)}
+.res-dia b{font-size:1.6rem;font-variant-numeric:tabular-nums}
+.res-dia b.neg{color:var(--err)}
+.tasa-box{border:1px dashed rgba(201,162,39,.55);border-radius:12px;padding:10px 12px;margin-top:12px}
+.tasa-box .fila{padding:0}
+.tasa-nota{color:var(--dim);font-size:.78rem;margin-top:4px}
+.acc .btn{flex:1 1 auto}
+details.card summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"▾";color:var(--gold)}
+details.card[open] summary::after{content:"▴"}
+.fijo{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:8px;align-items:center;padding:5px 0}
+.fijo input{padding:9px 11px}
+.x{flex:none;background:none;border:0;color:var(--dim);font-size:1.15rem;cursor:pointer;padding:4px 8px;border-radius:8px}
+.x:hover,.x:focus-visible{color:var(--err)}
+.demo-nota{border-style:dashed;color:var(--dim);font-size:.88rem}
+.items li span:last-child{font-variant-numeric:tabular-nums}
+@media(max-width:420px){.fila{grid-template-columns:minmax(0,1fr) 128px}.kt b{font-size:1.3rem}.gasto{grid-template-columns:minmax(0,1fr)}.fijo{grid-template-columns:minmax(0,1fr) 110px auto}}
+</style>
+<script src="/hoy/config.js"></script>
+</head>
+<body>
+<div class="box">
+
+  <section id="v-login" hidden>
+    <h1>Caja</h1>
+    <p class="sub">Entra con tu correo y contraseña para cerrar la caja y ver cuánto ganas.</p>
+    <form class="card" id="login" autocomplete="on">
+      <label class="l" for="em">Correo</label>
+      <input type="email" id="em" autocomplete="username" required>
+      <label class="l" for="pw">Contraseña</label>
+      <input type="password" id="pw" autocomplete="current-password" required>
+      <p class="msg" id="m-login" role="status"></p>
+      <button class="btn big" type="submit" id="b-login" style="margin-top:10px">Entrar</button>
+    </form>
+  </section>
+
+  <section id="v-panel" hidden>
+    <nav class="paneles" aria-label="Paneles">
+      <a href="/admin-catalogo.html">Catálogo</a>
+      <a href="/admin-pedidos.html">Pedidos</a>
+      <a href="/admin-reservas.html">Reservas</a>
+      <a href="/admin-asistente.html">Asistente IA</a>
+      <a href="/admin-resumen.html">Resumen</a>
+      <a href="/admin-caja.html" class="on" aria-current="page">Caja</a>
+      <a href="/admin-hoy.html">Novedades</a>
+      <a href="/admin-proveedores.html">Proveedores</a>
+    </nav>
+    <div class="top">
+      <h1 id="titulo">Caja</h1>
+      <button class="link" type="button" id="b-out">Salir</button>
+    </div>
+    <p class="sub">Apunta al cerrar lo que entró y lo que salió. El panel te dice cuánto ganaste hoy, esta semana, este mes y este año. Solo tú ves estos datos.</p>
+    <div id="sel-box" hidden><label class="l" for="sel">Negocio</label><select id="sel"></select></div>
+    <div class="card demo-nota" id="demo-nota" hidden>Demo con un año de datos de ejemplo inventados. Puedes probarlo todo: cerrar la caja de hoy, cambiar gastos o descargar el Excel. Los datos vuelven a su estado inicial cada hora.</div>
+    <p class="msg" id="m-panel" role="status"></p>
+
+    <div class="k4" id="k4"></div>
+    <p class="que" id="que"></p>
+
+    <div class="card">
+      <div class="tabs" id="t-graf" role="tablist" style="margin-top:0">
+        <button type="button" data-g="mes" class="on">Este mes</button>
+        <button type="button" data-g="anio">Este año</button>
+      </div>
+      <div class="bars" id="bars" role="img" aria-label="Resultado por día"></div>
+      <div class="bars-eje"><span id="eje-a"></span><span id="eje-b"></span></div>
+      <p class="que" id="graf-nota" style="margin:8px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Enviar o descargar</h2>
+      <div class="exp">
+        <select id="wa-per" aria-label="Qué resumen enviar">
+          <option value="dia">Cierre del día</option>
+          <option value="semana">Esta semana</option>
+          <option value="mes">Este mes</option>
+          <option value="anio">Este año</option>
+        </select>
+        <a class="btn sm wa" id="b-wa" target="_blank" rel="noopener" href="#">📲 WhatsApp</a>
+      </div>
+      <div class="exp">
+        <select id="xl-per" aria-label="Periodo del Excel">
+          <option value="mes">Este mes</option>
+          <option value="mes-1">Mes anterior</option>
+          <option value="anio">Este año</option>
+          <option value="anio-1">Año anterior</option>
+        </select>
+        <button class="btn sm ghost" type="button" id="b-xl">📊 Excel</button>
+      </div>
+      <p class="msg" id="m-exp" role="status"></p>
+    </div>
+
+    <form class="card" id="f-dia" autocomplete="off">
+      <h2 style="margin-top:0">Cierre del día</h2>
+      <div class="dia-top">
+        <input type="date" id="fecha" aria-label="Día de la caja">
+        <span class="dia-est" id="dia-est"></span>
+      </div>
+      <div class="tasa-box" id="tasa-box" hidden>
+        <div class="fila">
+          <label for="tasa">Tasa del día<small>Bs por cada dólar</small></label>
+          <div class="num"><input id="tasa" inputmode="decimal" maxlength="14"><span class="u">Bs</span></div>
+        </div>
+        <p class="tasa-nota" id="tasa-nota"></p>
+      </div>
+      <div class="sec-t">Lo que entró <span id="t-ent">0</span></div>
+      <div id="entradas"></div>
+      <div class="sec-t">Lo que salió <span id="t-sal">0</span></div>
+      <div id="gastos"></div>
+      <datalist id="dl-prov"></datalist>
+      <button class="btn sm ghost" type="button" id="b-gasto">+ Añadir gasto</button>
+      <label class="l" for="notas">Notas del día</label>
+      <textarea id="notas" maxlength="600" placeholder="Ej.: llovió, poca gente; falta reponer cambio"></textarea>
+      <div class="res-dia"><span>Resultado del día</span><b id="t-res">0</b></div>
+      <p class="msg" id="m-dia" role="status"></p>
+      <div class="acc" style="margin-top:12px">
+        <button class="btn" type="submit" id="b-cerrar">✓ Cerrar caja</button>
+        <button class="btn ghost" type="button" id="b-borrador">Guardar sin cerrar</button>
+      </div>
+    </form>
+
+    <details class="card" id="d-fijos">
+      <summary><span>Gastos fijos del mes</span><span id="t-fijos" style="color:var(--gold)"></span></summary>
+      <p class="sub" style="margin:10px 0 6px">Alquiler, sueldos, luz… Se rellenan una vez. El panel los reparte por días para que la ganancia de cada periodo sea la real.</p>
+      <div id="fijos"></div>
+      <form class="fijo" id="f-fijo">
+        <input type="text" id="n-fijo-c" maxlength="80" placeholder="Ej.: Alquiler del local" aria-label="Concepto del gasto fijo">
+        <div class="num"><input id="n-fijo-i" inputmode="decimal" maxlength="14" placeholder="0" aria-label="Importe al mes"><span class="u" id="u-fijo">€</span></div>
+        <button class="btn sm ghost" type="submit">+ Añadir</button>
+      </form>
+      <p class="msg" id="m-fijos" role="status"></p>
+    </details>
+
+    <div class="card">
+      <h2 style="margin-top:0">Este mes en detalle</h2>
+      <p class="que" style="margin:0 0 4px">Cobros por medio de pago</p>
+      <ul class="items" id="l-medios"></ul>
+      <p class="que" style="margin:12px 0 4px">Gastos por tipo</p>
+      <ul class="items" id="l-gastos"></ul>
+    </div>
+  </section>
+
+</div>
+
+<script src="/panel/panel.js"></script>
+<script src="/panel/xlsx.js"></script>
+<script>
+(function(){
+"use strict";
+var P=window.Panel,$=P.$,esc=P.esc,neg=null,res=null,dia=null,provs=[],fijos=[],tasaRef=null,graf="mes",cargandoDia=0;
+var MEDIOS={
+  EUR:[{k:"efectivo",n:"Efectivo",m:"EUR"},{k:"tarjeta",n:"Tarjeta",m:"EUR"},{k:"bizum",n:"Bizum",m:"EUR"},{k:"otros",n:"Otros",m:"EUR"}],
+  USD:[{k:"efectivo_usd",n:"Efectivo en dólares",m:"USD"},{k:"zelle",n:"Zelle",m:"USD"},{k:"punto",n:"Punto de venta",m:"VES"},{k:"pago_movil",n:"Pago móvil",m:"VES"},{k:"efectivo_bs",n:"Efectivo en bolívares",m:"VES"},{k:"otros",n:"Otros",m:"USD"}]
+};
+var CATS=[["proveedores","Proveedores"],["personal","Personal"],["servicios","Servicios"],["otros","Otros"]];
+var PER={hoy:"Hoy",semana:"Esta semana",mes:"Este mes",anio:"Este año"};
+var MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+var MESES_L=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+var DIAS=["dom","lun","mar","mié","jue","vie","sáb"];
+
+function demo(){return !!(neg&&/^demo(-es)?$/.test(neg.slug))}
+function ve(){return neg&&neg.moneda!=="EUR"}
+function base(){return ve()?"USD":"EUR"}
+function negNombre(){return String(neg.nombre||"").replace(/\s*\((restaurante|negocio) de ejemplo\)\s*$/i,"")}
+function medios(){return MEDIOS[base()]}
+function nombreMedio(k){var m=medios().find(function(x){return x.k===k});return m?m.n:(k==="otros"?"Otros":k)}
+function nombreCat(k){var c=CATS.find(function(x){return x[0]===k});return c?c[1]:(k||"Otros")}
+function num(s){
+  s=String(s==null?"":s).trim().replace(/\s/g,"").replace(/[€$]|Bs/gi,"");if(!s)return 0;
+  if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}
+  var n=Number(s);return isFinite(n)&&n>=0?Math.round(n*100)/100:NaN;
+}
+function fmt(n,mon,dec){
+  mon=mon||base();var d=dec==null?2:dec;
+  var s=Math.abs(Number(n)||0).toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:"always"});
+  var sig=(Number(n)||0)<0?"−":"";
+  if(mon==="EUR")return sig+s+" €";
+  if(mon==="VES")return sig+"Bs "+s;
+  return sig+"$"+s;
+}
+function corto(n){return fmt(Math.round(n),base(),0)}
+function signo(n){return (n>0?"+":"")+corto(n)}
+function inputNum(v){v=Number(v)||0;return v?v.toLocaleString("es-ES",{minimumFractionDigits:0,maximumFractionDigits:2,useGrouping:"always"}):""}
+function r2(v){return Math.round((Number(v)||0)*100)/100}
+function dmy(iso){var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function fechaLarga(iso){var d=new Date(iso+"T12:00:00");return DIAS[d.getDay()]+" "+dmy(iso)}
+function addDays(iso,n){var d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+
+async function cargar(n){
+  neg=n;
+  $("titulo").textContent=P.negocios.length>1?"Caja":"Caja · "+negNombre();
+  $("demo-nota").hidden=!demo();
+  $("tasa-box").hidden=!ve();
+  $("u-fijo").textContent=ve()?"$":"€";
+  if(!$("fecha").value)$("fecha").value=P.hoyISO();
+  $("fecha").max=addDays(P.hoyISO(),1);
+  var r=await Promise.all([
+    P.call("/rest/v1/proveedores?negocio_id=eq."+n.id+"&select=id,nombre&order=nombre.asc",{cache:"no-store"}),
+    P.call("/rest/v1/caja_fijos?negocio_id=eq."+n.id+"&select=id,concepto,importe,orden&order=orden.asc,creado.asc",{cache:"no-store"})
+  ]);
+  provs=r[0]||[];fijos=r[1]||[];
+  $("dl-prov").innerHTML=provs.map(function(p){return '<option value="'+esc(p.nombre)+'">'}).join("");
+  pintarFijos();
+  await Promise.all([cargarResumen(),cargarDia()]);
+}
+
+/* ---------- Resumen ---------- */
+async function cargarResumen(){
+  res=await P.rpc("resumen_caja",{p_negocio:neg.id,p_hoy:P.hoyISO()});
+  pintarResumen();pintarGraf();pintarDetalle();actualizarWa();
+}
+function conFijos(){return res&&Number(res.fijos_mes)>0}
+function pintarResumen(){
+  var cf=conFijos();
+  $("k4").innerHTML=["hoy","semana","mes","anio"].map(function(k){
+    var p=res.periodos[k],v=cf?p.ganancia:p.caja,ant=Number(p.ventas_ant),pct=ant>0?Math.round((p.entradas/ant-1)*100):null;
+    var cmpTxt={hoy:"el mismo día de la semana pasada",semana:"la semana pasada",mes:"el mes pasado",anio:"el año pasado"}[k];
+    return '<div class="kt"><span class="per">'+PER[k]+'</span><b class="'+(v<0?"neg":"")+'">'+signo(v)+'</b>'+
+      '<span class="lin">Entró '+corto(p.entradas)+' · Salió '+corto(p.salidas)+'</span>'+
+      (cf?'<span class="lin">Gastos fijos −'+corto(p.fijos)+'</span>':'')+
+      '<span class="cmp">'+(pct==null?'Ventas: sin datos para comparar':'Ventas <span class="'+(pct>=0?"up":"dn")+'">'+(pct>=0?"▲ ":"▼ ")+Math.abs(pct)+' %</span> vs. '+cmpTxt)+'</span></div>';
+  }).join("");
+  $("que").textContent=cf?"Ganancia real = lo que entró − lo que salió − la parte de los gastos fijos de esos días.":"Resultado de caja = lo que entró − lo que salió. Añade tus gastos fijos (abajo) para ver la ganancia real.";
+}
+function pintarGraf(){
+  var cf=conFijos(),vals=[],a="",b="";
+  if(graf==="mes"){
+    var fd=res.fijos_mes*12/365,hoy=P.hoyISO();
+    vals=res.serie_mes.map(function(d){var futuro=d.f>hoy;return {v:futuro?null:(d.ent-d.sal-(cf&&res.primero&&d.f>=res.primero?fd:0)),t:dmy(d.f)}});
+    var m=new Date(hoy+"T12:00:00");a="1 "+MESES[m.getMonth()];b=res.serie_mes.length+" "+MESES[m.getMonth()];
+    $("graf-nota").textContent=(cf?"Ganancia real":"Resultado de caja")+" de cada día de "+MESES_L[m.getMonth()]+". En rojo, los días en negativo.";
+  }else{
+    vals=res.serie_anio.map(function(d){var sin=d.ent===0&&d.sal===0&&d.fijos===0;return {v:sin?null:(d.ent-d.sal-(cf?d.fijos:0)),t:MESES_L[d.m-1]}});
+    a="ene";b="dic";
+    $("graf-nota").textContent=(cf?"Ganancia real":"Resultado de caja")+" de cada mes del año.";
+  }
+  var max=Math.max.apply(null,vals.map(function(x){return Math.abs(x.v||0)}).concat([1]));
+  $("bars").innerHTML=vals.map(function(x){
+    if(x.v==null)return '<i class="cero" style="height:2px" title="'+esc(x.t)+'"></i>';
+    var h=Math.max(3,Math.round(Math.abs(x.v)/max*100));
+    return '<i class="'+(x.v<0?"neg":"")+'" style="height:'+h+'%" title="'+esc(x.t+": "+signo(x.v))+'"></i>';
+  }).join("");
+  $("bars").setAttribute("aria-label",$("graf-nota").textContent);
+  $("eje-a").textContent=a;$("eje-b").textContent=b;
+}
+function pintarDetalle(){
+  function lista(o,nom){
+    var k=Object.keys(o||{}).sort(function(x,y){return o[y]-o[x]}),t=k.reduce(function(s,x){return s+Number(o[x])},0);
+    if(!k.length)return '<li><span>Sin datos este mes</span><span></span></li>';
+    return k.map(function(x){return '<li><span>'+esc(nom(x))+' · '+Math.round(o[x]/t*100)+' %</span><span>'+fmt(o[x])+'</span></li>'}).join("")+
+      '<li class="total"><span>Total</span><span>'+fmt(t)+'</span></li>';
+  }
+  $("l-medios").innerHTML=lista(res.medios_mes,nombreMedio);
+  $("l-gastos").innerHTML=lista(res.gastos_mes,nombreCat);
+}
+$("t-graf").addEventListener("click",function(e){var b=e.target.closest("button[data-g]");if(!b)return;graf=b.getAttribute("data-g");
+  [].forEach.call(this.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)});pintarGraf()});
+
+/* ---------- Día ---------- */
+async function cargarDia(){
+  var f=$("fecha").value||P.hoyISO(),yo=++cargandoDia;
+  P.msg("m-dia","");
+  var r=await P.call("/rest/v1/caja_dias?negocio_id=eq."+neg.id+"&fecha=eq."+f+"&select=id,fecha,tasa,notas,cerrado,caja_movimientos(tipo,medio,categoria,concepto,moneda,importe,proveedor_id,orden)",{cache:"no-store"});
+  tasaRef=null;
+  if(ve()){
+    var t=await P.call("/rest/v1/tasas_bcv?fecha=lte."+f+"&select=fecha,usd&order=fecha.desc&limit=1",{cache:"no-store"});
+    tasaRef=t&&t[0]?t[0]:null;
+    if(!tasaRef){var u=await P.call("/rest/v1/caja_dias?negocio_id=eq."+neg.id+"&tasa=not.is.null&fecha=lte."+f+"&select=fecha,tasa&order=fecha.desc&limit=1",{cache:"no-store"});
+      if(u&&u[0])tasaRef={fecha:u[0].fecha,usd:u[0].tasa,propia:true}}
+  }
+  if(yo!==cargandoDia)return;
+  dia=r&&r[0]?r[0]:null;
+  pintarDia();
+}
+function pintarDia(){
+  var movs=dia?dia.caja_movimientos||[]:[];
+  $("dia-est").textContent=dia?(dia.cerrado?"✓ Caja cerrada":"Sin cerrar"):"Sin datos";
+  $("dia-est").className="dia-est "+(dia&&dia.cerrado?"ok":"pend");
+  if(ve()){
+    var tv=dia&&dia.tasa?dia.tasa:(tasaRef?tasaRef.usd:"");
+    $("tasa").value=tv?inputNum(r2(tv)):"";
+    var nota="";
+    if(tasaRef&&!tasaRef.propia)nota="Tasa oficial BCV del "+dmy(tasaRef.fecha)+": "+fmt(tasaRef.usd,"VES")+". Se actualiza sola cada día; puedes cambiarla si usas otra.";
+    else if(tasaRef)nota="Última tasa que usaste ("+dmy(tasaRef.fecha)+"). Revísala antes de cerrar.";
+    else nota="Escribe la tasa del día para convertir los cobros en bolívares.";
+    if(dia&&dia.tasa&&tasaRef&&!tasaRef.propia&&r2(dia.tasa)!==r2(tasaRef.usd))nota="Usaste tu propia tasa. "+nota;
+    $("tasa-nota").textContent=nota;
+  }
+  $("entradas").innerHTML=medios().map(function(m){
+    var v=movs.filter(function(x){return x.tipo==="entrada"&&(x.medio||"otros")===m.k}).reduce(function(s,x){return s+Number(x.importe)},0);
+    return '<div class="fila"><label for="e-'+m.k+'">'+esc(m.n)+'</label><div class="num"><input id="e-'+m.k+'" data-medio="'+m.k+'" data-mon="'+m.m+'" inputmode="decimal" maxlength="16" placeholder="0" value="'+inputNum(v)+'"><span class="u">'+(m.m==="EUR"?"€":m.m==="VES"?"Bs":"$")+'</span></div>'+
+      (m.m==="VES"?'<div class="eq" data-eq="'+m.k+'"></div>':'')+'</div>';
+  }).join("");
+  $("gastos").innerHTML="";
+  movs.filter(function(x){return x.tipo==="salida"}).sort(function(a,b){return a.orden-b.orden}).forEach(function(g){addGasto(g)});
+  $("notas").value=dia&&dia.notas?dia.notas:"";
+  $("b-cerrar").textContent=dia&&dia.cerrado?"✓ Guardar cambios":"✓ Cerrar caja";
+  totales();
+}
+function addGasto(g){
+  g=g||{};var el=document.createElement("div");el.className="gasto";
+  var monSel=ve()?'<select class="g-mon" aria-label="Moneda"><option value="USD"'+(g.moneda!=="VES"?" selected":"")+'>$</option><option value="VES"'+(g.moneda==="VES"?" selected":"")+'>Bs</option></select>':'';
+  el.innerHTML='<div class="c1"><input class="g-con" list="dl-prov" maxlength="120" placeholder="Concepto o proveedor" aria-label="Concepto del gasto" value="'+esc(g.concepto||"")+'">'+
+    '<button type="button" class="x" data-a="quitar" aria-label="Quitar gasto">×</button></div>'+
+    '<select class="g-cat" aria-label="Tipo de gasto">'+CATS.map(function(c){return '<option value="'+c[0]+'"'+((g.categoria||"proveedores")===c[0]?" selected":"")+'>'+c[1]+'</option>'}).join("")+'</select>'+
+    '<div class="mon"'+(ve()?'':' style="grid-template-columns:minmax(0,1fr)"')+'>'+monSel+'<div class="num"><input class="g-imp" inputmode="decimal" maxlength="16" placeholder="0" aria-label="Importe del gasto" value="'+inputNum(g.importe)+'"><span class="u">'+(ve()?"":"€")+'</span></div></div>';
+  $("gastos").appendChild(el);return el;
+}
+function leer(){
+  var tasa=ve()?num($("tasa").value):null,movs=[],err="";
+  [].forEach.call(document.querySelectorAll("#entradas input[data-medio]"),function(i,ix){
+    var v=num(i.value);if(isNaN(v)){err="Revisa el importe de «"+nombreMedio(i.getAttribute("data-medio"))+"».";return}
+    if(v>0)movs.push({tipo:"entrada",medio:i.getAttribute("data-medio"),moneda:i.getAttribute("data-mon"),importe:v,orden:ix+1});
+  });
+  [].forEach.call(document.querySelectorAll("#gastos .gasto"),function(el,ix){
+    var v=num(el.querySelector(".g-imp").value),c=el.querySelector(".g-con").value.trim();
+    if(isNaN(v)){err="Revisa el importe de un gasto.";return}
+    if(!v)return;
+    var p=provs.find(function(x){return x.nombre.toLowerCase()===c.toLowerCase()});
+    movs.push({tipo:"salida",categoria:el.querySelector(".g-cat").value,concepto:c||null,moneda:ve()?el.querySelector(".g-mon").value:"EUR",importe:v,proveedor_id:p?p.id:null,orden:10+ix});
+  });
+  return {tasa:tasa,movs:movs,err:err};
+}
+function aBase(v,mon,tasa){return mon==="VES"?(tasa>0?v/tasa:0):v}
+function totales(){
+  var d=leer(),te=0,ts=0,t=d.tasa;
+  d.movs.forEach(function(m){var b=aBase(m.importe,m.moneda,t);if(m.tipo==="entrada")te+=b;else ts+=b});
+  [].forEach.call(document.querySelectorAll("[data-eq]"),function(e){
+    var v=num($("e-"+e.getAttribute("data-eq")).value);e.textContent=v>0&&t>0?"≈ "+fmt(v/t,"USD"):"";
+  });
+  $("t-ent").textContent=fmt(te);$("t-sal").textContent=fmt(ts);
+  var r=te-ts;$("t-res").textContent=(r>0?"+":"")+fmt(r);$("t-res").className=r<0?"neg":"";
+}
+$("f-dia").addEventListener("input",totales);
+$("f-dia").addEventListener("focusout",function(e){var i=e.target;if(i.tagName!=="INPUT"||i.getAttribute("inputmode")!=="decimal")return;var v=num(i.value);if(!isNaN(v)&&i.value.trim())i.value=inputNum(v)});
+$("f-dia").addEventListener("change",function(e){if(e.target.classList.contains("g-con")){
+  var el=e.target.closest(".gasto"),p=provs.find(function(x){return x.nombre.toLowerCase()===e.target.value.trim().toLowerCase()});
+  if(p)el.querySelector(".g-cat").value="proveedores";}totales()});
+$("gastos").addEventListener("click",function(e){var b=e.target.closest("[data-a=quitar]");if(!b)return;b.closest(".gasto").remove();totales()});
+$("b-gasto").addEventListener("click",function(){var el=addGasto();el.querySelector(".g-con").focus()});
+$("fecha").addEventListener("change",function(){cargarDia().catch(function(e){P.fail(e,"m-dia")});actualizarWa()});
+
+async function guardar(cerrar){
+  var d=leer();
+  if(d.err){P.msg("m-dia",d.err,"err");return}
+  if(ve()&&d.movs.some(function(m){return m.moneda==="VES"})&&!(d.tasa>0)){P.msg("m-dia","Escribe la tasa del día para los importes en bolívares.","err");$("tasa").focus();return}
+  if(ve()&&isNaN(d.tasa)){P.msg("m-dia","Revisa la tasa del día.","err");return}
+  if(!d.movs.length&&cerrar&&!confirm("No has apuntado ningún importe. ¿Cerrar la caja de este día igualmente?"))return;
+  var bs=[$("b-cerrar"),$("b-borrador")];bs.forEach(function(b){b.disabled=true});P.msg("m-dia","Guardando…");
+  try{
+    await P.rpc("guardar_caja",{p_negocio:neg.id,p_fecha:$("fecha").value,p_tasa:ve()&&d.tasa>0?d.tasa:null,p_notas:$("notas").value,p_cerrado:!!cerrar||!!(dia&&dia.cerrado),p_movs:d.movs});
+    await Promise.all([cargarDia(),cargarResumen()]);
+    P.msg("m-dia",cerrar?"✅ Caja del "+fechaLarga($("fecha").value)+" cerrada.":"✅ Guardado. Puedes cerrarla más tarde.","ok");
+  }catch(err){P.fail(err,"m-dia")}
+  finally{bs.forEach(function(b){b.disabled=false})}
+}
+$("f-dia").addEventListener("submit",function(e){e.preventDefault();guardar(true)});
+$("b-borrador").addEventListener("click",function(){guardar(false)});
+
+/* ---------- Gastos fijos ---------- */
+function pintarFijos(){
+  var t=fijos.reduce(function(s,f){return s+Number(f.importe)},0);
+  $("t-fijos").textContent=fijos.length?fmt(t,base(),0)+" al mes":"Sin añadir";
+  $("fijos").innerHTML=fijos.map(function(f){
+    return '<div class="fijo" data-f="'+f.id+'"><input class="fj-c" maxlength="80" value="'+esc(f.concepto)+'" aria-label="Concepto">'+
+      '<div class="num"><input class="fj-i" inputmode="decimal" maxlength="14" value="'+inputNum(f.importe)+'" aria-label="Importe al mes de '+esc(f.concepto)+'"><span class="u">'+(ve()?"$":"€")+'</span></div>'+
+      '<button type="button" class="x" data-a="borrar-fijo" aria-label="Borrar '+esc(f.concepto)+'">×</button></div>';
+  }).join("")+(fijos.length?'<p class="que" style="margin:6px 0 4px">Total '+fmt(t)+' al mes · unos '+fmt(t*12/365)+' al día.</p>':'');
+}
+$("fijos").addEventListener("change",async function(e){
+  var row=e.target.closest("[data-f]");if(!row)return;var f=fijos.find(function(x){return x.id===row.getAttribute("data-f")});
+  var data={concepto:row.querySelector(".fj-c").value.trim(),importe:num(row.querySelector(".fj-i").value)};
+  if(!data.concepto||isNaN(data.importe)){P.msg("m-fijos","Revisa el concepto y el importe.","err");return}
+  try{await P.call("/rest/v1/caja_fijos?id=eq."+f.id,{method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(data)});
+    Object.assign(f,data);pintarFijos();P.msg("m-fijos","✅ Guardado","ok");await cargarResumen()}
+  catch(err){P.fail(err,"m-fijos")}
+});
+$("fijos").addEventListener("click",async function(e){
+  var b=e.target.closest("[data-a=borrar-fijo]");if(!b)return;var row=b.closest("[data-f]"),f=fijos.find(function(x){return x.id===row.getAttribute("data-f")});
+  if(!confirm("¿Borrar «"+f.concepto+"» de los gastos fijos?"))return;
+  try{await P.call("/rest/v1/caja_fijos?id=eq."+f.id,{method:"DELETE",headers:{Prefer:"return=minimal"}});
+    fijos=fijos.filter(function(x){return x!==f});pintarFijos();await cargarResumen()}
+  catch(err){P.fail(err,"m-fijos")}
+});
+$("f-fijo").addEventListener("submit",async function(e){
+  e.preventDefault();var c=$("n-fijo-c").value.trim(),v=num($("n-fijo-i").value);
+  if(!c||!(v>0)){P.msg("m-fijos","Escribe el concepto y el importe al mes.","err");return}
+  try{var r=await P.call("/rest/v1/caja_fijos?select=id,concepto,importe,orden",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=representation"},
+      body:JSON.stringify({negocio_id:neg.id,concepto:c,importe:v,orden:fijos.length+1})});
+    fijos.push(r[0]);$("n-fijo-c").value="";$("n-fijo-i").value="";pintarFijos();P.msg("m-fijos","✅ Añadido","ok");await cargarResumen();$("n-fijo-c").focus()}
+  catch(err){P.fail(err,"m-fijos")}
+});
+
+/* ---------- WhatsApp ---------- */
+function textoWa(){
+  if(!res)return "";
+  var per=$("wa-per").value,cf=conFijos(),n=negNombre();
+  if(per==="dia"){
+    var d=leer(),t=d.tasa,f=$("fecha").value,te=0,ts=0,le=[],ls=[],cats={};
+    d.movs.forEach(function(m){
+      var b=aBase(m.importe,m.moneda,t);
+      if(m.tipo==="entrada"){te+=b;le.push(nombreMedio(m.medio)+" "+fmt(m.importe,m.moneda)+(m.moneda==="VES"&&t>0?" (≈ "+fmt(b,"USD")+")":""))}
+      else{ts+=b;cats[m.categoria]=(cats[m.categoria]||0)+b}
+    });
+    Object.keys(cats).forEach(function(k){ls.push(nombreCat(k)+" "+fmt(cats[k]))});
+    var r=res.periodos,lineas=["*"+n+" — Cierre del "+fechaLarga(f)+"*",
+      "Entró: "+fmt(te)+(le.length?" ("+le.join(" · ")+")":""),
+      "Salió: "+fmt(ts)+(ls.length?" ("+ls.join(" · ")+")":""),
+      "*Resultado del día: "+(te-ts>0?"+":"")+fmt(te-ts)+"*"];
+    if(ve()&&t>0)lineas.push("Tasa del día: "+fmt(t,"VES"));
+    if($("notas").value.trim())lineas.push("Notas: "+$("notas").value.trim());
+    lineas.push("","Hasta hoy"+(cf?" (ganancia real, con gastos fijos)":"")+":",
+      "Semana "+signo(cf?r.semana.ganancia:r.semana.caja)+" · Mes "+signo(cf?r.mes.ganancia:r.mes.caja)+" · Año "+signo(cf?r.anio.ganancia:r.anio.caja));
+    return lineas.join("\n");
+  }
+  var p=res.periodos[per],hoy=P.hoyISO(),ant=Number(p.ventas_ant),pct=ant>0?Math.round((p.entradas/ant-1)*100):null;
+  var tit={semana:"esta semana",mes:MESES_L[new Date(hoy+"T12:00:00").getMonth()],anio:"el año "+hoy.slice(0,4)}[per];
+  var l=["*"+n+" — Resumen de "+tit+"* (hasta el "+dmy(hoy)+")",
+    "Ventas: "+fmt(p.entradas),
+    "Gastos del día a día: "+fmt(p.salidas),
+    "Resultado de caja: "+(p.caja>0?"+":"")+fmt(p.caja)];
+  if(cf)l.push("Gastos fijos (parte de estos días): "+fmt(p.fijos),"*Ganancia real: "+(p.ganancia>0?"+":"")+fmt(p.ganancia)+"*");
+  else l[3]="*"+l[3]+"*";
+  if(pct!=null)l.push("Ventas "+(pct>=0?"▲ ":"▼ ")+Math.abs(pct)+" % vs. "+{semana:"la semana pasada",mes:"el mes pasado",anio:"el año pasado"}[per]);
+  if(per==="mes"&&res.medios_mes){var k=Object.keys(res.medios_mes).sort(function(a,b){return res.medios_mes[b]-res.medios_mes[a]});
+    if(k.length)l.push("","Cobros: "+k.map(function(x){return nombreMedio(x)+" "+fmt(res.medios_mes[x])}).join(" · "))}
+  return l.join("\n");
+}
+function actualizarWa(){$("b-wa").href="https://wa.me/?text="+encodeURIComponent(textoWa())}
+$("wa-per").addEventListener("change",actualizarWa);
+$("b-wa").addEventListener("click",function(){this.href="https://wa.me/?text="+encodeURIComponent(textoWa())});
+
+/* ---------- Excel ---------- */
+$("b-xl").addEventListener("click",async function(){
+  var b=this,v=$("xl-per").value,hoy=P.hoyISO(),y=+hoy.slice(0,4),m=+hoy.slice(5,7),desde,hasta,titulo,arch;
+  function pad(x){return (x<10?"0":"")+x}
+  function finMes(yy,mm){return yy+"-"+pad(mm)+"-"+pad(new Date(yy,mm,0).getDate())}
+  if(v==="mes"){desde=y+"-"+pad(m)+"-01";hasta=hoy;titulo=MESES_L[m-1]+" "+y;arch=y+"-"+pad(m)}
+  else if(v==="mes-1"){var pm=m===1?12:m-1,py=m===1?y-1:y;desde=py+"-"+pad(pm)+"-01";hasta=finMes(py,pm);titulo=MESES_L[pm-1]+" "+py;arch=py+"-"+pad(pm)}
+  else if(v==="anio"){desde=y+"-01-01";hasta=hoy;titulo="año "+y+" (hasta el "+dmy(hoy)+")";arch=String(y)}
+  else{desde=(y-1)+"-01-01";hasta=(y-1)+"-12-31";titulo="año "+(y-1);arch=String(y-1)}
+  b.disabled=true;P.msg("m-exp","Preparando el Excel…");
+  try{
+    var dias=await P.call("/rest/v1/caja_dias?negocio_id=eq."+neg.id+"&fecha=gte."+desde+"&fecha=lte."+hasta+"&select=fecha,tasa,notas,cerrado,caja_movimientos(tipo,medio,categoria,concepto,moneda,importe,importe_base,orden)&order=fecha.asc",{cache:"no-store"});
+    if(!dias||!dias.length){P.msg("m-exp","No hay cierres de caja en ese periodo.","err");return}
+    XLSX.descargar("Caja-"+negNombre().replace(/[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+/g,"-").replace(/^-|-$/g,"")+"-"+arch+".xlsx",hojasExcel(dias,desde,hasta,titulo));
+    P.msg("m-exp","✅ Excel descargado.","ok");
+  }catch(err){P.fail(err,"m-exp")}
+  finally{b.disabled=false}
+});
+function hojasExcel(dias,desde,hasta,titulo){
+  var B=base(),ms=medios(),fd=fijos.reduce(function(s,f){return s+Number(f.importe)},0)*12/365,prim=res&&res.primero,hoy=P.hoyISO();
+  function r2(x){return Math.round(x*100)/100}
+  function nFijos(a,z){if(!fd||!prim)return 0;var ini=a>prim?a:prim,fin=z<hoy?z:hoy;if(fin<ini)return 0;return Math.round((new Date(fin+"T12:00:00")-new Date(ini+"T12:00:00"))/864e5)+1}
+  var porMedio={},porCat={},te=0,ts=0,mensual={},filasDias=[],filasMov=[];
+  dias.forEach(function(d){
+    var e=0,s=0,dm={};
+    (d.caja_movimientos||[]).sort(function(a,b){return a.orden-b.orden}).forEach(function(x){
+      var bv=Number(x.importe_base);
+      if(x.tipo==="entrada"){e+=bv;var k=x.medio||"otros";dm[k]=(dm[k]||0)+bv;porMedio[k]=(porMedio[k]||0)+bv}
+      else{s+=bv;var c=x.categoria||"otros";porCat[c]=(porCat[c]||0)+bv}
+      filasMov.push([{v:d.fecha,t:"fecha"},x.tipo==="entrada"?"Entrada":"Salida",x.tipo==="entrada"?nombreMedio(x.medio):nombreCat(x.categoria),x.concepto||"",
+        x.moneda==="VES"?"Bs":x.moneda==="EUR"?"€":"$",{v:Number(x.importe),t:"dinero"}].concat(ve()?[d.tasa?{v:Number(d.tasa),t:"dinero"}:"",{v:bv,t:"dinero"}]:[]));
+    });
+    te+=e;ts+=s;
+    var mk=d.fecha.slice(0,7);mensual[mk]=mensual[mk]||{e:0,s:0};mensual[mk].e+=e;mensual[mk].s+=s;
+    filasDias.push([{v:d.fecha,t:"fecha"},d.cerrado?"Cerrada":"Sin cerrar"].concat(ve()?[d.tasa?{v:Number(d.tasa),t:"dinero"}:""]:[])
+      .concat(ms.map(function(x){return dm[x.k]?{v:r2(dm[x.k]),t:"dinero"}:""}))
+      .concat([{v:r2(e),t:"dinero"},{v:r2(s),t:"dinero"},{v:r2(e-s),t:"total"},d.notas||""]));
+  });
+  var nf=nFijos(desde,hasta),fijTot=r2(fd*nf),mon=B==="EUR"?"euros (€)":"dólares ($)";
+  var res1=[[{v:"Caja · "+negNombre(),t:"titulo"}],["Periodo",titulo],["Moneda",mon+(ve()?". Los cobros en bolívares se convierten con la tasa de cada día.":"")],["Días con caja",dias.length],[],
+    [{v:"Concepto",t:"cabecera"},{v:"Importe",t:"cabecera"},{v:"%",t:"cabecera"}],[{v:"Ventas por medio de pago",t:"negrita"}]];
+  Object.keys(porMedio).sort(function(a,b){return porMedio[b]-porMedio[a]}).forEach(function(k){res1.push(["   "+nombreMedio(k),{v:r2(porMedio[k]),t:"dinero"},te?Math.round(porMedio[k]/te*1000)/10:""])});
+  res1.push([{v:"Total ventas",t:"negrita"},{v:r2(te),t:"total"}],[],[{v:"Gastos del día a día",t:"negrita"}]);
+  Object.keys(porCat).sort(function(a,b){return porCat[b]-porCat[a]}).forEach(function(k){res1.push(["   "+nombreCat(k),{v:r2(porCat[k]),t:"dinero"},ts?Math.round(porCat[k]/ts*1000)/10:""])});
+  res1.push([{v:"Total gastos",t:"negrita"},{v:r2(ts),t:"total"}],[],[{v:"Resultado de caja (ventas − gastos)",t:"negrita"},{v:r2(te-ts),t:"total"}]);
+  if(fd){res1.push(["Gastos fijos (parte de "+nf+" días)",{v:fijTot,t:"dinero"}],[{v:"Ganancia real",t:"negrita"},{v:r2(te-ts-fijTot),t:"total"}],[]);
+    res1.push([{v:"Gastos fijos al mes",t:"negrita"}]);fijos.forEach(function(f){res1.push(["   "+f.concepto,{v:Number(f.importe),t:"dinero"}])})}
+  var ks=Object.keys(mensual).sort();
+  if(ks.length>1){
+    res1.push([],[{v:"Mes",t:"cabecera"},{v:"Ventas",t:"cabecera"},{v:"Gastos",t:"cabecera"},{v:"Caja",t:"cabecera"}].concat(fd?[{v:"Fijos",t:"cabecera"},{v:"Ganancia",t:"cabecera"}]:[]));
+    ks.forEach(function(k){var yy=+k.slice(0,4),mm=+k.slice(5,7),a=k+"-01",z=k+"-"+String(new Date(yy,mm,0).getDate()).padStart(2,"0");
+      var fx=r2(fd*nFijos(a<desde?desde:a,z>hasta?hasta:z)),x=mensual[k];
+      res1.push([MESES_L[mm-1]+" "+yy,{v:r2(x.e),t:"dinero"},{v:r2(x.s),t:"dinero"},{v:r2(x.e-x.s),t:"dinero"}].concat(fd?[{v:fx,t:"dinero"},{v:r2(x.e-x.s-fx),t:"total"}]:[]))});
+  }
+  var cabD=[{v:"Fecha",t:"cabecera"},{v:"Estado",t:"cabecera"}].concat(ve()?[{v:"Tasa (Bs/$)",t:"cabecera"}]:[])
+    .concat(ms.map(function(x){return {v:x.n+(ve()?" ($)":""),t:"cabecera"}})).concat([{v:"Total ventas",t:"cabecera"},{v:"Gastos",t:"cabecera"},{v:"Resultado",t:"cabecera"},{v:"Notas",t:"cabecera"}]);
+  var cabM=[{v:"Fecha",t:"cabecera"},{v:"Tipo",t:"cabecera"},{v:"Medio / categoría",t:"cabecera"},{v:"Concepto",t:"cabecera"},{v:"Moneda",t:"cabecera"},{v:"Importe",t:"cabecera"}]
+    .concat(ve()?[{v:"Tasa",t:"cabecera"},{v:"Importe en $",t:"cabecera"}]:[]);
+  return [
+    {nombre:"Resumen",anchos:[40,16,10,14,14,14],filas:res1},
+    {nombre:"Días",anchos:[12,11].concat(ve()?[12]:[]).concat(ms.map(function(){return 14})).concat([14,13,13,40]),filas:[cabD].concat(filasDias),fijarFila:1},
+    {nombre:"Movimientos",anchos:[12,9,20,34,8,14].concat(ve()?[11,14]:[]),filas:[cabM].concat(filasMov),fijarFila:1}
+  ];
+}
+
+P.iniciar({alCargar:function(n){return cargar(n)},excluir:["mesa-creativa"]});
+})();
+</script>
+</body>
+</html>
