@@ -59,15 +59,16 @@
     if (!P.negocios.length) throw new Error("Tu usuario todavía no tiene un negocio asignado. Escríbele a Mesa Creativa.");
     $("sel").innerHTML = P.negocios.map(function (n, i) { return '<option value="' + i + '">' + P.esc(n.nombre) + "</option>"; }).join("");
     $("sel-box").hidden = P.negocios.length < 2;
-    P.neg = P.negocios[0];
+    P.neg = P.negocios[0]; recordarPais();
   }
+  function recordarPais() { try { localStorage.setItem("mc_pais", P.neg && P.neg.moneda === "EUR" ? "ES" : "VE"); } catch (e) {} }
 
   P.iniciar = function (opts) {
     async function show() {
       view("panel"); P.msg("m-panel", "Cargando…");
       try { await cargarNegocios(opts); await opts.alCargar(P.neg); P.msg("m-panel", ""); } catch (err) { P.fail(err); }
     }
-    $("sel").addEventListener("change", function () { P.neg = P.negocios[+this.value]; opts.alCargar(P.neg).catch(P.fail); });
+    $("sel").addEventListener("change", function () { P.neg = P.negocios[+this.value]; recordarPais(); opts.alCargar(P.neg).catch(P.fail); });
     $("login").addEventListener("submit", async function (e) {
       e.preventDefault(); $("b-login").disabled = true; P.msg("m-login", "Entrando…");
       try {

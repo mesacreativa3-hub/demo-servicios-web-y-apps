@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ayuda · Administración</title>
+<link rel="stylesheet" href="/panel/panel.css">
+<style>
+.pais{display:flex;gap:6px;margin:4px 0 12px}
+.pais button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:none;color:var(--dim);border-radius:999px;padding:6px 12px;cursor:pointer}
+.pais button.on{border-color:var(--gold);color:var(--gold)}
+.busca{position:relative;margin-bottom:12px}
+.busca input{padding-left:40px}
+.busca span{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.7}
+.indice{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.indice a{font-size:.85rem;color:var(--cream);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+.indice a:hover,.indice a:focus-visible{border-color:var(--gold)}
+.nov{border-color:rgba(201,162,39,.55);background:rgba(201,162,39,.06)}
+.nov h2{margin-top:0}
+.nov ul{list-style:none;margin:0;padding:0}
+.nov li{padding:9px 0;border-top:1px solid var(--line)}
+.nov li:first-child{border-top:0;padding-top:2px}
+.nov .f{color:var(--dim);font-size:.78rem}
+.nov .t{font-weight:600}
+.nov .t .badge{font-size:.68rem;vertical-align:1px}
+.nov p{margin:2px 0 0;color:var(--dim);font-size:.9rem}
+.nov a{color:var(--gold)}
+.sec{scroll-margin-top:12px}
+.sec h2{margin:0 0 4px;font-size:1.15rem;color:var(--cream)}
+.sec .para{color:var(--dim);margin:0 0 10px}
+.sec ol{margin:0;padding-left:22px}
+.sec ol li{margin:0 0 9px;line-height:1.45}
+.sec ol li::marker{color:var(--gold);font-weight:700}
+.dud{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.dud .t{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:4px 0 4px}
+.dud details{border-bottom:1px solid var(--line);padding:8px 0}
+.dud details:last-child{border-bottom:0}
+.dud summary{cursor:pointer;font-weight:600;list-style:none;display:flex;gap:8px}
+.dud summary::-webkit-details-marker{display:none}
+.dud summary::before{content:"＋";color:var(--gold)}
+.dud details[open] summary::before{content:"－"}
+.dud details p{margin:6px 0 0 24px;color:var(--dim)}
+.ir{display:inline-block;margin-top:10px;font-size:.88rem;color:var(--gold)}
+mark{background:rgba(201,162,39,.35);color:inherit;border-radius:3px;padding:0 1px}
+.vacio{color:var(--dim);text-align:center;padding:18px}
+.ayuda-pie{color:var(--dim);font-size:.85rem;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="box">
+  <nav class="paneles" aria-label="Paneles">
+    <a href="/admin-catalogo.html">Catálogo</a>
+    <a href="/admin-pedidos.html">Pedidos</a>
+    <a href="/admin-reservas.html">Reservas</a>
+    <a href="/admin-asistente.html">Asistente IA</a>
+    <a href="/admin-resumen.html">Resumen</a>
+    <a href="/admin-caja.html">Caja</a>
+    <a href="/admin-hoy.html">Novedades</a>
+    <a href="/admin-proveedores.html">Proveedores</a>
+    <a href="/admin-ayuda.html" class="on" aria-current="page">❓ Ayuda</a>
+  </nav>
+  <h1>Ayuda</h1>
+  <p class="sub">Todo lo que puedes hacer en tu panel, paso a paso. Busca lo que necesitas o toca una pantalla.</p>
+  <div class="pais" role="group" aria-label="Tu país">
+    <button type="button" data-p="ES">🇪🇸 España</button>
+    <button type="button" data-p="VE">🇻🇪 Venezuela</button>
+  </div>
+  <div class="busca"><span aria-hidden="true">🔍</span><input type="search" id="q" placeholder="Ej.: cambiar precio, cerrar caja, foto…" aria-label="Buscar en la ayuda"></div>
+  <nav class="indice" id="indice" aria-label="Pantallas"></nav>
+  <div class="card nov" id="nov"></div>
+  <div id="secs"></div>
+  <p class="vacio" id="vacio" hidden>No encontramos nada con esas palabras. Prueba con otras o escríbenos por WhatsApp.</p>
+  <p class="ayuda-pie">¿Te quedó alguna duda? Escríbenos por WhatsApp a Mesa Creativa y te ayudamos.</p>
+</div>
+
+<script src="/panel/ayuda-datos.js"></script>
+<script>
+(function(){
+"use strict";
+var A=window.AYUDA,$=function(i){return document.getElementById(i)},pais,PAG={primeros:null,catalogo:"/admin-catalogo.html",pedidos:"/admin-pedidos.html",reservas:"/admin-reservas.html",asistente:"/admin-asistente.html",resumen:"/admin-resumen.html",caja:"/admin-caja.html",hoy:"/admin-hoy.html",proveedores:"/admin-proveedores.html"};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function adaptar(t){
+  var ve=pais==="VE";
+  return t.replace(/\{cel\}/g,ve?"celular":"móvil").replace(/\{Cel\}/g,ve?"Celular":"Móvil").replace(/\{mon\}/g,ve?"$":"€").replace(/\{gestor\}/g,ve?"contador":"gestor");
+}
+function fmt(t,q){
+  var h=esc(adaptar(t)).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  if(!q)return h;
+  // resaltar palabras buscadas (sin tocar etiquetas)
+  q.forEach(function(w){if(w.length<3)return;
+    h=h.replace(/(^|>)([^<]+)/g,function(_,a,txt){
+      var n=norm(txt),out="",i=0,k;
+      while((k=n.indexOf(w,i))>=0){out+=txt.slice(i,k)+"<mark>"+txt.slice(k,k+w.length)+"</mark>";i=k+w.length}
+      return a+out+txt.slice(i);
+    })});
+  return h;
+}
+function vale(x){return typeof x==="string"||!x.p||x.p===pais}
+function txt(x){return typeof x==="string"?x:(x.t||"")}
+function dfmt(f){var p=f.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function pintar(){
+  var q=norm($("q").value.trim()).split(/\s+/).filter(Boolean),hay=0,visto=ls("mc_ayuda_visto")||"";
+  document.querySelectorAll(".pais button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-p")===pais)});
+  $("indice").innerHTML=A.secciones.map(function(s){return '<a href="#'+s.id+'">'+s.icono+" "+esc(s.titulo)+"</a>"}).join("");
+  $("nov").hidden=!!q.length;
+  $("nov").innerHTML='<h2>✨ Qué hay de nuevo</h2><ul>'+A.novedades.map(function(n){
+    return '<li><div class="f">'+dfmt(n.fecha)+'</div><div class="t">'+esc(n.titulo)+(n.fecha>visto?' <span class="badge">Nuevo</span>':'')+'</div><p>'+fmt(n.texto)+
+      (n.ir&&n.ir!=="ayuda"?' <a href="#'+n.ir+'">Ver cómo se usa →</a>':'')+'</p></li>'}).join("")+"</ul>";
+  $("secs").innerHTML=A.secciones.map(function(s){
+    var pasos=s.pasos.filter(vale),dudas=(s.dudas||[]).filter(function(d){return Array.isArray(d)||vale(d)}).map(function(d){return Array.isArray(d)?{q:d[0],a:d[1]}:d});
+    if(q.length){
+      var todo=norm(adaptar([s.titulo,s.para].concat(pasos.map(txt)).concat(dudas.map(function(d){return d.q+" "+d.a})).join(" ")));
+      if(!q.every(function(w){return todo.indexOf(w)>=0}))return "";
+      // dentro de la sección, mostrar solo los pasos y dudas que coinciden (si alguno coincide)
+      var pf=pasos.filter(function(p){var n=norm(adaptar(txt(p)));return q.some(function(w){return n.indexOf(w)>=0})});
+      var df=dudas.filter(function(d){var n=norm(adaptar(d.q+" "+d.a));return q.some(function(w){return n.indexOf(w)>=0})});
+      if(pf.length||df.length){pasos=pf;dudas=df}
+    }
+    hay++;
+    return '<section class="card sec" id="'+s.id+'"><h2>'+s.icono+" "+esc(s.titulo)+'</h2><p class="para">'+fmt(s.para,q)+"</p>"+
+      (pasos.length?"<ol>"+pasos.map(function(p){return "<li>"+fmt(txt(p),q)+"</li>"}).join("")+"</ol>":"")+
+      (dudas.length?'<div class="dud"><div class="t">Dudas frecuentes</div>'+dudas.map(function(d){return "<details"+(q.length?" open":"")+"><summary>"+fmt(d.q,q)+"</summary><p>"+fmt(d.a,q)+"</p></details>"}).join("")+"</div>":"")+
+      (PAG[s.id]?'<a class="ir" href="'+PAG[s.id]+'">Ir a '+esc(s.titulo.replace(/\s*\(.*\)$/,""))+" →</a>":"")+"</section>";
+  }).join("");
+  $("vacio").hidden=hay>0;
+}
+pais=ls("mc_pais")||(/Caracas/.test((Intl.DateTimeFormat().resolvedOptions().timeZone)||"")?"VE":"ES");
+document.querySelector(".pais").addEventListener("click",function(e){var b=e.target.closest("button[data-p]");if(!b)return;pais=b.getAttribute("data-p");ls("mc_pais",pais);pintar()});
+$("q").addEventListener("input",pintar);
+pintar();
+// marcar novedades como vistas (el aviso «Nuevo» de las pestañas desaparece)
+if(A.novedades.length)setTimeout(function(){ls("mc_ayuda_visto",A.novedades[0].fecha)},1500);
+if(location.hash){var t=document.querySelector(location.hash);if(t)setTimeout(function(){t.scrollIntoView()},50)}
+})();
+</script>
+</body>
+</html>
