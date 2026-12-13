@@ -2,7 +2,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -13,25 +12,41 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+// Página 404 en español con la identidad de Mesa Creativa (oscuro, crema y dorado). Sin recursos externos.
+const MC = {
+  pagina: {
+    minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px",
+    background: "radial-gradient(circle at 50% 35%, #2a2112 0%, #14110b 55%, #0d0b07 100%)", color: "#f3ead7",
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", textAlign: "center" as const,
+  },
+  caja: { maxWidth: 440 },
+  marca: { fontSize: ".75rem", letterSpacing: ".28em", textTransform: "uppercase" as const, color: "#d9b44a", margin: "0 0 18px" },
+  num: { fontFamily: "Georgia, 'Times New Roman', serif", fontSize: "5.5rem", lineHeight: 1, margin: 0, color: "#d9b44a", fontWeight: 400 },
+  tit: { fontFamily: "Georgia, 'Times New Roman', serif", fontSize: "1.6rem", fontWeight: 400, margin: "14px 0 10px" },
+  txt: { color: "#cfc4ad", lineHeight: 1.55, margin: "0 0 26px" },
+  btn: {
+    display: "inline-block", padding: "14px 26px", borderRadius: 999, background: "linear-gradient(135deg,#d9b44a,#b8892a)",
+    color: "#17140c", fontWeight: 700, textDecoration: "none", letterSpacing: ".06em",
+  },
+  sec: { display: "block", marginTop: 16, color: "#d9b44a", fontSize: ".95rem" },
+};
+
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <main style={MC.pagina} lang="es">
+      <div style={MC.caja}>
+        <p style={MC.marca}>Mesa Creativa</p>
+        <p style={MC.num} aria-hidden="true">404</p>
+        <h1 style={MC.tit}>Esta página no existe</h1>
+        <p style={MC.txt}>
+          Puede que el enlace esté mal escrito o que la página se haya movido. Vuelve al inicio para ver nuestros planes y
+          ejemplos.
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
+        <a href="/" style={MC.btn}>
+          Volver al inicio
+        </a>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -46,10 +61,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Esta página no se pudo cargar
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Algo falló por nuestra parte. Prueba a recargar o vuelve al inicio.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -59,13 +74,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Reintentar
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Volver al inicio
           </a>
         </div>
       </div>
@@ -99,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <HeadContent />
       </head>

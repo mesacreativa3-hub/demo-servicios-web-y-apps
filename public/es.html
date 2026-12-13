@@ -82,8 +82,8 @@ header.nav.open .nav-toggle span:nth-child(1){transform:translateY(6.5px) rotate
 header.nav.open .nav-toggle span:nth-child(2){opacity:0}
 header.nav.open .nav-toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 @media(max-width:899px){
-  header.nav.open{background:rgba(14,13,11,.97)}
-  header.nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:76px;left:0;right:0;background:rgba(14,13,11,.97);border-bottom:1px solid var(--line);padding:8px 24px 18px}
+  header.nav.open{background:#0e0d0b}
+  header.nav.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:76px;left:0;right:0;background:#0e0d0b;border-bottom:1px solid var(--line);padding:8px 24px 18px;height:calc(100vh - 76px);height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
   header.nav.open .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:.82rem}
 }
 @media(min-width:900px){.nav-toggle{display:none}}
@@ -720,7 +720,7 @@ document.querySelectorAll("[data-wa]").forEach(function(a){
 /* ==== Menú móvil ==== */
 (function(){var h=document.getElementById("nav"),b=h&&h.querySelector(".nav-toggle");if(!b)return;
 b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú");});
-h.querySelectorAll(".nav-links a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");b.setAttribute("aria-expanded","false");});});})();
+h.querySelectorAll(".nav-links a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");b.setAttribute("aria-expanded","false");});});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&h.classList.contains("open")){h.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus();}});})();
 
 /* ==== Reservas: construye el mensaje de WhatsApp y lo abre ==== */
 var reservaForm = document.getElementById("reserva-form");
