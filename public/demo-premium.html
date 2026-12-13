@@ -19,11 +19,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://mesacreativaccs.com/demo-premium" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@300;400;500;600&display=swap"></noscript>
+<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2')}</style>
 <!-- Cloudflare Web Analytics: pega aquí el fragmento que te da Cloudflare (Web Analytics → Add a site).
 -->
 <style>
@@ -259,6 +256,7 @@ video:-webkit-full-screen{width:100%!important;height:100%!important;max-width:n
 .nav-toggle{flex:none}@media(max-width:388px){.brand-ico{width:36px}.brand{font-size:1.25rem;gap:8px}.brand small{display:none}}.brand-tx{white-space:nowrap}@media(max-width:400px){.nav-in{gap:8px}.lang{margin-right:8px}.lang a{padding:6px 9px;letter-spacing:.08em}}@media(max-width:340px){.brand-ico{width:30px}.brand{font-size:1.08rem;gap:6px}}@media(max-width:300px){.brand-tx{display:none}.brand-ico{width:40px}}
 .hoy-admin-p{margin:0}.foot-admin.hoy-admin{margin:14px 0 0;border-color:var(--gold);color:var(--gold)}.foot-admin.hoy-admin:hover,.foot-admin.hoy-admin:focus-visible{background:rgba(201,162,39,.1)}
 @media(max-width:400px){.vtabs button{padding:10px 12px;white-space:nowrap;font-size:.8rem}}
+/* Demo: sin fecha en «Novedades del día» para que el ejemplo no parezca desactualizado */#hoy-fecha{display:none!important}
 </style>
 <script>
 /* Idioma de la web: ?lang=en|es (se recuerda en este navegador). El restaurante recibe siempre los pedidos y reservas en español. */
