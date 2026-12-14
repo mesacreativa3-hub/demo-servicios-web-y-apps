@@ -104,6 +104,25 @@
   ht.appendChild(el("b", null, O.titulo || T.asistenteDe + nombre));
   ht.appendChild(el("small", null, T.sub));
   head.appendChild(ht);
+  // Voz opcional (gratuita, voz del dispositivo): el código se descarga solo al pulsar 🔊 → /asistente/voz.js
+  var VOZ_OK = !!(window.speechSynthesis && window.SpeechSynthesisUtterance) && O.voz !== false, vozBtn = null, vozCargando = null;
+  function cargarVoz(cb) {
+    if (window.MCVoz) { cb(); return; }
+    if (!vozCargando) { vozCargando = []; var sc = document.createElement("script"); sc.src = "/asistente/voz.js?v=1"; sc.async = true;
+      sc.onload = function () { var l = vozCargando; vozCargando = null; l.forEach(function (f) { try { f(); } catch (e) {} }); };
+      document.head.appendChild(sc); }
+    if (vozCargando) vozCargando.push(cb);
+  }
+  if (VOZ_OK) {
+    vozBtn = el("button", "mca-del mca-voz", "🔊");
+    vozBtn.type = "button";
+    vozBtn.setAttribute("aria-pressed", "false");
+    vozBtn.setAttribute("aria-label", EN_A ? "Turn on voice" : "Activar la voz");
+    vozBtn.title = vozBtn.getAttribute("aria-label");
+    vozBtn.addEventListener("click", function () { cargarVoz(function () { window.MCVoz && window.MCVoz.alternar(); }); });
+    head.appendChild(vozBtn);
+  }
+  function callar() { try { document.dispatchEvent(new CustomEvent("mca:parar")); } catch (e) {} }
   var del = el("button", "mca-del", "🗑");
   del.type = "button";
   del.setAttribute("aria-label", T.borrar);
@@ -181,6 +200,7 @@
     texto = String(texto || "").trim().slice(0, 500);
     if (!texto || ocupado) return;
     ocupado = true; send.disabled = true;
+    callar();
     var previo = historial.slice(-6);
     historial.push({ rol: "u", t: texto });
     burbuja("u", texto);
@@ -201,7 +221,8 @@
       esp.remove();
       if (j && j.ok && j.respuesta) {
         historial.push({ rol: "a", t: j.respuesta });
-        burbuja("a", j.respuesta, /whatsapp|reserv|pedido|confirm/i.test(j.respuesta));
+        var mR = burbuja("a", j.respuesta, /whatsapp|reserv|pedido|confirm/i.test(j.respuesta));
+        try { document.dispatchEvent(new CustomEvent("mca:respuesta", { detail: { texto: j.respuesta, el: mR } })); } catch (e) {}
       } else {
         burbuja("a", FALLOS[j && j.motivo] || FALLOS.defecto, true);
       }
@@ -214,14 +235,17 @@
   }
 
   function abrir() {
+    var vozOn = false; try { vozOn = sessionStorage.getItem("mc_voz_" + (O.slug || "web")) === "1"; } catch (e) {}
+    if (VOZ_OK && vozOn) cargarVoz(function () { window.MCVoz && window.MCVoz.preparar(); });
     if (!panel.hidden) return;
     panel.hidden = false; btn.hidden = true;
     if (!log.childNodes.length) inicio();
     setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 60);
   }
-  function cerrar() { panel.hidden = true; btn.hidden = false; btn.focus(); }
+  function cerrar() { callar(); panel.hidden = true; btn.hidden = false; btn.focus(); }
 
   del.addEventListener("click", function () {
+    callar();
     historial = [];
     try { sessionStorage.removeItem(SK); } catch (e) {}
     inicio();
