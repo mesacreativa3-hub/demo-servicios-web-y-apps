@@ -37,7 +37,8 @@
     borrada: "Conversación borrada de este navegador.",
     nota: "La conversación se guarda solo en esta pestaña mientras está abierta; el botón 🗑 la borra."
   }, T);
-  var SK = "mc_asistente_" + O.slug;
+  // Una conversación por idioma: al pasar de EN a ES (o al revés) no se recupera la del otro idioma
+  var SK = "mc_asistente_" + O.slug + (O.idioma && O.idioma !== "es" ? "_" + O.idioma : "");
   var historial = [];
   try { historial = JSON.parse(sessionStorage.getItem(SK) || "[]") || []; } catch (e) { historial = []; }
   var ocupado = false;
@@ -108,7 +109,7 @@
   var VOZ_OK = !!(window.speechSynthesis && window.SpeechSynthesisUtterance) && O.voz !== false, vozBtn = null, vozCargando = null;
   function cargarVoz(cb) {
     if (window.MCVoz) { cb(); return; }
-    if (!vozCargando) { vozCargando = []; var sc = document.createElement("script"); sc.src = "/asistente/voz.js?v=2"; sc.async = true;
+    if (!vozCargando) { vozCargando = []; var sc = document.createElement("script"); sc.src = "/asistente/voz.js?v=3"; sc.async = true;
       sc.onload = function () { var l = vozCargando; vozCargando = null; l.forEach(function (f) { try { f(); } catch (e) {} }); };
       document.head.appendChild(sc); }
     if (vozCargando) vozCargando.push(cb);

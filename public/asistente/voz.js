@@ -62,19 +62,50 @@
 
   // ---------- Texto pensado para el oído ----------
   var MON = EN ? { usd: " dollars", eur: " euros", bs: " bolivars" } : { usd: " dólares", eur: " euros", bs: " bolívares" };
+  var MESES = EN ? ["January","February","March","April","May","June","July","August","September","October","November","December"]
+                 : ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var N = "(\\d{1,3}(?:[.,]\\d{3})*(?:[.,]\\d{1,2})?|\\d+)";               // número sin puntuación final
+  function hora(h, m, ap) {
+    h = +h; m = m && m !== "00" ? (EN ? ":" + m : " y " + (+m)) : "";
+    if (EN) return h + m + (ap ? (ap.toLowerCase() === "a" ? " a m" : " p m") : "");
+    if (!ap) return h + m;
+    var parte = ap.toLowerCase() === "a" ? (h === 12 ? "del mediodía" : "de la mañana") : (h === 12 ? "del mediodía" : (h >= 7 && h !== 12 ? "de la noche" : "de la tarde"));
+    return h + m + " " + parte;
+  }
   function limpiar(t) {
     t = String(t || "");
-    t = t.replace(/https?:\/\/\S+|www\.\S+/gi, " ")                               // sin enlaces
-      .replace(/[*_#`>~|]+/g, " ")                                              // sin markdown
-      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, " ")  // sin emojis
+    t = t.replace(/https?:\/\/\S+|www\.\S+/gi, " ")                                         // enlaces
+      .replace(/\b[\w-]+(\.[\w-]+)*\.(com|net|org|me|ve|es|io|app|co)(\/\S*)?/gi, " ")      // dominios sueltos (wa.me/…, web.com)
+      .replace(/(^|\s)\.(com|net|org|ve|es)\b/gi, EN ? "$1dot $2" : "$1punto $2")           // «.com» suelto
+      .replace(/[*_#`>~|]+/g, " ")                                                        // markdown
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{FE0F}\u{200D}]/gu, " ") // emojis y flechas
+      .replace(/\b24\s*\/\s*7\b/g, EN ? "24 hours a day" : "las 24 horas")
+      // fechas 20/12/2026 o 20/12
+      .replace(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g, function (x, d, m, y) {
+        m = +m; if (m < 1 || m > 12 || +d > 31) return x.replace(/\//g, " ");
+        return EN ? MESES[m - 1] + " " + (+d) + (y ? ", " + y : "") : (+d) + " de " + MESES[m - 1] + (y ? " de " + y : "");
+      })
+      // horas: 8:00 a. m. · 7:30 pm · 10 p.m.
+      .replace(/\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s?m\.?(?=[\s,;)]|$)/gi, function (x, h, m, ap) { return hora(h, m, ap); })
+      .replace(/\b(\d{1,2}):(\d{2})\b/g, function (x, h, m) { return hora(h, m, ""); })
+      // precios
       .replace(/(\d)\s*\+\s*(IVA|VAT)/gi, EN ? "$1 plus VAT" : "$1 más IVA").replace(/\+\s*(IVA|VAT)/gi, EN ? "plus VAT" : "más IVA")
-      .replace(/US?\$\s?(\d[\d.,]*)/g, "$1" + MON.usd).replace(/\$\s?(\d[\d.,]*)/g, "$1" + MON.usd)
-      .replace(/(\d[\d.,]*)\s?\$/g, "$1" + MON.usd)
-      .replace(/€\s?(\d[\d.,]*)/g, "$1" + MON.eur).replace(/(\d[\d.,]*)\s?€/g, "$1" + MON.eur)
-      .replace(/\bBs\.?\s?(\d[\d.,]*)/g, "$1" + MON.bs).replace(/(\d[\d.,]*)\s?Bs\b\.?/g, "$1" + MON.bs)
-      .replace(/24\s*\/\s*7/g, EN ? "24 hours a day" : "las 24 horas").replace(/\s*\/\s*/g, EN ? " or " : " o ")
+      .replace(new RegExp("US?\\$\\s?" + N, "g"), "$1" + MON.usd).replace(new RegExp("\\$\\s?" + N, "g"), "$1" + MON.usd)
+      .replace(new RegExp(N + "\\s?\\$", "g"), "$1" + MON.usd)
+      .replace(new RegExp("€\\s?" + N, "g"), "$1" + MON.eur).replace(new RegExp(N + "\\s?€", "g"), "$1" + MON.eur)
+      .replace(new RegExp("\\bBs\\.?\\s?" + N, "g"), "$1" + MON.bs).replace(new RegExp(N + "\\s?Bs\\b\\.?", "g"), "$1" + MON.bs)
+      // «/mes», «/año»…
+      .replace(/\s?\/\s?(mes|month)\b/gi, EN ? " a month" : " al mes").replace(/\s?\/\s?(año|year)\b/gi, EN ? " a year" : " al año")
+      .replace(/\s?\/\s?(día|dia|day)\b/gi, EN ? " a day" : " al día").replace(/\s?\/\s?(persona|person)\b/gi, EN ? " per person" : " por persona")
+      .replace(/\s*\/\s*/g, EN ? " or " : " o ")
+      // teléfonos 0414-508-6400 → grupos con pausas, no «menos»
+      .replace(/(\d)-(?=\d)/g, "$1 ")
+      // abreviaturas
+      .replace(/\b1er\b/gi, EN ? "first" : "primer").replace(/\b1ra\b/gi, "primera").replace(/\bmin\b\.?/g, EN ? "minutes" : "minutos")
+      .replace(/\bhrs?\b\.?/gi, EN ? "hours" : "horas").replace(/\bN[º°o]\.?\s?(?=\d)/g, EN ? "number " : "número ")
+      .replace(/(\d)\s?%/g, EN ? "$1 percent" : "$1 por ciento").replace(/(\d)\s?x\s?(\d)/g, EN ? "$1 by $2" : "$1 por $2")
       .replace(/(\d),(\d{2})(?!\d)/g, EN ? "$1.$2" : "$1,$2")
-      .replace(/([!?.,;:])\1+/g, "$1").replace(/[·•]/g, ", ").replace(/\s+/g, " ").trim();
+      .replace(/([!?.,;:])\1+/g, "$1").replace(/[·•]/g, ", ").replace(/\s+([.,;:!?])/g, "$1").replace(/\s+/g, " ").trim();
     return t;
   }
   function frases(t) {
