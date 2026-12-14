@@ -108,7 +108,7 @@
   var VOZ_OK = !!(window.speechSynthesis && window.SpeechSynthesisUtterance) && O.voz !== false, vozBtn = null, vozCargando = null;
   function cargarVoz(cb) {
     if (window.MCVoz) { cb(); return; }
-    if (!vozCargando) { vozCargando = []; var sc = document.createElement("script"); sc.src = "/asistente/voz.js?v=1"; sc.async = true;
+    if (!vozCargando) { vozCargando = []; var sc = document.createElement("script"); sc.src = "/asistente/voz.js?v=2"; sc.async = true;
       sc.onload = function () { var l = vozCargando; vozCargando = null; l.forEach(function (f) { try { f(); } catch (e) {} }); };
       document.head.appendChild(sc); }
     if (vozCargando) vozCargando.push(cb);

@@ -13,8 +13,10 @@
   "use strict";
   if (window.MCVoz || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
   var O = window.MC_ASISTENTE || {}, C = O.voz || {}, S = window.speechSynthesis;
+  // Si la página está en inglés (botón EN de las demos), la voz también: británica para España, americana para Venezuela
   var EN = O.idioma === "en" || /^en/i.test(C.idioma || "");
-  var IDIOMA = C.idioma || (EN ? "en-GB" : (O.moneda === "EUR" ? "es-ES" : "es-VE"));
+  var IDIOMA = EN ? (C.idiomaEn || (/^es-ES$/i.test(C.idioma || "") ? "en-GB" : "en-US"))
+                  : (C.idioma || (O.moneda === "EUR" ? "es-ES" : "es-VE"));
   var VEL = Math.min(1.1, Math.max(0.8, +C.velocidad || 0.95));
   var MAXR = +C.maxRespuestas || 20, PAUSA = (+C.pausaMin || 2) * 1000, MAXC = +C.maxCaracteres || 320;
   var SK = "mc_voz_" + (O.slug || "web");
@@ -34,12 +36,13 @@
   var ORDEN = {
     "es-VE": ["es-VE", "es-US", "es-MX", "es-419", "es-CO", "es-AR", "es-CL", "es-PE", "es", "es-ES"],
     "es-ES": ["es-ES", "es", "es-US", "es-MX", "es-419"],
-    "en": ["en-GB", "en-US", "en"]
+    "en-GB": ["en-GB", "en-IE", "en-AU", "en-US", "en"],
+    "en-US": ["en-US", "en-CA", "en-GB", "en"]
   };
   function normal(l) { return String(l || "").replace("_", "-").toLowerCase(); }
   function elegir() {
     var vs = (S.getVoices() || []).filter(function (v) { return v.localService !== false; });
-    var lista = ORDEN[IDIOMA] || (EN ? ORDEN.en : [IDIOMA, IDIOMA.split("-")[0]]);
+    var lista = ORDEN[IDIOMA] || [IDIOMA, IDIOMA.split("-")[0]];
     for (var i = 0; i < lista.length; i++) {
       var want = normal(lista[i]);
       var v = vs.filter(function (x) { var l = normal(x.lang); return want.indexOf("-") > 0 ? l === want : l.split("-")[0] === want; });
@@ -64,16 +67,20 @@
     t = t.replace(/https?:\/\/\S+|www\.\S+/gi, " ")                               // sin enlaces
       .replace(/[*_#`>~|]+/g, " ")                                              // sin markdown
       .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, " ")  // sin emojis
-      .replace(/(\d)\s*\+\s*IVA/gi, "$1 más IVA").replace(/\+\s*IVA/gi, "más IVA")
+      .replace(/(\d)\s*\+\s*(IVA|VAT)/gi, EN ? "$1 plus VAT" : "$1 más IVA").replace(/\+\s*(IVA|VAT)/gi, EN ? "plus VAT" : "más IVA")
       .replace(/US?\$\s?(\d[\d.,]*)/g, "$1" + MON.usd).replace(/\$\s?(\d[\d.,]*)/g, "$1" + MON.usd)
       .replace(/(\d[\d.,]*)\s?\$/g, "$1" + MON.usd)
       .replace(/€\s?(\d[\d.,]*)/g, "$1" + MON.eur).replace(/(\d[\d.,]*)\s?€/g, "$1" + MON.eur)
       .replace(/\bBs\.?\s?(\d[\d.,]*)/g, "$1" + MON.bs).replace(/(\d[\d.,]*)\s?Bs\b\.?/g, "$1" + MON.bs)
-      .replace(/24\s*\/\s*7/g, EN ? "24 hours a day" : "las 24 horas").replace(/\s*\/\s*/g, " o ")
+      .replace(/24\s*\/\s*7/g, EN ? "24 hours a day" : "las 24 horas").replace(/\s*\/\s*/g, EN ? " or " : " o ")
+      .replace(/(\d),(\d{2})(?!\d)/g, EN ? "$1.$2" : "$1,$2")
       .replace(/([!?.,;:])\1+/g, "$1").replace(/[·•]/g, ", ").replace(/\s+/g, " ").trim();
     return t;
   }
-  function frases(t) { return (t.match(/[^.!?¡¿]+[.!?]+|[^.!?]+$/g) || [t]).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function frases(t) {
+    t = t.replace(/(\d)\.(\d)/g, "$1\u00a7$2");   // los decimales no cortan la frase
+    return (t.match(/[^.!?¡¿]+[.!?]+|[^.!?]+$/g) || [t]).map(function (s) { return s.replace(/\u00a7/g, ".").trim(); }).filter(Boolean);
+  }
   function paraHablar(texto) {
     var fr = frases(limpiar(texto)), out = [], n = 0;
     for (var i = 0; i < fr.length && out.length < 3; i++) {
