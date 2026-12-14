@@ -6,6 +6,8 @@
    Un paso o una duda con p:"ES" o p:"VE" solo se muestra en ese país. */
 window.AYUDA = {
   novedades: [
+    { fecha: "2026-12-14", ir: "ayuda", titulo: "Asistente más cómodo en el móvil",
+      texto: "En el móvil, el chat del asistente deja ahora casi todo el espacio para leer las respuestas: las preguntas sugeridas van en una sola fila que se desliza con el dedo." },
     { fecha: "2026-12-11", ir: "ayuda", titulo: "Este manual de ayuda",
       texto: "Ahora tienes una guía con todo lo que puedes hacer en el panel. Toca «? Ayuda» en cualquier pantalla y te lleva directo a la explicación de esa pantalla." },
     { fecha: "2026-12-11", ir: "caja", titulo: "Cierre de caja",
