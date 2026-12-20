@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mesa Creativa · Aplicaciones web para tu negocio</title>
+<meta name="description" content="Tu negocio en una aplicación web que manejas desde tu celular: web, pedidos, reservas, asistente con IA y cierre de caja con tasa BCV.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2')}
+:root{--fs-h1:clamp(38px,6vw,112px);--fs-h2:clamp(30px,4vw,68px);--fs-h3:clamp(21px,2.3vw,40px);--fs-p:clamp(17px,1.75vw,32px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#14120f;font-family:'Manrope',Arial,sans-serif;-webkit-text-size-adjust:100%}
+.barra{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,3vw,40px);background:rgba(14,13,11,.94);border-bottom:1px solid #2c261d}
+.marca{display:flex;align-items:center;gap:10px;color:#f7f3ec;text-decoration:none;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(17px,1.4vw,22px)}.marca img{width:36px;height:36px;display:block}
+.barra .wa{padding:10px 18px}
+.barra .wa a{font-size:clamp(14px,1.2vw,17px)}
+section{min-height:calc(100svh - 57px);padding:clamp(28px,6.5vw,128px) clamp(20px,6.5vw,128px);background:#14120f;color:#f7f3ec;display:flex;flex-direction:column;justify-content:center;scroll-margin-top:57px}
+section.claro{background:#f4efe6;color:#1b1813}
+section.oro{background:#c9a227;color:#17140c}
+.ceja{font-size:clamp(13px,1.3vw,24px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d9b84a;margin:0 0 clamp(10px,1.3vw,24px)}
+.claro .ceja{color:#8a5a1f}.oro .ceja{color:#3b2e08}
+h1{font-family:'Fraunces',Georgia,serif;font-size:var(--fs-h1);line-height:1.04;font-weight:700;margin:0}
+h2{font-family:'Fraunces',Georgia,serif;font-size:var(--fs-h2);line-height:1.08;font-weight:700;margin:0 0 clamp(20px,2.5vw,44px)}
+h3{font-family:'Fraunces',Georgia,serif;font-size:var(--fs-h3);line-height:1.15;font-weight:700;margin:0 0 12px}
+p{font-size:var(--fs-p);line-height:1.45;margin:0}
+#portada .suave{margin-top:clamp(20px,2.5vw,44px)!important;font-size:clamp(18px,2vw,38px);max-width:1300px}
+.suave{color:#c8bfb1}.claro .suave{color:#4f4639}
+a{color:inherit}
+.fila{display:flex;gap:clamp(16px,2vw,36px)}
+.tarjeta{flex:1;background:#201d18;border:2px solid #3a3226;border-radius:clamp(18px,1.5vw,28px);padding:clamp(22px,2.4vw,44px);display:flex;flex-direction:column}
+.claro .tarjeta{background:#fbf8f2;border-color:#e2d8c6}
+.tarjeta .ico{font-size:clamp(36px,3vw,56px);margin:0 0 16px;line-height:1}
+.pasos{display:flex;flex-direction:column;gap:clamp(16px,1.8vw,32px)}
+.paso{display:flex;gap:clamp(14px,1.6vw,28px);align-items:flex-start}
+.num{flex:none;width:clamp(40px,3.6vw,64px);height:clamp(40px,3.6vw,64px);border-radius:50%;background:#c9a227;color:#17140c;font-family:'Fraunces',Georgia,serif;font-size:clamp(20px,1.8vw,32px);font-weight:700;display:flex;align-items:center;justify-content:center}
+.paso p{padding-top:clamp(6px,.6vw,10px)}
+.dos{display:flex;gap:clamp(24px,5vw,96px)}
+.dos>div{flex:1}
+.dos h3{margin-bottom:20px}
+.lista p{margin:0 0 clamp(12px,1.2vw,22px)}
+.nota{margin-top:clamp(28px,4vw,64px);border-left:6px solid #c9a227;padding:6px 0 6px clamp(18px,1.6vw,30px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,26px)}
+.mini{background:#201d18;border:2px solid #3a3226;border-radius:20px;padding:clamp(18px,1.7vw,30px)}
+.mini h3{font-size:clamp(20px,1.9vw,34px);margin:0 0 6px}
+.mini p{font-size:clamp(15px,1.4vw,26px);color:#c8bfb1}
+.tarjeta .precio{font-family:'Fraunces',Georgia,serif;font-size:clamp(38px,3.8vw,68px);font-weight:700;color:#d9b84a;margin:6px 0 2px}
+.destacada{border-color:#c9a227;border-width:3px}
+.etiqueta{align-self:flex-start;background:#c9a227;color:#17140c;font-size:clamp(14px,1.2vw,22px)!important;font-weight:800;border-radius:999px;padding:6px 16px;margin:0 0 16px!important}
+.ver{margin-top:16px}
+.ver a{font-weight:700;color:#d9b84a}
+.claro .ver a{color:#8a5a1f}.oro .ver a{color:#17140c}
+.tarjeta .ver{margin-top:auto;padding-top:18px}
+.pie{display:flex;align-items:center;gap:clamp(14px,2vw,36px);flex-wrap:wrap}
+#portada .pie{margin-top:clamp(40px,6vw,110px)!important}
+.wa{background:#1f9d55;border-radius:999px;padding:12px 24px}
+.wa p{font-weight:800;line-height:1.2;white-space:nowrap}
+.wa a{color:#fbf8f2;text-decoration:none}
+.wa a:focus-visible,.ver a:focus-visible{outline:3px solid #d9b84a;outline-offset:3px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.fila,.dos{flex-direction:column}.dos{gap:28px}section{min-height:auto;padding-top:56px;padding-bottom:56px}}
+@media (max-width:420px){.grid{grid-template-columns:1fr}.marca img{width:30px;height:30px}.barra .wa{padding:9px 14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="barra"><a class="marca" href="/"><img src="/media/Logo_mesa_creativa_blanco-128.webp" alt="" width="36" height="36"><span>Mesa Creativa</span></a>
+<div class="wa"><p><a href="https://wa.me/584148956978" aria-label="Escribir a Enrique por WhatsApp">WhatsApp Enrique</a></p></div></header>
+<main>
+<section id="portada" style="justify-content:center">
+<p class="ceja">Mesa Creativa · Caracas, Venezuela</p>
+<h1>Tu negocio, en una aplicación web que manejas desde tu celular</h1>
+<p class="suave" style="margin-top:48px;">Página web, pedidos, reservas, asistente con IA y cierre de caja, todo en un solo lugar.</p>
+<div class="pie" style="margin-top:auto"><p>Presenta: <b>Enrique</b> · <a class="web" href="/">mesacreativaccs.com</a></p><div class="wa"><p><a href="https://wa.me/584148956978">WhatsApp +58 414-8956978</a></p></div></div>
+</section>
+<section id="problema" class="claro">
+<p class="ceja">Lo que pasa hoy</p>
+<h2>¿Te suena esto?</h2>
+<div class="fila">
+<div class="tarjeta"><p class="ico">📲</p><h3>WhatsApp a reventar</h3><p class="suave">Todo el día respondiendo lo mismo: precios, horario, si hay delivery.</p></div>
+<div class="tarjeta"><p class="ico">🧾</p><h3>Precios que cambian</h3><p class="suave">Cada vez que sube algo, hay que rehacer la carta o el catálogo.</p></div>
+<div class="tarjeta"><p class="ico">🤷</p><h3>¿Cuánto gané?</h3><p class="suave">Al cerrar, nadie sabe con certeza cuánto entró, cuánto salió y cuánto quedó.</p></div>
+</div>
+</section>
+<section id="solucion">
+<p class="ceja">La solución</p>
+<h2>Dos partes que trabajan juntas</h2>
+<div class="fila">
+<div class="tarjeta"><p class="ico">🌐</p><h3>Tu web, para tus clientes</h3><p class="suave">Ven tu carta o catálogo con fotos y precios, hacen pedidos y reservas, y un asistente con IA les responde a cualquier hora.</p><p class="ver"><a href="/#ejemplos">Ver ejemplos →</a></p></div>
+<div class="tarjeta destacada"><p class="ico">🔐</p><h3>Tu panel, solo para ti</h3><p class="suave">Con tu clave, desde el celular, cambias precios y fotos, ves los pedidos y cierras la caja del día. Lo que cambias se ve en tu web al momento.</p><p class="ver"><a href="/admin-ayuda.html?pais=VE">Ver el manual del panel →</a></p></div>
+</div>
+</section>
+<section id="panel" class="claro">
+<p class="ceja">El panel de administrador</p>
+<h2>Todo tu negocio en unas pestañas</h2>
+<div class="grid">
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#catalogo">🍽️ Catálogo</a></h3><p style="color:#4f4639">Precios, fotos y productos</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#pedidos">🛵 Pedidos</a></h3><p style="color:#4f4639">Los que llegan de tu web</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#reservas">📅 Reservas</a></h3><p style="color:#4f4639">Confirmar y apuntar</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#asistente">🤖 Asistente IA</a></h3><p style="color:#4f4639">Qué responde a tus clientes</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#caja">💰 Caja</a></h3><p style="color:#4f4639">Cuánto ganas, con tasa BCV</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#resumen">📈 Resumen</a></h3><p style="color:#4f4639">Lo que hizo tu web</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#hoy">📰 Novedades</a></h3><p style="color:#4f4639">Plato o promo del día</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#proveedores">🚚 Proveedores</a></h3><p style="color:#4f4639">Pedirles por WhatsApp</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#primeros">❓ Ayuda</a></h3><p style="color:#4f4639">Manual paso a paso</p></div>
+</div>
+<p class="ver" style="margin-top:32px"><a href="/admin-ayuda.html?pais=VE">Toca cada pestaña para ver cómo se usa →</a></p>
+</section>
+<section id="catalogo">
+<p class="ceja">Panel · Catálogo</p>
+<h2>Cambia un precio en 5 segundos</h2>
+<div class="pasos"><div class="paso"><div class="num">1</div><p>Toca el precio, escribe el nuevo y listo: verás «✅ Guardado».</p></div><div class="paso"><div class="num">2</div><p>¿Se acabó? Márcalo como <b>Agotado</b>, y vuelve a activarlo cuando haya.</p></div><div class="paso"><div class="num">3</div><p>Toma la foto con la cámara del celular; el panel la ajusta sola.</p></div><div class="paso"><div class="num">4</div><p>Añade productos nuevos o destaca los recomendados con ★.</p></div></div>
+<div class="nota"><p><b>Lo que cambias se ve en tu web al momento.</b> Sin llamar a nadie, sin pagar por cada cambio.</p></div>
+<div class="pie"><p class="ver"><a href="/admin-ayuda.html?pais=VE#catalogo">Ver cómo se usa →</a></p><p class="ver"><a href="/#carta">Ver una carta de ejemplo →</a></p></div>
+</section>
+<section id="pedidos" class="claro">
+<p class="ceja">Panel · Pedidos y reservas</p>
+<h2>Nada se pierde en el chat</h2>
+<div class="dos">
+<div><h3>🛵 Pedidos</h3><div class="lista">
+<p>Llegan por WhatsApp con el total calculado y quedan guardados en el panel.</p>
+<p>Un toque avanza el estado: Nuevo → Preparando → Listo → Entregado.</p>
+<p>El botón WhatsApp avisa al cliente con el mensaje ya escrito.</p></div><p class="ver"><a href="/admin-ayuda.html?pais=VE#pedidos">Ver cómo se usa →</a></p></div>
+<div><h3>📅 Reservas</h3><div class="lista">
+<p>Las de la web llegan solas; las de teléfono se apuntan con «+ Añadir».</p>
+<p>Confirma con un toque y avisa al cliente por WhatsApp.</p>
+<p>Colores claros: amarillo pendiente, verde confirmada, rojo cancelada.</p></div><p class="ver"><a href="/admin-ayuda.html?pais=VE#reservas">Ver cómo se usa →</a></p></div>
+</div>
+</section>
+<section id="asistente">
+<p class="ceja">Panel · Asistente IA</p>
+<h2>Un empleado que responde las 24 horas</h2>
+<div class="pasos"><div class="paso"><div class="num">1</div><p>Ya conoce tu catálogo y tus precios.</p></div><div class="paso"><div class="num">2</div><p>Tú le escribes lo demás, como a un empleado nuevo: horario, dirección, delivery, formas de pago, promociones.</p></div><div class="paso"><div class="num">3</div><p>Lo pruebas en el mismo panel haciéndole una pregunta como lo haría un cliente.</p></div><div class="paso"><div class="num">4</div><p>Responde en español o en inglés, según le escriba el cliente.</p></div></div>
+<div class="nota"><p>Menos mensajes repetidos en tu WhatsApp, y clientes atendidos aunque estés ocupado o cerrado.</p></div>
+<div class="pie"><p class="ver"><a href="/admin-ayuda.html?pais=VE#asistente">Ver cómo se usa →</a></p></div>
+</section>
+<section id="caja" class="oro">
+<p class="ceja">Panel · Cierre de caja</p>
+<h2>Sabe cuánto ganas, de verdad</h2>
+<div class="dos">
+<div class="lista">
+<p><b>Al cerrar</b>, apuntas lo que entró: dólares, Zelle, punto de venta, pago móvil y bolívares.</p>
+<p><b>La tasa BCV se actualiza sola</b> cada día y convierte los bolívares a dólares.</p>
+<p>Apuntas los gastos del día, y una sola vez los fijos: alquiler, sueldos, luz.</p>
+</div>
+<div class="lista">
+<p>Ves cuánto ganaste <b>hoy, esta semana, este mes y este año</b>.</p>
+<p>Lo envías por WhatsApp a tu socio con un toque.</p>
+<p>Lo descargas en <b>Excel</b> para tu contador.</p>
+<p class="ver"><a href="/admin-ayuda.html?pais=VE#caja">Ver cómo se usa →</a></p></div>
+</div>
+</section>
+<section id="resumen" class="claro">
+<p class="ceja">Panel · Y además</p>
+<h2>Pequeñas herramientas que ahorran tiempo</h2>
+<div class="fila">
+<div class="tarjeta"><p class="ico">📈</p><h3>Resumen</h3><p class="suave">Visitas a tu web, preguntas al asistente, pedidos y reservas, y lo más pedido. Se comparte por WhatsApp.</p><p class="ver"><a href="/admin-ayuda.html?pais=VE#resumen">Ver cómo se usa →</a></p></div>
+<div class="tarjeta"><p class="ico">📰</p><h3>Novedades</h3><p class="suave">El plato del día, el postre o «hoy hay música en vivo», publicado en tu web al instante.</p><p class="ver"><a href="/admin-ayuda.html?pais=VE#hoy">Ver cómo se usa →</a></p></div>
+<div class="tarjeta"><p class="ico">🚚</p><h3>Proveedores</h3><p class="suave">Guarda sus contactos y pídeles por WhatsApp lo que se está acabando.</p><p class="ver"><a href="/admin-ayuda.html?pais=VE#proveedores">Ver cómo se usa →</a></p></div>
+</div>
+</section>
+<section id="celular">
+<p class="ceja">Fácil de usar</p>
+<h2>Funciona como una app, sin instalar nada</h2>
+<div class="pasos"><div class="paso"><div class="num">1</div><p>Entras con tu correo y tu clave.</p></div><div class="paso"><div class="num">2</div><p>Lo añades a la pantalla de inicio del celular y queda un icono como cualquier app.</p></div><div class="paso"><div class="num">3</div><p>Solo tú y quien tú autorices ven el panel; tus clientes solo ven tu web.</p></div><div class="paso"><div class="num">4</div><p>¿Dudas? Botón «? Ayuda» en cada pantalla y soporte por WhatsApp.</p></div></div>
+<div class="nota"><p>Si sabes usar WhatsApp, sabes usar tu panel.</p></div>
+<div class="pie"><p class="ver"><a href="/admin-ayuda.html?pais=VE#primeros">Ver cómo se usa →</a></p></div>
+</section>
+<section id="planes">
+<p class="ceja">Planes con panel de administrador</p>
+<h2>Elige según cuánto quieras manejar tú</h2>
+<div class="fila">
+<div class="tarjeta destacada"><p class="etiqueta">★ Recomendado</p><h3>Catálogo Autogestionable</h3><p class="precio">$390</p><p class="suave">+IVA · pago único + $10 al mes</p>
+<div class="lista" style="margin-top:28px"><p>Panel completo, con caja y tasa BCV</p><p>Hasta 50 productos · dominio .com propio</p></div><p class="ver"><a href="/#paquetes">Ver todos los planes →</a></p></div>
+<div class="tarjeta"><h3>Web Pro a Medida</h3><p class="precio">Desde $590</p><p class="suave">+IVA · + $20 al mes con cambios incluidos</p>
+<div class="lista" style="margin-top:28px"><p>Todo lo anterior, adaptado a tu tipo de negocio</p><p>Varias secciones, productos sin límite y un asistente que conoce todos tus servicios</p></div><p class="ver"><a href="/#paquetes">Ver todos los planes →</a></p></div>
+</div>
+</section>
+<section id="empezar" style="justify-content:center">
+<p class="ceja">Cómo empezar</p>
+<h1>Tres pasos y tu negocio está en línea</h1>
+<div class="pasos" style="margin-top:56px">
+<div class="paso"><div class="num">1</div><p>Mira los ejemplos en <a href="/#ejemplos"><b>mesacreativaccs.com</b></a> desde tu celular.</p></div>
+<div class="paso"><div class="num">2</div><p>Envíanos tu logo, fotos y lista de precios.</p></div>
+<div class="paso"><div class="num">3</div><p>Te entregamos tu web y tu panel, y te enseñamos a usarlo. <a href="/#como-trabajamos">Cómo trabajamos →</a></p></div>
+</div>
+<div class="pie" style="margin-top:56px"><p>Presenta: <b>Enrique</b> · <a class="web" href="/">mesacreativaccs.com</a></p><div class="wa"><p><a href="https://wa.me/584148956978">WhatsApp +58 414-8956978</a></p></div></div>
+</section>
+</main>
+</body>
+</html>
