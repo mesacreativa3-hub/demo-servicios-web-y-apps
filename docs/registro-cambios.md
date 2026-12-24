@@ -55,4 +55,8 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 
 ## 24 dic 2026 · Nombre en los campos de formulario
 - Añadido `name` al campo de pregunta del asistente de IA y a los campos de Cierre de caja, Proveedores y Catálogo que no tenían ni `id` ni `name` (aviso de Chrome). Sin cambios visuales.
-- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 nombres de campos - anterior.zip`.
+- Código: `4b76559`. Respaldo de la versión anterior: `Respaldos/2026-12-24 nombres de campos - anterior.zip`.
+
+## 24 dic 2026 · Símbolo € en los gastos de Cierre de caja
+- El símbolo «€» ya no se monta sobre el importe de cada gasto.
+- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 euro en gastos - anterior.zip`.
