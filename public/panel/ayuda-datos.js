@@ -34,7 +34,8 @@ window.AYUDA = {
         ["¿Cómo lo pongo como una app en mi {cel}?", "En Android, abre el panel en Chrome, toca los tres puntos ⋮ y elige «Añadir a pantalla de inicio». En iPhone, ábrelo en Safari, toca el botón Compartir (el cuadrado con la flecha) y elige «Añadir a pantalla de inicio». Te queda un icono como cualquier app."],
         ["Olvidé mi contraseña.", "Escríbenos por WhatsApp a Mesa Creativa y te ayudamos a crear una nueva."],
         ["Me dice «Tu sesión venció».", "Es normal pasado un tiempo. Vuelve a escribir tu correo y contraseña."],
-        ["¿Quién ve estos datos?", "Solo tú y las personas a las que des acceso. Tus clientes solo ven tu web."]
+        ["¿Quién ve estos datos?", "Solo tú y las personas a las que des acceso. Tus clientes solo ven tu web."],
+        ["Tengo negocios en España y en Venezuela.", "El panel te muestra los negocios del país desde el que entraste. Para ver los del otro país, entra desde su web o escríbenos."]
       ] },
 
     { id: "catalogo", icono: "🍽️", titulo: "Catálogo (tu carta)",

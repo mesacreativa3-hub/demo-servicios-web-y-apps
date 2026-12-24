@@ -51,11 +51,12 @@
   };
   P.wa = function (tel, texto) { return "https://wa.me/" + P.telWa(tel) + "?text=" + encodeURIComponent(texto); };
 
+  function soloPais(l){var p=null;try{var q=new URLSearchParams(location.search).get("pais");if(q==="VE"||q==="ES"){localStorage.setItem("mc_pais",q);p=q}else p=localStorage.getItem("mc_pais")}catch(e){}if(p!=="VE"&&p!=="ES")return l;var f=l.filter(function(n){return (n.moneda==="EUR"?"ES":"VE")===p});return f.length?f:l}
   async function cargarNegocios(opts) {
     var a = await P.call("/rest/v1/negocio_usuarios?select=negocios(id,slug,nombre,web,info,asistente,moneda)", { cache: "no-store" });
-    P.negocios = (a || []).map(function (x) { return x.negocios; }).filter(Boolean)
+    P.negocios = soloPais((a || []).map(function (x) { return x.negocios; }).filter(Boolean)
       .filter(function (n) { return !opts.excluir || (opts.excluir.indexOf(n.slug) < 0 && !(opts.excluir.indexOf("mesa-creativa") >= 0 && /^mesa-creativa/.test(n.slug))); })
-      .sort(function (x, y) { return /^mesa-creativa/.test(x.slug) - /^mesa-creativa/.test(y.slug); });
+      .sort(function (x, y) { return /^mesa-creativa/.test(x.slug) - /^mesa-creativa/.test(y.slug); }));
     if (!P.negocios.length) throw new Error("Tu usuario todavía no tiene un negocio asignado. Escríbele a Mesa Creativa.");
     $("sel").innerHTML = P.negocios.map(function (n, i) { return '<option value="' + i + '">' + P.esc(n.nombre) + "</option>"; }).join("");
     $("sel-box").hidden = P.negocios.length < 2;
