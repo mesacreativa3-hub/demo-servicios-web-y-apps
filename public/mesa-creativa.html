@@ -152,7 +152,7 @@ header.nav{position:fixed;inset:0 0 auto 0;z-index:60;backdrop-filter:blur(14px)
 header.nav.solid{background:rgba(14,13,11,.94);border-bottom-color:var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
 /* REEMPLAZAR: ruta del logo real si cambia */
-.logo{height:64px;width:auto;padding:0;border-radius:0;background:transparent}
+.logo{height:64px;width:auto;padding:0;border-radius:0;background:transparent}.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f7f3ec;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(18px,1.6vw,24px);line-height:1;white-space:nowrap}.marca img{width:40px;height:40px;border-radius:9px;display:block;flex:none}@media (max-width:430px){.marca{gap:9px;font-size:17px}.marca img{width:34px;height:34px}.nav-in{gap:10px}.nav-right .nav-wa{padding:9px 14px;letter-spacing:.08em;font-size:.74rem}}@media (max-width:365px){.marca{font-size:15.5px;gap:8px}.marca img{width:30px;height:30px}}@media (max-width:350px){.marca span{display:none}}
 .nav-links{display:none;gap:28px}
 .nav-links a{text-decoration:none;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);transition:color .3s}
 .nav-links a:hover{color:var(--gold)}
@@ -586,7 +586,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="#top"><img class="logo" src="/media/logo-mesa-creativa-128.webp" width="128" height="128" alt="Mesa Creativa" /></a>
+    <a href="#top" class="marca" aria-label="Mesa Creativa, ir al inicio"><img src="/favicon.png" alt="" width="40" height="40"><span>Mesa Creativa</span></a>
     <nav class="nav-links" id="nav-links">
       <a href="#ejemplos">Ejemplos</a>
       <a href="#como-trabajamos">Cómo trabajamos</a>

@@ -67,7 +67,7 @@ header.nav{position:fixed;inset:0 0 auto 0;z-index:60;backdrop-filter:blur(14px)
 header.nav.solid{background:rgba(14,13,11,.94);border-bottom-color:var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
 /* REEMPLAZAR: ruta del logo real si cambia */
-.logo{height:64px;width:auto;padding:0;border-radius:0;background:transparent}
+.logo{height:64px;width:auto;padding:0;border-radius:0;background:transparent}.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f7f3ec;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(18px,1.6vw,24px);line-height:1;white-space:nowrap}.marca img{width:40px;height:40px;border-radius:9px;display:block;flex:none}@media (max-width:430px){.marca{gap:9px;font-size:17px}.marca img{width:34px;height:34px}.nav-in{gap:10px}.nav-right .nav-wa{padding:9px 14px;letter-spacing:.08em;font-size:.74rem}}@media (max-width:365px){.marca span{display:none}}.nav-right .nav-wa{padding:10px 20px}
 .nav-links{display:none;gap:28px}
 .nav-links a{text-decoration:none;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);transition:color .3s}
 .nav-links a:hover{color:var(--gold)}
@@ -327,7 +327,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="#top"><img decoding="async" width="256" height="256" sizes="112px" class="logo" src="/media/Logo_mesa_creativa_blanco-256.webp" srcset="/media/Logo_mesa_creativa_blanco-128.webp 128w, /media/Logo_mesa_creativa_blanco-256.webp 256w" alt="Mesa Creativa" /></a>
+    <a href="#top" class="marca" aria-label="Mesa Creativa, ir al inicio"><img src="/favicon.png" alt="" width="40" height="40"><span>Mesa Creativa</span></a>
     <nav class="nav-links" id="nav-links">
       <a href="#planes-web">Webs</a>
       <a href="#demo">Demo</a>
@@ -337,7 +337,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="nav-right">
-      <a class="btn btn-ghost" style="padding:10px 20px" href="#" data-wa>WhatsApp</a>
+      <a class="btn btn-ghost nav-wa" href="#" data-wa aria-label="Escribir a Mesa Creativa por WhatsApp">WhatsApp</a>
       <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
   </div>
