@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://mesacreativaccs.com/demo-premium" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2')}</style>
+<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:optional;src:url(/fonts/fraunces-latin.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2')}</style>
 <!-- Cloudflare Web Analytics: pega aquí el fragmento que te da Cloudflare (Web Analytics → Add a site).
 -->
 <style>
@@ -43,7 +43,6 @@ h3{font-size:1.12rem;letter-spacing:0}
 p{margin:0}
 .eyebrow{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:18px}
 .lead{color:var(--cream-dim);font-size:clamp(1rem,2.1vw,1.12rem);max-width:62ch}
-.muted{color:var(--cream-dim)}
 
 /* Franja de demo */
 .demo-bar{position:fixed;inset:0 0 auto 0;z-index:70;height:38px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(120deg,var(--gold),var(--copper));color:#17140c;font-size:.74rem;letter-spacing:.06em;font-weight:500;padding:0 12px;text-align:center}
@@ -95,14 +94,6 @@ header.nav{position:fixed;top:38px;left:0;right:0;z-index:60;backdrop-filter:blu
 .ico svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6}
 .photo{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3}
 .photo img{width:100%;height:100%;object-fit:cover}
-/* ===== Pack Premium: huecos para vídeo y retrato, galería grande y visor ===== */
-.hueco{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;border:2px dashed rgba(201,162,39,.6);border-radius:18px;background:repeating-linear-gradient(135deg,rgba(201,162,39,.05) 0 14px,transparent 14px 28px),#16140f;color:var(--cream-dim);padding:24px}
-.hueco svg{width:54px;height:54px;fill:none;stroke:var(--gold);stroke-width:1.5}
-.hueco .hb{font-weight:700;color:var(--cream);font-size:1.05rem}
-.hueco small{font-size:.8rem;max-width:34ch;line-height:1.5}
-.hueco.v{aspect-ratio:16/9;width:100%}
-.hueco.r{aspect-ratio:4/5;width:100%}
-.hueco.vv{aspect-ratio:9/16;height:min(78vh,720px);max-width:100%;margin:0 auto}
 .vtabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--carbon-2);margin-bottom:18px}
 .vtabs button{font:inherit;font-size:.86rem;font-weight:600;color:var(--cream-dim);background:none;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
 .vtabs button[aria-selected="true"]{background:var(--gold);color:var(--carbon)}
@@ -159,13 +150,6 @@ h1,h2,h3,h4,p,li{overflow-wrap:break-word}
 .star{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
 .empty{color:var(--cream-dim);padding:30px 0}
 .note{margin-top:28px;font-size:.8rem;color:rgba(200,191,177,.7);max-width:70ch}
-
-/* Galería */
-.gallery{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
-@media(min-width:900px){.gallery{grid-template-columns:repeat(4,1fr)}}
-.gallery figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;position:relative}
-.gallery img{width:100%;height:100%;object-fit:cover}
-.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:.74rem;background:linear-gradient(transparent,rgba(14,13,11,.85))}
 
 /* Formularios */
 .form{display:grid;gap:12px}
@@ -617,7 +601,7 @@ function render(){
     out+='<h3 class="cat-title">'+esc(gl(c))+'</h3><div class="dishes">';
     list.forEach(function(p){
       var img=safeImg(p.f);
-      var ph=img?'<img src="'+esc(wimg(img))+'" alt="'+esc(p.n)+'" loading="lazy" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[p.c]||DEF_ICON)+'</svg>';
+      var ph=img?'<img src="'+esc(wimg(img))+'" alt="'+esc(p.n)+'" width="96" height="96" loading="lazy" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[p.c]||DEF_ICON)+'</svg>';
       out+='<article class="dish"><div class="ph" data-c="'+esc(p.c)+'">'+ph+'</div><div class="body">'+(p.x?'<span class="star">'+TX.rec+'</span>':'')+'<h4>'+esc(nm(p))+'</h4><p>'+esc(ds(p))+'</p><div class="row"><span class="price">'+money(p.p)+'</span><button class="add" type="button" data-id="'+esc(p.id)+'">'+TX.add+'</button></div></div></article>';
     });
     out+='</div>';

@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://mesacreativaccs.com/demo-es" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2')}</style>
+<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:optional;src:url(/fonts/fraunces-latin.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2')}</style>
 <!-- Cloudflare Web Analytics: pega aquí el fragmento que te da Cloudflare (Web Analytics → Add a site).
 -->
 <style>
@@ -43,7 +43,6 @@ h3{font-size:1.12rem;letter-spacing:0}
 p{margin:0}
 .eyebrow{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:18px}
 .lead{color:var(--cream-dim);font-size:clamp(1rem,2.1vw,1.12rem);max-width:62ch}
-.muted{color:var(--cream-dim)}
 
 /* Franja de demo */
 .demo-bar{position:fixed;inset:0 0 auto 0;z-index:70;height:38px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(120deg,var(--gold),var(--copper));color:#17140c;font-size:.74rem;letter-spacing:.06em;font-weight:500;padding:0 12px;text-align:center}
@@ -569,7 +568,7 @@ function render(){
     out+='<h3 class="cat-title">'+esc(gl(c))+'</h3><div class="dishes">';
     list.forEach(function(p){
       var img=safeImg(p.f);
-      var ph=img?'<img src="'+esc(wimg(img))+'" alt="'+esc(p.n)+'" loading="lazy" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[p.c]||DEF_ICON)+'</svg>';
+      var ph=img?'<img src="'+esc(wimg(img))+'" alt="'+esc(p.n)+'" width="96" height="96" loading="lazy" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[p.c]||DEF_ICON)+'</svg>';
       out+='<article class="dish"><div class="ph" data-c="'+esc(p.c)+'">'+ph+'</div><div class="body">'+(p.x?'<span class="star">'+TX.rec+'</span>':'')+'<h4>'+esc(nm(p))+'</h4><p>'+esc(ds(p))+'</p><div class="row"><span class="price">'+money(p.p)+'</span><button class="add" type="button" data-id="'+esc(p.id)+'">'+TX.add+'</button></div></div></article>';
     });
     out+='</div>';
