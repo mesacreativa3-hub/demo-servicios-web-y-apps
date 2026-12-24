@@ -27,7 +27,9 @@
 <meta name="twitter:image" content="https://mesacreativaccs.com/media/og-image.jpg" />
 
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2')}</style>
+<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2')}.ct-datos{display:flex;flex-wrap:wrap;justify-content:center;column-gap:32px;margin-top:20px}
+.ct-datos a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+</style>
 
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
 <link rel="alternate" hreflang="es-VE" href="https://mesacreativaccs.com/" />
@@ -67,7 +69,7 @@ header.nav{position:fixed;inset:0 0 auto 0;z-index:60;backdrop-filter:blur(14px)
 header.nav.solid{background:rgba(14,13,11,.94);border-bottom-color:var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
 /* REEMPLAZAR: ruta del logo real si cambia */
-.logo{height:64px;width:auto;padding:0;border-radius:0;background:transparent}.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f7f3ec;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(18px,1.6vw,24px);line-height:1;white-space:nowrap}.marca img{width:40px;height:40px;border-radius:9px;display:block;flex:none}@media (max-width:430px){.marca{gap:9px;font-size:17px}.marca img{width:34px;height:34px}.nav-in{gap:10px}.nav-right .nav-wa{padding:9px 14px;letter-spacing:.08em;font-size:.74rem}}@media (max-width:365px){.marca span{display:none}}.nav-right .nav-wa{padding:10px 20px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f7f3ec;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(18px,1.6vw,24px);line-height:1;white-space:nowrap}.marca img{width:40px;height:40px;border-radius:9px;display:block;flex:none}@media (max-width:430px){.marca{gap:9px;font-size:17px}.marca img{width:34px;height:34px}.nav-in{gap:10px}.nav-right .nav-wa{padding:9px 14px;letter-spacing:.08em;font-size:.74rem}}@media (max-width:365px){.marca span{display:none}}.nav-right .nav-wa{padding:10px 20px}
 .nav-links{display:none;gap:28px}
 .nav-links a{text-decoration:none;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);transition:color .3s}
 .nav-links a:hover{color:var(--gold)}
@@ -194,7 +196,6 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 .foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 .foot a{color:var(--cream-dim);text-decoration:none;font-size:.9rem}
 .foot a:hover{color:var(--gold)}
-.foot .logo{height:48px}
 .tiny{font-size:.72rem;color:rgba(200,191,177,.82);margin-top:22px}
 .legal-links a{color:var(--cream-dim)}
 /* Portfolio: primera foto a todo el ancho, sin franjas laterales */
@@ -276,7 +277,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="marca" aria-label="Mesa Creativa, ir al inicio"><img src="/favicon.png" alt="" width="40" height="40"><span>Mesa Creativa</span></a>
+    <a href="#top" class="marca" aria-label="Mesa Creativa, ir al inicio"><img src="/media/mc-96.webp" alt="" width="40" height="40"><span>Mesa Creativa</span></a>
     <nav class="nav-links" id="nav-links">
       <a href="#planes-web">Webs</a>
       <a href="#demo">Demo</a>
@@ -472,6 +473,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
       <div class="card rv"><span class="num">3</span><h3>Contenido y estilo</h3><p>Nos pasas tu carta y tus fotos (o las hacemos nosotros) y definimos el estilo.</p></div>
     </div>
     <a class="btn btn-primary btn-lg rv" href="#" data-wa>Hablemos por WhatsApp</a>
+    <p class="ct-datos rv"><a href="mailto:hola@mesacreativaccs.com">hola@mesacreativaccs.com</a><a href="tel:+34668580249">+34 668 58 02 49</a></p>
   </div>
 </section>
 
@@ -625,7 +627,7 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <img decoding="async" width="256" height="256" sizes="112px" class="logo" loading="lazy" src="/media/Logo_mesa_creativa_blanco-256.webp" srcset="/media/Logo_mesa_creativa_blanco-128.webp 128w, /media/Logo_mesa_creativa_blanco-256.webp 256w" alt="Mesa Creativa" />
+      <a href="#top" class="marca" aria-label="Mesa Creativa, ir al inicio"><img src="/media/mc-96.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span>Mesa Creativa</span></a>
       <a href="mailto:hola@mesacreativaccs.com">hola@mesacreativaccs.com</a>
     </div>
     <nav class="foot-links" aria-label="Secciones">

@@ -39,4 +39,10 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 - El enlace `/#paquetes` ya llega a «Planes» sin salto de diseño (las «Novedades del día» se cargan al abrir y el deslizamiento suave se activa después; se precarga la fuente Manrope).
 - Platos de la carta en WebP y foto de la veterinaria en versión ligera (`media/vet-avila-460.webp`).
 - Accesibilidad 100: contraste en las maquetas de móvil y en «(opcional)», orden de títulos y etiqueta `<main>`.
-- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24-lighthouse-anterior.zip`.
+- Código: `5b55f4d`. Respaldo de la versión anterior: `Respaldos/2026-12-24-lighthouse-anterior.zip`.
+
+## 24 dic 2026 · Contacto en España y logos
+- En `/es`, debajo del botón «Hablemos por WhatsApp», el correo y el teléfono.
+- Logo de la cabecera en versión pequeña (`media/mc-96.webp`) en las landings y las presentaciones.
+- El logo del pie de las landings y el de privacidad y cookies pasa a ser «MC + Mesa Creativa», que se lee bien.
+- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 contacto y logos - anterior.zip`.
