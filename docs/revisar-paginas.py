@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Reglas que deben cumplir todas las páginas. Uso: python3 docs/revisar-paginas.py"""
 import pathlib
+import re
 import sys
 from html.parser import HTMLParser
 
@@ -50,6 +51,21 @@ for ruta in sorted(RAIZ.rglob("*.html")):
 
 if (RAIZ / "index.html").read_bytes() != (RAIZ / "mesa-creativa.html").read_bytes():
     fallos.append("index.html y mesa-creativa.html no son idénticos")
+
+# Las presentaciones de los representantes solo pueden diferir en sus datos.
+def sin_datos(ruta):
+    t = ruta.read_text(encoding="utf-8")
+    nombre = re.search(r"Presenta: <b>([^<]+)</b>", t).group(1)
+    for dato in (nombre, f"Hola {nombre.split()[0]},", *re.findall(r"wa\.me/(\d+)", t),
+                 *re.findall(r"\+58 [\d-]+", t), *re.findall(r"/presentacion/[a-z-]*/?", t)):
+        t = t.replace(dato, "·")
+    return t
+
+
+presentaciones = sorted((RAIZ / "presentacion").rglob("index.html"))
+modelo = sin_datos(presentaciones[0])
+fallos += [f"{r.relative_to(RAIZ)}: no es igual a las demás presentaciones"
+           for r in presentaciones[1:] if sin_datos(r) != modelo]
 
 print("\n".join(fallos) or "Todas las páginas cumplen las reglas.")
 sys.exit(1 if fallos else 0)

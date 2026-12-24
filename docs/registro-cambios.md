@@ -71,4 +71,10 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 
 ## 24 dic 2026 · Píldora vacía en Casa Araguaney
 - En el menú de `/demo-pro` ya no aparece una píldora vacía cuando no hay tasa BCV que mostrar.
-- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 pildora bcv - anterior.zip`.
+- Código: `229acba`. Respaldo de la versión anterior: `Respaldos/2026-12-24 pildora bcv - anterior.zip`.
+
+## 24 dic 2026 · Presentaciones de los representantes
+- Enlaces a «Privacidad» y «Cookies» al final de las tres presentaciones.
+- En tableta, las nueve pestañas del panel salen en tres columnas.
+- `docs/revisar-paginas.py` avisa si una presentación difiere de las demás en algo que no sean los datos del representante.
+- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 presentaciones - anterior.zip`.
