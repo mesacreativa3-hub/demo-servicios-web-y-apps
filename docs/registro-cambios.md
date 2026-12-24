@@ -45,4 +45,10 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 - En `/es`, debajo del botón «Hablemos por WhatsApp», el correo y el teléfono.
 - Logo de la cabecera en versión pequeña (`media/mc-96.webp`) en las landings y las presentaciones.
 - El logo del pie de las landings y el de privacidad y cookies pasa a ser «MC + Mesa Creativa», que se lee bien.
-- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 contacto y logos - anterior.zip`.
+- Código: `6767828`. Respaldo de la versión anterior: `Respaldos/2026-12-24 contacto y logos - anterior.zip`.
+
+## 24 dic 2026 · Todas las páginas con las mismas reglas
+- Añadida la etiqueta `<main>` en `/es` y en las 9 páginas de administración. Sin cambios visuales.
+- Presentaciones con un solo título principal; nombres de botones (mapa, asistente de IA y WhatsApp) iguales al texto visible; la galería de la demo premium ya no repite las descripciones.
+- Nuevo `docs/revisar-paginas.py`: comprueba las reglas comunes en todas las páginas antes de cada subida.
+- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 main en todas - anterior.zip`.

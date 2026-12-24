@@ -87,7 +87,6 @@
 
   var btn = el("button", "mca-btn");
   btn.type = "button";
-  btn.setAttribute("aria-label", "Abrir el asistente con inteligencia artificial");
   var ico = el("span", "mca-ico"), cara = el("span", "mca-cara");
   function capa(src, cls) { var i = new Image(30, 30); i.src = src; i.alt = ""; i.decoding = "async"; if (cls) i.className = cls; return i; }
   cara.appendChild(capa(ROBOT_CARA)); cara.appendChild(capa(ROBOT_CERRADO, "mca-parpado"));

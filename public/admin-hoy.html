@@ -45,7 +45,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 <script src="/hoy/config.js"></script>
 </head>
 <body>
-<div class="box">
+<main class="box">
 
   <!-- ENTRAR -->
   <section id="v-login" hidden>
@@ -132,7 +132,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
     <p style="text-align:center;margin-top:18px"><a class="link" id="ver" href="/mesa-creativa.html#hoy" target="_blank" rel="noopener">Ver cómo queda en la web</a></p>
   </section>
 
-</div>
+</main>
 <script>
 function soloPais(l){var p=null;try{var q=new URLSearchParams(location.search).get("pais");if(q==="VE"||q==="ES"){localStorage.setItem("mc_pais",q);p=q}else p=localStorage.getItem("mc_pais")}catch(e){}if(p!=="VE"&&p!=="ES")return l;var f=l.filter(function(n){return (n.moneda==="EUR"?"ES":"VE")===p});return f.length?f:l}
 
