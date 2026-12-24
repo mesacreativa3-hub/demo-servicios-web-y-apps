@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mesa Creativa · Aplicaciones web para tu negocio</title>
+<meta name="description" content="Tu negocio en una aplicación web que manejas desde tu celular: web, pedidos, reservas, asistente con IA y cierre de caja con tasa BCV.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mesa Creativa">
+<meta property="og:url" content="https://mesacreativaccs.com/presentacion/anibal/">
+<meta property="og:title" content="Mesa Creativa · Aplicaciones web para tu negocio">
+<meta property="og:description" content="Tu negocio en una aplicación web que manejas desde tu celular: pedidos, reservas, asistente con IA y caja con tasa BCV.">
+<meta property="og:image" content="https://mesacreativaccs.com/media/og-presentacion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Mesa Creativa: tu negocio en una aplicación web que manejas desde tu celular">
+<meta property="og:locale" content="es_VE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2')}
+:root{--fs-h1:clamp(38px,6vw,112px);--fs-h2:clamp(30px,4vw,68px);--fs-h3:clamp(21px,2.3vw,40px);--fs-p:clamp(17px,1.75vw,32px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#14120f;font-family:'Manrope',Arial,sans-serif;-webkit-text-size-adjust:100%}
+.barra{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,3vw,40px);background:rgba(14,13,11,.94);border-bottom:1px solid #2c261d}
+.marca{display:flex;align-items:center;gap:10px;color:#f7f3ec;text-decoration:none;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(17px,1.4vw,22px)}.marca img{width:36px;height:36px;display:block;border-radius:8px}
+section{min-height:calc(100svh - 57px);padding:clamp(28px,6.5vw,128px) clamp(20px,6.5vw,128px);background:#14120f;color:#f7f3ec;display:flex;flex-direction:column;justify-content:center;scroll-margin-top:57px}
+section.claro{background:#f4efe6;color:#1b1813}
+section.oro{background:#c9a227;color:#17140c}
+.ceja{font-size:clamp(13px,1.3vw,24px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d9b84a;margin:0 0 clamp(10px,1.3vw,24px)}
+.claro .ceja{color:#8a5a1f}.oro .ceja{color:#3b2e08}
+h1{font-family:'Fraunces',Georgia,serif;font-size:var(--fs-h1);line-height:1.04;font-weight:700;margin:0}
+h2{font-family:'Fraunces',Georgia,serif;font-size:var(--fs-h2);line-height:1.08;font-weight:700;margin:0 0 clamp(20px,2.5vw,44px)}
+h3{font-family:'Fraunces',Georgia,serif;font-size:var(--fs-h3);line-height:1.15;font-weight:700;margin:0 0 12px}
+p{font-size:var(--fs-p);line-height:1.45;margin:0}
+#portada .suave{margin-top:clamp(20px,2.5vw,44px)!important;font-size:clamp(18px,2vw,38px);max-width:1300px}
+.suave{color:#c8bfb1}.claro .suave{color:#4f4639}
+a{color:inherit}
+.fila{display:flex;gap:clamp(16px,2vw,36px)}
+.tarjeta{flex:1;background:#201d18;border:2px solid #3a3226;border-radius:clamp(18px,1.5vw,28px);padding:clamp(22px,2.4vw,44px);display:flex;flex-direction:column}
+.claro .tarjeta{background:#fbf8f2;border-color:#e2d8c6}
+.tarjeta .ico{font-size:clamp(36px,3vw,56px);margin:0 0 16px;line-height:1}
+.pasos{display:flex;flex-direction:column;gap:clamp(16px,1.8vw,32px)}
+.paso{display:flex;gap:clamp(14px,1.6vw,28px);align-items:flex-start}
+.num{flex:none;width:clamp(40px,3.6vw,64px);height:clamp(40px,3.6vw,64px);border-radius:50%;background:#c9a227;color:#17140c;font-family:'Fraunces',Georgia,serif;font-size:clamp(20px,1.8vw,32px);font-weight:700;display:flex;align-items:center;justify-content:center}
+.paso p{padding-top:clamp(6px,.6vw,10px)}
+.dos{display:flex;gap:clamp(24px,5vw,96px)}
+.dos>div{flex:1}
+.dos h3{margin-bottom:20px}
+.lista p{margin:0 0 clamp(12px,1.2vw,22px)}
+.nota{margin-top:clamp(28px,4vw,64px);border-left:6px solid #c9a227;padding:6px 0 6px clamp(18px,1.6vw,30px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,26px)}
+.mini{background:#201d18;border:2px solid #3a3226;border-radius:20px;padding:clamp(18px,1.7vw,30px)}
+.mini h3{font-size:clamp(20px,1.9vw,34px);margin:0 0 6px}
+.mini p{font-size:clamp(15px,1.4vw,26px);color:#c8bfb1}
+.tarjeta .precio{font-family:'Fraunces',Georgia,serif;font-size:clamp(38px,3.8vw,68px);font-weight:700;color:#d9b84a;margin:6px 0 2px}
+.destacada{border-color:#c9a227;border-width:3px}
+.etiqueta{align-self:flex-start;background:#c9a227;color:#17140c;font-size:clamp(14px,1.2vw,22px)!important;font-weight:800;border-radius:999px;padding:6px 16px;margin:0 0 16px!important}
+.ver{margin-top:16px}
+.ver a{font-weight:700;color:#d9b84a}
+.claro .ver a{color:#8a5a1f}.oro .ver a{color:#17140c}
+.tarjeta .ver{margin-top:auto;padding-top:18px}
+.pie{display:flex;align-items:center;gap:clamp(14px,2vw,36px);flex-wrap:wrap}
+#portada .pie{margin-top:clamp(40px,6vw,110px)!important}
+.wa{display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:#f7f3ec;text-decoration:none;text-align:center;line-height:1.15}
+.wa-ico{width:clamp(52px,4.4vw,72px);height:auto;display:block;transition:transform .2s}
+.wa:hover .wa-ico{transform:scale(1.08)}
+.wa b{font-size:clamp(15px,1.2vw,20px);font-weight:800}
+.wa small{font-size:clamp(13px,1vw,16px);color:#c8bfb1;white-space:nowrap}
+#empezar{padding-bottom:clamp(120px,10vw,170px)}
+.barra .wa{gap:2px}
+.barra .wa-ico{width:30px}
+.barra .wa b{font-size:13px}
+.wa:focus-visible,.ver a:focus-visible{outline:3px solid #d9b84a;outline-offset:3px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.fila,.dos{flex-direction:column}.dos{gap:28px}section{min-height:auto;padding-top:56px;padding-bottom:56px}}
+@media (max-width:420px){.grid{grid-template-columns:1fr}.marca img{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.sec-robot{background:radial-gradient(circle at 78% 45%,rgba(79,216,240,.13),transparent 42%),#14120f}
+.rb-fila{display:flex;align-items:center;gap:clamp(28px,5vw,96px)}
+.rb-texto{flex:1.25}
+.rb-puntos{display:flex;flex-direction:column;gap:clamp(14px,1.4vw,24px)}
+.rb-puntos b{color:#f7f3ec}
+.rb-puntos p{color:#c8bfb1}
+.rb-escena{flex:1;display:flex;flex-direction:column;align-items:center;gap:20px}
+.robot{position:relative;width:clamp(180px,22vw,340px);perspective:600px;animation:rb-flota 4s ease-in-out infinite}
+.rb-casco{animation:rb-casco 5.1s infinite;transform-origin:50% 60%}
+.robot svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.rb-cara{animation:rb-mira 5.1s infinite}
+.rb-abiertos{animation:rb-abre 5.1s infinite}
+.rb-cerrados{opacity:0;animation:rb-cierra 5.1s infinite}
+.rb-onda{position:absolute;left:50%;bottom:-14px;width:60%;height:16px;transform:translateX(-50%);border-radius:50%;background:rgba(79,216,240,.22);filter:blur(8px);animation:rb-sombra 4s ease-in-out infinite}
+.rb-burbuja{background:#f4efe6;color:#1b1813;border-radius:22px 22px 22px 6px;padding:12px 20px;font-weight:700;font-size:clamp(16px,1.5vw,26px)}
+.btn-probar{font:inherit;font-weight:800;font-size:clamp(17px,1.5vw,26px);color:#17140c;background:linear-gradient(120deg,#c9a227,#b87333);border:0;border-radius:999px;padding:14px 30px;cursor:pointer}
+.btn-probar:focus-visible{outline:3px solid #4fd8f0;outline-offset:3px}
+.rb-nota{font-size:clamp(14px,1.2vw,22px)}
+#robot .pie{margin-top:clamp(28px,3vw,48px)}
+@keyframes rb-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes rb-sombra{0%,100%{opacity:1;width:60%}50%{opacity:.6;width:48%}}
+@keyframes rb-mira{0%,2%{transform:none}9%,27%{transform:translateX(8%)}37%,40%{transform:translateX(-5%)}45%,100%{transform:none}}
+@keyframes rb-casco{0%,2%{transform:none}9%,27%{transform:translateX(1.5%) rotateY(-16deg)}37%,40%{transform:translateX(-1%) rotateY(10deg)}45%,100%{transform:none}}
+@keyframes rb-cierra{0%,2.5%{opacity:0}3%,5.5%{opacity:1}6.5%,40.5%{opacity:0}41.5%,44%{opacity:1}45%,100%{opacity:0}}
+@keyframes rb-abre{0%,2.5%{opacity:1}3%,5.5%{opacity:0}6.5%,40.5%{opacity:1}41.5%,44%{opacity:0}45%,100%{opacity:1}}
+@media (max-width:760px){.rb-fila{flex-direction:column-reverse}.rb-escena{margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.robot,.rb-casco,.rb-cara,.rb-abiertos,.rb-cerrados,.rb-onda{animation:none}}
+</style>
+</head>
+<body>
+<header class="barra"><a class="marca" href="/"><img src="/favicon.png" alt="" width="36" height="36"><span>Mesa Creativa</span></a>
+<a class="wa" href="https://wa.me/584145086400" aria-label="Escribir a Aníbal por WhatsApp"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><b>Aníbal</b></a></header>
+<main>
+<section id="portada" style="justify-content:center">
+<p class="ceja">Mesa Creativa · Caracas, Venezuela</p>
+<h1>Tu negocio, en una aplicación web que manejas desde tu celular</h1>
+<p class="suave" style="margin-top:48px;">Página web, pedidos, reservas, asistente con IA y cierre de caja, todo en un solo lugar.</p>
+<div class="pie" style="margin-top:auto"><p>Presenta: <b>Aníbal</b> · <a class="web" href="/">mesacreativaccs.com</a></p><a class="wa" href="https://wa.me/584145086400" aria-label="Escribir a Aníbal por WhatsApp, +58 414-5086400"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><b>Aníbal</b><small>+58 414-5086400</small></a></div>
+</section>
+<section id="problema" class="claro">
+<p class="ceja">Lo que pasa hoy</p>
+<h2>¿Te suena esto?</h2>
+<div class="fila">
+<div class="tarjeta"><p class="ico">📲</p><h3>WhatsApp a reventar</h3><p class="suave">Todo el día respondiendo lo mismo: precios, horario, si hay delivery.</p></div>
+<div class="tarjeta"><p class="ico">🧾</p><h3>Precios que cambian</h3><p class="suave">Cada vez que sube algo, hay que rehacer la carta o el catálogo.</p></div>
+<div class="tarjeta"><p class="ico">🤷</p><h3>¿Cuánto gané?</h3><p class="suave">Al cerrar, nadie sabe con certeza cuánto entró, cuánto salió y cuánto quedó.</p></div>
+</div>
+</section>
+<section id="solucion">
+<p class="ceja">La solución</p>
+<h2>Dos partes que trabajan juntas</h2>
+<div class="fila">
+<div class="tarjeta"><p class="ico">🌐</p><h3>Tu web, para tus clientes</h3><p class="suave">Ven tu carta o catálogo con fotos y precios, hacen pedidos y reservas, y un asistente con IA les responde a cualquier hora.</p><p class="ver"><a href="/#ejemplos">Ver ejemplos →</a></p></div>
+<div class="tarjeta destacada"><p class="ico">🔐</p><h3>Tu panel, solo para ti</h3><p class="suave">Con tu clave, desde el celular, cambias precios y fotos, ves los pedidos y cierras la caja del día. Lo que cambias se ve en tu web al momento.</p><p class="ver"><a href="/admin-ayuda.html?pais=VE">Ver el manual del panel →</a></p></div>
+</div>
+</section>
+<section id="panel" class="claro">
+<p class="ceja">El panel de administrador</p>
+<h2>Todo tu negocio en unas pestañas</h2>
+<div class="grid">
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#catalogo">🍽️ Catálogo</a></h3><p style="color:#4f4639">Precios, fotos y productos</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#pedidos">🛵 Pedidos</a></h3><p style="color:#4f4639">Los que llegan de tu web</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#reservas">📅 Reservas</a></h3><p style="color:#4f4639">Confirmar y apuntar</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#asistente">🤖 Asistente IA</a></h3><p style="color:#4f4639">Qué responde a tus clientes</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#caja">💰 Caja</a></h3><p style="color:#4f4639">Cuánto ganas, con tasa BCV</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#resumen">📈 Resumen</a></h3><p style="color:#4f4639">Lo que hizo tu web</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#hoy">📰 Novedades</a></h3><p style="color:#4f4639">Plato o promo del día</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#proveedores">🚚 Proveedores</a></h3><p style="color:#4f4639">Pedirles por WhatsApp</p></div>
+<div class="mini" style="background:#fbf8f2;border-color:#e2d8c6"><h3><a href="/admin-ayuda.html?pais=VE#primeros">❓ Ayuda</a></h3><p style="color:#4f4639">Manual paso a paso</p></div>
+</div>
+<p class="ver" style="margin-top:32px"><a href="/admin-ayuda.html?pais=VE">Toca cada pestaña para ver cómo se usa →</a></p>
+</section>
+<section id="catalogo">
+<p class="ceja">Panel · Catálogo</p>
+<h2>Cambia un precio en 5 segundos</h2>
+<div class="pasos"><div class="paso"><div class="num">1</div><p>Toca el precio, escribe el nuevo y listo: verás «✅ Guardado».</p></div><div class="paso"><div class="num">2</div><p>¿Se acabó? Márcalo como <b>Agotado</b>, y vuelve a activarlo cuando haya.</p></div><div class="paso"><div class="num">3</div><p>Toma la foto con la cámara del celular; el panel la ajusta sola.</p></div><div class="paso"><div class="num">4</div><p>Añade productos nuevos o destaca los recomendados con ★.</p></div></div>
+<div class="nota"><p><b>Lo que cambias se ve en tu web al momento.</b> Sin llamar a nadie, sin pagar por cada cambio.</p></div>
+<div class="pie"><p class="ver"><a href="/admin-ayuda.html?pais=VE#catalogo">Ver cómo se usa →</a></p><p class="ver"><a href="/#carta">Ver una carta de ejemplo →</a></p></div>
+</section>
+<section id="pedidos" class="claro">
+<p class="ceja">Panel · Pedidos y reservas</p>
+<h2>Nada se pierde en el chat</h2>
+<div class="dos">
+<div><h3>🛵 Pedidos</h3><div class="lista">
+<p>Llegan por WhatsApp con el total calculado y quedan guardados en el panel.</p>
+<p>Un toque avanza el estado: Nuevo → Preparando → Listo → Entregado.</p>
+<p>El botón WhatsApp avisa al cliente con el mensaje ya escrito.</p></div><p class="ver"><a href="/admin-ayuda.html?pais=VE#pedidos">Ver cómo se usa →</a></p></div>
+<div><h3>📅 Reservas</h3><div class="lista">
+<p>Las de la web llegan solas; las de teléfono se apuntan con «+ Añadir».</p>
+<p>Confirma con un toque y avisa al cliente por WhatsApp.</p>
+<p>Colores claros: amarillo pendiente, verde confirmada, rojo cancelada.</p></div><p class="ver"><a href="/admin-ayuda.html?pais=VE#reservas">Ver cómo se usa →</a></p></div>
+</div>
+</section>
+<section id="robot" class="sec-robot">
+<p class="ceja">Asistente con IA · Incluido en tu web</p>
+<div class="rb-fila">
+<div class="rb-texto">
+<h2>Conoce a tu asistente: atiende a tus clientes por ti</h2>
+<div class="rb-puntos">
+<p><b>💬 Responde al momento, las 24 horas.</b> Precios, horario, delivery, formas de pago… aunque estés ocupado o cerrado.</p>
+<p><b>🔊 Habla en voz alta.</b> Con un toque en el altavoz lee sus respuestas con voz en español, ideal para quien prefiere escuchar.</p>
+<p><b>🌎 Español e inglés.</b> Contesta en el idioma en que le escriba el cliente.</p>
+<p><b>📲 Cierra la venta por WhatsApp.</b> Cuando el cliente está listo, lo pasa a tu WhatsApp con su pregunta ya escrita.</p>
+</div>
+<div class="pie"><button type="button" class="btn-probar" id="probar" data-asistente-abrir>🤖 Pruébalo ahora</button><p class="suave rb-nota">Pregúntale lo que quieras. Toca 🔊 para escuchar la respuesta.</p></div>
+</div>
+<div class="rb-escena"><div class="robot" aria-hidden="true"><div class="rb-casco"><svg viewBox="0 0 200 172" width="200" height="172">
+<defs><linearGradient id="rbC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfd"/><stop offset="1" stop-color="#cfd5dc"/></linearGradient>
+<linearGradient id="rbP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22384a"/><stop offset="1" stop-color="#101c27"/></linearGradient>
+<clipPath id="rbClip"><rect x="40" y="50" width="120" height="86" rx="32"/></clipPath></defs>
+<rect x="6" y="70" width="22" height="48" rx="10" fill="#b9c1ca"/><rect x="172" y="70" width="22" height="48" rx="10" fill="#b9c1ca"/>
+<path d="M100 14c52 0 82 30 82 74v30c0 26-20 44-48 44H66c-28 0-48-18-48-44V88c0-44 30-74 82-74z" fill="url(#rbC)"/>
+<path d="M70 20c8-8 52-8 60 0" stroke="#e6eaee" stroke-width="8" fill="none" stroke-linecap="round"/>
+<rect x="40" y="50" width="120" height="86" rx="32" fill="url(#rbP)"/>
+<g clip-path="url(#rbClip)"><g class="rb-cara">
+<g class="rb-abiertos" fill="#4fd8f0"><path d="M64 94a12 12 0 0 1 24 0z"/><path d="M112 94a12 12 0 0 1 24 0z"/></g>
+<g class="rb-cerrados" stroke="#4fd8f0" stroke-width="5" fill="none" stroke-linecap="round"><path d="M65 90q11 9 22 0"/><path d="M113 90q11 9 22 0"/></g>
+<path d="M92 108h16a8 8 0 0 1-16 0z" fill="#4fd8f0"/></g></g>
+<rect x="66" y="150" width="68" height="10" rx="5" fill="#b9c1ca"/></svg></div><span class="rb-onda"></span></div><p class="rb-burbuja">¡Hola! 👋 ¿En qué te ayudo?</p></div>
+</div>
+</section>
+<section id="asistente">
+<p class="ceja">Panel · Asistente IA</p>
+<h2>Un empleado que responde las 24 horas</h2>
+<div class="pasos"><div class="paso"><div class="num">1</div><p>Ya conoce tu catálogo y tus precios.</p></div><div class="paso"><div class="num">2</div><p>Tú le escribes lo demás, como a un empleado nuevo: horario, dirección, delivery, formas de pago, promociones.</p></div><div class="paso"><div class="num">3</div><p>Lo pruebas en el mismo panel haciéndole una pregunta como lo haría un cliente.</p></div><div class="paso"><div class="num">4</div><p>Responde en español o en inglés, según le escriba el cliente.</p></div></div>
+<div class="nota"><p>Menos mensajes repetidos en tu WhatsApp, y clientes atendidos aunque estés ocupado o cerrado.</p></div>
+<div class="pie"><p class="ver"><a href="/admin-ayuda.html?pais=VE#asistente">Ver cómo se usa →</a></p></div>
+</section>
+<section id="caja" class="oro">
+<p class="ceja">Panel · Cierre de caja</p>
+<h2>Sabe cuánto ganas, de verdad</h2>
+<div class="dos">
+<div class="lista">
+<p><b>Al cerrar</b>, apuntas lo que entró: dólares, Zelle, punto de venta, pago móvil y bolívares.</p>
+<p><b>La tasa BCV se actualiza sola</b> cada día y convierte los bolívares a dólares.</p>
+<p>Apuntas los gastos del día, y una sola vez los fijos: alquiler, sueldos, luz.</p>
+</div>
+<div class="lista">
+<p>Ves cuánto ganaste <b>hoy, esta semana, este mes y este año</b>.</p>
+<p>Lo envías por WhatsApp a tu socio con un toque.</p>
+<p>Lo descargas en <b>Excel</b> para tu contador.</p>
+<p class="ver"><a href="/admin-ayuda.html?pais=VE#caja">Ver cómo se usa →</a></p></div>
+</div>
+</section>
+<section id="resumen" class="claro">
+<p class="ceja">Panel · Y además</p>
+<h2>Pequeñas herramientas que ahorran tiempo</h2>
+<div class="fila">
+<div class="tarjeta"><p class="ico">📈</p><h3>Resumen</h3><p class="suave">Visitas a tu web, preguntas al asistente, pedidos y reservas, y lo más pedido. Se comparte por WhatsApp.</p><p class="ver"><a href="/admin-ayuda.html?pais=VE#resumen">Ver cómo se usa →</a></p></div>
+<div class="tarjeta"><p class="ico">📰</p><h3>Novedades</h3><p class="suave">El plato del día, el postre o «hoy hay música en vivo», publicado en tu web al instante.</p><p class="ver"><a href="/admin-ayuda.html?pais=VE#hoy">Ver cómo se usa →</a></p></div>
+<div class="tarjeta"><p class="ico">🚚</p><h3>Proveedores</h3><p class="suave">Guarda sus contactos y pídeles por WhatsApp lo que se está acabando.</p><p class="ver"><a href="/admin-ayuda.html?pais=VE#proveedores">Ver cómo se usa →</a></p></div>
+</div>
+</section>
+<section id="celular">
+<p class="ceja">Fácil de usar</p>
+<h2>Funciona como una app, sin instalar nada</h2>
+<div class="pasos"><div class="paso"><div class="num">1</div><p>Entras con tu correo y tu clave.</p></div><div class="paso"><div class="num">2</div><p>Lo añades a la pantalla de inicio del celular y queda un icono como cualquier app.</p></div><div class="paso"><div class="num">3</div><p>Solo tú y quien tú autorices ven el panel; tus clientes solo ven tu web.</p></div><div class="paso"><div class="num">4</div><p>¿Dudas? Botón «? Ayuda» en cada pantalla y soporte por WhatsApp.</p></div></div>
+<div class="nota"><p>Si sabes usar WhatsApp, sabes usar tu panel.</p></div>
+<div class="pie"><p class="ver"><a href="/admin-ayuda.html?pais=VE#primeros">Ver cómo se usa →</a></p></div>
+</section>
+<section id="planes">
+<p class="ceja">Planes con panel de administrador</p>
+<h2>Elige según cuánto quieras manejar tú</h2>
+<div class="fila">
+<div class="tarjeta destacada"><p class="etiqueta">★ Recomendado</p><h3>Catálogo Autogestionable</h3><p class="precio">$390</p><p class="suave">+IVA · pago único + $10 al mes</p>
+<div class="lista" style="margin-top:28px"><p>Panel completo, con caja y tasa BCV</p><p>Hasta 50 productos · dominio .com propio</p></div><p class="ver"><a href="/#paquetes">Ver todos los planes →</a></p></div>
+<div class="tarjeta"><h3>Web Pro a Medida</h3><p class="precio">Desde $590</p><p class="suave">+IVA · + $20 al mes con cambios incluidos</p>
+<div class="lista" style="margin-top:28px"><p>Todo lo anterior, adaptado a tu tipo de negocio</p><p>Varias secciones, productos sin límite y un asistente que conoce todos tus servicios</p></div><p class="ver"><a href="/#paquetes">Ver todos los planes →</a></p></div>
+</div>
+</section>
+<section id="empezar" style="justify-content:center">
+<p class="ceja">Cómo empezar</p>
+<h1>Tres pasos y tu negocio está en línea</h1>
+<div class="pasos" style="margin-top:56px">
+<div class="paso"><div class="num">1</div><p>Mira los ejemplos en <a href="/#ejemplos"><b>mesacreativaccs.com</b></a> desde tu celular.</p></div>
+<div class="paso"><div class="num">2</div><p>Envíanos tu logo, fotos y lista de precios.</p></div>
+<div class="paso"><div class="num">3</div><p>Te entregamos tu web y tu panel, y te enseñamos a usarlo. <a href="/#como-trabajamos">Cómo trabajamos →</a></p></div>
+</div>
+<div class="pie" style="margin-top:56px"><p>Presenta: <b>Aníbal</b> · <a class="web" href="/">mesacreativaccs.com</a></p><a class="wa" href="https://wa.me/584145086400" aria-label="Escribir a Aníbal por WhatsApp, +58 414-5086400"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><b>Aníbal</b><small>+58 414-5086400</small></a></div>
+</section>
+</main>
+<script>
+window.MC_ASISTENTE={voz:{idioma:"es-VE"},slug:"mesa-creativa",nombre:"Mesa Creativa",titulo:"Asistente de Mesa Creativa",bottomMovil:18,
+saludo:"¡Hola! 👋 Soy el asistente con IA de Mesa Creativa. Pregúntame por planes, precios, plazos o cómo trabajamos. Así respondería también el asistente de tu negocio.",
+sugerencias:["¿Qué plan me recomiendas para un restaurante?","¿Cuánto cuesta cada plan?","¿Puedo cambiar los precios yo mismo?","¿Qué hace el cierre de caja?"],
+whatsapp:function(t){return "https://wa.me/584145086400?text="+encodeURIComponent("Hola Aníbal, vi la presentación de Mesa Creativa. "+t)}};
+</script>
+<script src="/hoy/config.js"></script>
+<script src="/asistente/asistente.js" defer></script>
+</body>
+</html>
