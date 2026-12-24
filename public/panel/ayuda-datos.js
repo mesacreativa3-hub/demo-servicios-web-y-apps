@@ -6,6 +6,8 @@
    Un paso o una duda con p:"ES" o p:"VE" solo se muestra en ese país. */
 window.AYUDA = {
   novedades: [
+    { fecha: "2026-12-24", ir: "catalogo", p: "VE", titulo: "Precios también en bolívares",
+      texto: "En «Catálogo» puedes activar «Mostrar precios en bolívares». Tu web muestra debajo de cada precio en dólares su equivalente con la tasa BCV del día, y el total del pedido también sale en bolívares." },
     { fecha: "2026-12-14", ir: "ayuda", titulo: "Asistente más cómodo en el móvil",
       texto: "En el móvil, el chat del asistente deja ahora casi todo el espacio para leer las respuestas: las preguntas sugeridas van en una sola fila que se desliza con el dedo." },
     { fecha: "2026-12-11", ir: "ayuda", titulo: "Este manual de ayuda",
@@ -44,12 +46,14 @@ window.AYUDA = {
         "**Cambiar la foto o los textos:** toca «Editar». Elige «📷 Tomar foto con la cámara» o «🖼️ Elegir de la galería». Si no te gusta, toca «↺ Repetir la foto». Al terminar, toca «Guardar».",
         "**Añadir un plato nuevo:** toca «+ Nuevo producto», rellena nombre, descripción, precio y categoría, añade la foto y toca «Guardar».",
         "**Borrar un plato:** entra en «Editar» y toca «Borrar producto». Si solo se acabó por hoy, mejor márcalo como «Agotado».",
+        { t: "**Mostrar los precios en bolívares:** marca la casilla «Mostrar precios en bolívares» arriba de tu carta. Tú sigues escribiendo los precios en dólares; la web calcula los bolívares con la tasa BCV del día y los redondea.", p: "VE" },
         "Toca «Ver mi web» para comprobar cómo queda."
       ],
       dudas: [
         ["¿Cómo pongo los textos en inglés?", "Si tu plan tiene carta en inglés, al editar un plato verás «Nombre en inglés 🇬🇧» y «Descripción en inglés 🇬🇧». Se muestran cuando el cliente toca EN."],
         ["Quiero una categoría nueva (por ejemplo «Postres»).", "Escríbenos y la creamos. Después ya puedes añadir platos en ella."],
         ["La foto sale de lado o muy grande.", "No te preocupes: el panel la ajusta sola al guardarla. Haz la foto con buena luz y el plato centrado."],
+        { p: "VE", q: "¿De dónde sale la tasa de los bolívares?", a: "Es la tasa oficial del BCV. Se actualiza sola cada día y es la misma que usa tu cierre de caja. En tu web se muestra con su fecha. Si un día el BCV no publica, se usa la última tasa disponible." },
         ["No veo el cambio en mi web.", "Recarga la página de tu web (desliza hacia abajo o toca recargar)."]
       ] },
 
