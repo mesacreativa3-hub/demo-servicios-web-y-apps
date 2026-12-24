@@ -41,6 +41,13 @@ for ruta in sorted(RAIZ.rglob("*.html")):
         fallos.append(f"{nombre}: falta lang en <html>")
     fallos += [f"{nombre}: imagen sin width/height: {s}" for s in p.imagenes_sin_medida]
 
+if not (RAIZ / "favicon.ico").exists():
+    fallos.append("falta favicon.ico (el navegador lo pide y da error 404)")
+for ruta in sorted(RAIZ.rglob("*.html")):
+    texto = ruta.read_text(encoding="utf-8")
+    if 'role="tablist"' in texto and 'role="tab"' not in texto:
+        fallos.append(f"{ruta.relative_to(RAIZ)}: role=tablist sin ningún role=tab")
+
 if (RAIZ / "index.html").read_bytes() != (RAIZ / "mesa-creativa.html").read_bytes():
     fallos.append("index.html y mesa-creativa.html no son idénticos")
 

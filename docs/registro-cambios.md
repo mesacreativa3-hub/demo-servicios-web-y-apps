@@ -59,4 +59,12 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 
 ## 24 dic 2026 · Símbolo € en los gastos de Cierre de caja
 - El símbolo «€» ya no se monta sobre el importe de cada gasto.
-- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 euro en gastos - anterior.zip`.
+- Código: `c8a4f80`. Respaldo de la versión anterior: `Respaldos/2026-12-24 euro en gastos - anterior.zip`.
+
+## 24 dic 2026 · Reservas del panel, accesibilidad y avisos
+- **Fallo corregido:** al añadir una reserva desde el panel salía «Unexpected end of JSON input» aunque la reserva sí se guardaba.
+- Si se corta la conexión, los paneles avisan en español.
+- En Catálogo, las fotos se cargan al llegar a ellas. El teléfono de ejemplo de Reservas cambia según el país.
+- Filtros de los paneles sin el error de accesibilidad y nuevo `favicon.ico` (quita un error 404).
+- `docs/revisar-paginas.py` comprueba también el icono y los filtros.
+- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 reservas y paneles - anterior.zip`.

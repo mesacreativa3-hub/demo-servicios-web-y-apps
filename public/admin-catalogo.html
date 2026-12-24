@@ -157,7 +157,7 @@ function getS(){try{return JSON.parse(localStorage.getItem(SK)||"null")}catch(e)
 function setS(s){try{if(s)localStorage.setItem(SK,JSON.stringify(s));else localStorage.removeItem(SK)}catch(e){}}
 function msg(id,t,cls){var m=$(id);m.textContent=t||"";m.className="msg"+(cls?" "+cls:"")}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function api(path,opt,tok){opt=opt||{};opt.headers=Object.assign({apikey:K},opt.headers||{});if(tok)opt.headers.Authorization="Bearer "+tok;return fetch(U+path,opt)}
+function api(path,opt,tok){opt=opt||{};opt.headers=Object.assign({apikey:K},opt.headers||{});if(tok)opt.headers.Authorization="Bearer "+tok;return fetch(U+path,opt).catch(function(){throw new Error("No hay conexión. Inténtalo de nuevo.")})}
 function saveSession(j){var s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600)};setS(s);return s}
 async function token(){
   var s=getS();if(!s)throw new Error("login");
@@ -170,7 +170,7 @@ async function call(path,opt){
   var tok=await token(),r=await api(path,opt,tok);
   if(r.status===401)throw new Error("login");
   if(!r.ok){var j=null;try{j=await r.json()}catch(e){}throw new Error(j&&j.code==="P0001"&&j.message?j.message:"No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.")}
-  return r.status===204?null:r.json();
+  var t=await r.text();return t?JSON.parse(t):null;
 }
 function view(v){$("v-login").hidden=v!=="login";$("v-panel").hidden=v!=="panel"}
 function fail(e,box){
@@ -220,7 +220,7 @@ function render(){
     h+='<h2>'+esc(c.nombre)+'</h2><div class="card">';
     list.forEach(function(p){
       var img=safeImg(p.foto);
-      h+='<div class="prod" data-id="'+p.id+'"><div class="thumb" data-edit role="button" aria-label="Editar '+esc(p.nombre)+'">'+(img?'<img src="'+esc(img)+'" alt="">':'Sin foto')+'</div>'+
+      h+='<div class="prod" data-id="'+p.id+'"><div class="thumb" data-edit role="button" aria-label="Editar '+esc(p.nombre)+'">'+(img?'<img src="'+esc(img)+'" alt="" width="84" height="84" loading="lazy" decoding="async">':'Sin foto')+'</div>'+
         '<div class="pname'+(p.disponible?'':' off')+'">'+esc(p.nombre)+'</div>'+
         '<div class="mid"><button type="button" class="tg ed" data-t="editar">Editar</button></div>'+
         '<div class="right">'+

@@ -151,7 +151,7 @@ try{if(!localStorage.getItem("catalogo_admin_session")&&localStorage.getItem("ho
 function getS(){try{return JSON.parse(localStorage.getItem(SK)||"null")}catch(e){return null}}
 function setS(s){try{if(s)localStorage.setItem(SK,JSON.stringify(s));else localStorage.removeItem(SK)}catch(e){}}
 function msg(id,t,cls){var m=$(id);m.textContent=t||"";m.className="msg"+(cls?" "+cls:"")}
-function api(path,opt,tok){opt=opt||{};opt.headers=Object.assign({apikey:K},opt.headers||{});if(tok)opt.headers.Authorization="Bearer "+tok;return fetch(U+path,opt)}
+function api(path,opt,tok){opt=opt||{};opt.headers=Object.assign({apikey:K},opt.headers||{});if(tok)opt.headers.Authorization="Bearer "+tok;return fetch(U+path,opt).catch(function(){throw new Error("No hay conexión. Inténtalo de nuevo.")})}
 function saveSession(j){var s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600)};setS(s);return s}
 async function token(){
   var s=getS();if(!s)throw new Error("login");

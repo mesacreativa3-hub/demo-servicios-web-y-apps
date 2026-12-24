@@ -12,7 +12,7 @@
   function setS(s) { try { if (s) localStorage.setItem(SK, JSON.stringify(s)); else localStorage.removeItem(SK); } catch (e) {} }
   P.msg = function (id, t, cls) { var m = $(id); if (!m) return; m.textContent = t || ""; m.className = "msg" + (cls ? " " + cls : ""); };
   P.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  function api(path, opt, tok) { opt = opt || {}; opt.headers = Object.assign({ apikey: K }, opt.headers || {}); if (tok) opt.headers.Authorization = "Bearer " + tok; return fetch(U + path, opt); }
+  function api(path, opt, tok) { opt = opt || {}; opt.headers = Object.assign({ apikey: K }, opt.headers || {}); if (tok) opt.headers.Authorization = "Bearer " + tok; return fetch(U + path, opt).catch(function () { throw new Error("No hay conexión. Inténtalo de nuevo."); }); }
   function saveSession(j) { var s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (j.expires_in || 3600) }; setS(s); return s; }
   P.token = async function () {
     var s = getS(); if (!s) throw new Error("login");
