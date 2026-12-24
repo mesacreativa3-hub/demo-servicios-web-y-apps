@@ -45,6 +45,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
 .tg{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:none;color:var(--dim);cursor:pointer}
 .tg.on{border-color:var(--gold);color:var(--gold)}
 .price{width:100%!important;text-align:right;padding:9px 12px!important;font-weight:600;font-variant-numeric:tabular-nums}
+.pr-w{position:relative;display:block;width:100%}.pr-s{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;color:var(--gold,#c9a227);pointer-events:none}.pr-w.usd .pr-s{left:12px}.pr-w.usd .price{padding-left:28px!important;text-align:left}.pr-w.eur .pr-s{right:12px}.pr-w.eur .price{padding-right:30px!important}
 .right{grid-area:right;display:grid;gap:8px;width:100%;max-width:190px;justify-self:end;justify-items:stretch}
 .right .tg{width:100%;text-align:center;padding:5px 8px}
 .tg.ed{padding:5px 16px}
@@ -224,7 +225,7 @@ function render(){
         '<div class="mid"><button type="button" class="tg ed" data-t="editar">Editar</button></div>'+
         '<div class="right">'+
         '<button type="button" class="tg'+(p.destacado?' on':'')+'" data-t="destacado">★ Recomendado</button>'+
-        '<input class="price" type="text" inputmode="decimal" autocomplete="off" value="'+money(p.precio)+'" aria-label="Precio de '+esc(p.nombre)+'">'+
+        '<span class="pr-w '+(eur()?'eur':'usd')+'"><input class="price" type="text" inputmode="decimal" autocomplete="off" value="'+money(p.precio)+'" aria-label="Precio de '+esc(p.nombre)+(eur()?' en euros':' en dólares')+'"><span class="pr-s" aria-hidden="true">'+(eur()?'€':'$')+'</span></span>'+
         '<button type="button" class="tg'+(p.disponible?' on':'')+'" data-t="disponible">'+(p.disponible?'Disponible':'Agotado')+'</button>'+
         '</div></div>';
     });
