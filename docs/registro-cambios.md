@@ -51,4 +51,8 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 - Añadida la etiqueta `<main>` en `/es` y en las 9 páginas de administración. Sin cambios visuales.
 - Presentaciones con un solo título principal; nombres de botones (mapa, asistente de IA y WhatsApp) iguales al texto visible; la galería de la demo premium ya no repite las descripciones.
 - Nuevo `docs/revisar-paginas.py`: comprueba las reglas comunes en todas las páginas antes de cada subida.
-- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 main en todas - anterior.zip`.
+- Código: `7256030`. Respaldo de la versión anterior: `Respaldos/2026-12-24 main en todas - anterior.zip`.
+
+## 24 dic 2026 · Nombre en los campos de formulario
+- Añadido `name` al campo de pregunta del asistente de IA y a los campos de Cierre de caja, Proveedores y Catálogo que no tenían ni `id` ni `name` (aviso de Chrome). Sin cambios visuales.
+- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 nombres de campos - anterior.zip`.

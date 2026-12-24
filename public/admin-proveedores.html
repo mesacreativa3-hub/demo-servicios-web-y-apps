@@ -182,10 +182,10 @@ function tarjeta(p){
       return '<li data-i="'+i.id+'"'+(i.falta?' class="falta"':'')+'>'+
         '<button type="button" class="chk'+(i.falta?' on':'')+'" data-a="falta" aria-pressed="'+(i.falta?"true":"false")+'">'+(i.falta?'⚠ Falta':'✓ Hay')+'</button>'+
         '<span class="nm">'+esc(i.nombre)+(i.unidad?'<small>'+esc(i.unidad)+'</small>':'')+'</span>'+
-        (i.falta?'<input class="cant" type="text" inputmode="decimal" maxlength="40" value="'+esc(i.cantidad||"")+'" placeholder="Cant." aria-label="Cantidad a pedir de '+esc(i.nombre)+'">':'')+
+        (i.falta?'<input name="cant" class="cant" type="text" inputmode="decimal" maxlength="40" value="'+esc(i.cantidad||"")+'" placeholder="Cant." aria-label="Cantidad a pedir de '+esc(i.nombre)+'">':'')+
         '<button type="button" class="x" data-a="quitar" aria-label="Quitar '+esc(i.nombre)+'">×</button></li>';
     }).join("")+'</ul>'+
-    '<form class="add" data-add><input type="text" maxlength="120" placeholder="Ej.: Cerveza, caja de 24" aria-label="Nuevo artículo de '+esc(p.nombre)+'"><button class="btn sm ghost" type="submit">+ Añadir</button></form>'+
+    '<form class="add" data-add><input name="articulo" type="text" maxlength="120" placeholder="Ej.: Cerveza, caja de 24" aria-label="Nuevo artículo de '+esc(p.nombre)+'"><button class="btn sm ghost" type="submit">+ Añadir</button></form>'+
     (fl.length&&waNum(p)?'<a class="btn wa pedir" target="_blank" rel="noopener" data-a="pedir" href="'+esc(waLink(p,textoPedido(p)))+'">🛒 Pedir lo que falta ('+fl.length+') por WhatsApp</a>':'')+
     (fl.length&&!waNum(p)?'<p class="det" style="margin-top:10px">Añade su WhatsApp (✏️ Editar) para enviarle el pedido con un toque.</p>':'')+
     (fl.length&&pedidos[p.id]?'<button class="btn ghost hecho" type="button" data-a="hecho">✓ Ya lo pedí: marcar todo como «Hay»</button>':'')+

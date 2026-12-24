@@ -225,7 +225,7 @@ function render(){
         '<div class="mid"><button type="button" class="tg ed" data-t="editar">Editar</button></div>'+
         '<div class="right">'+
         '<button type="button" class="tg'+(p.destacado?' on':'')+'" data-t="destacado">★ Recomendado</button>'+
-        '<span class="pr-w '+(eur()?'eur':'usd')+'"><input class="price" type="text" inputmode="decimal" autocomplete="off" value="'+money(p.precio)+'" aria-label="Precio de '+esc(p.nombre)+(eur()?' en euros':' en dólares')+'"><span class="pr-s" aria-hidden="true">'+(eur()?'€':'$')+'</span></span>'+
+        '<span class="pr-w '+(eur()?'eur':'usd')+'"><input name="price" class="price" type="text" inputmode="decimal" autocomplete="off" value="'+money(p.precio)+'" aria-label="Precio de '+esc(p.nombre)+(eur()?' en euros':' en dólares')+'"><span class="pr-s" aria-hidden="true">'+(eur()?'€':'$')+'</span></span>'+
         '<button type="button" class="tg'+(p.disponible?' on':'')+'" data-t="disponible">'+(p.disponible?'Disponible':'Agotado')+'</button>'+
         '</div></div>';
     });

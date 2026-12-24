@@ -342,11 +342,11 @@ function pintarDia(){
 }
 function addGasto(g){
   g=g||{};var el=document.createElement("div");el.className="gasto";
-  var monSel=ve()?'<select class="g-mon" aria-label="Moneda"><option value="USD"'+(g.moneda!=="VES"?" selected":"")+'>$</option><option value="VES"'+(g.moneda==="VES"?" selected":"")+'>Bs</option></select>':'';
-  el.innerHTML='<div class="c1"><input class="g-con" list="dl-prov" maxlength="120" placeholder="Concepto o proveedor" aria-label="Concepto del gasto" value="'+esc(g.concepto||"")+'">'+
+  var monSel=ve()?'<select name="g-mon" class="g-mon" aria-label="Moneda"><option value="USD"'+(g.moneda!=="VES"?" selected":"")+'>$</option><option value="VES"'+(g.moneda==="VES"?" selected":"")+'>Bs</option></select>':'';
+  el.innerHTML='<div class="c1"><input name="g-con" class="g-con" list="dl-prov" maxlength="120" placeholder="Concepto o proveedor" aria-label="Concepto del gasto" value="'+esc(g.concepto||"")+'">'+
     '<button type="button" class="x" data-a="quitar" aria-label="Quitar gasto">×</button></div>'+
-    '<select class="g-cat" aria-label="Tipo de gasto">'+CATS.map(function(c){return '<option value="'+c[0]+'"'+((g.categoria||"proveedores")===c[0]?" selected":"")+'>'+c[1]+'</option>'}).join("")+'</select>'+
-    '<div class="mon"'+(ve()?'':' style="grid-template-columns:minmax(0,1fr)"')+'>'+monSel+'<div class="num"><input class="g-imp" inputmode="decimal" maxlength="16" placeholder="0" aria-label="Importe del gasto" value="'+inputNum(g.importe)+'"><span class="u">'+(ve()?"":"€")+'</span></div></div>';
+    '<select name="g-cat" class="g-cat" aria-label="Tipo de gasto">'+CATS.map(function(c){return '<option value="'+c[0]+'"'+((g.categoria||"proveedores")===c[0]?" selected":"")+'>'+c[1]+'</option>'}).join("")+'</select>'+
+    '<div class="mon"'+(ve()?'':' style="grid-template-columns:minmax(0,1fr)"')+'>'+monSel+'<div class="num"><input name="g-imp" class="g-imp" inputmode="decimal" maxlength="16" placeholder="0" aria-label="Importe del gasto" value="'+inputNum(g.importe)+'"><span class="u">'+(ve()?"":"€")+'</span></div></div>';
   $("gastos").appendChild(el);return el;
 }
 function leer(){
@@ -405,8 +405,8 @@ function pintarFijos(){
   var t=fijos.reduce(function(s,f){return s+Number(f.importe)},0);
   $("t-fijos").textContent=fijos.length?fmt(t,base(),0)+" al mes":"Sin añadir";
   $("fijos").innerHTML=fijos.map(function(f){
-    return '<div class="fijo" data-f="'+f.id+'"><input class="fj-c" maxlength="80" value="'+esc(f.concepto)+'" aria-label="Concepto">'+
-      '<div class="num"><input class="fj-i" inputmode="decimal" maxlength="14" value="'+inputNum(f.importe)+'" aria-label="Importe al mes de '+esc(f.concepto)+'"><span class="u">'+(ve()?"$":"€")+'</span></div>'+
+    return '<div class="fijo" data-f="'+f.id+'"><input name="fj-c" class="fj-c" maxlength="80" value="'+esc(f.concepto)+'" aria-label="Concepto">'+
+      '<div class="num"><input name="fj-i" class="fj-i" inputmode="decimal" maxlength="14" value="'+inputNum(f.importe)+'" aria-label="Importe al mes de '+esc(f.concepto)+'"><span class="u">'+(ve()?"$":"€")+'</span></div>'+
       '<button type="button" class="x" data-a="borrar-fijo" aria-label="Borrar '+esc(f.concepto)+'">×</button></div>';
   }).join("")+(fijos.length?'<p class="que" style="margin:6px 0 4px">Total '+fmt(t)+' al mes · unos '+fmt(t*12/365)+' al día.</p>':'');
 }

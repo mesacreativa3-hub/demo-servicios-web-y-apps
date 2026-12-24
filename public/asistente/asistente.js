@@ -138,6 +138,7 @@
   var form = el("form", "mca-form");
   var inp = el("input");
   inp.type = "text";
+  inp.name = "pregunta";
   inp.maxLength = 500;
   inp.placeholder = T.placeholder;
   inp.setAttribute("aria-label", T.tuPregunta);
