@@ -19,6 +19,7 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 
 ## 24 de diciembre de 2026
 
+- **Símbolo de moneda en el precio del Catálogo** (panel): «$» delante del número en Venezuela y «€» detrás en España. El dueño sigue escribiendo solo el número. Archivo: `public/admin-catalogo.html`. Código: `01fa10e`. Respaldo: `2026-12-24 simbolo moneda catalogo.zip`.
 - **Cada panel muestra solo los negocios de su país.** Si entras desde una web o demo de Venezuela no ves los de España, y al revés. Los enlaces de las demos y de las landings llevan `?pais=VE` o `?pais=ES`.
   Archivos: `public/panel/panel.js`, `public/admin-catalogo.html`, `public/admin-reservas.html`, `public/admin-hoy.html`, `public/demo-pro.html`, `public/demo-es.html`, `public/demo-premium.html`, `public/index.html`, `public/mesa-creativa.html`, `public/es.html`, `public/panel/ayuda-datos.js` (una duda nueva en «Primeros pasos»). Códigos: `ff1a44e`, `a6239e2`. Respaldo: `2026-12-24 panel por pais.zip`.
 - **Subtítulo «Así funciona tu aplicación web» en la cabecera** de las tres presentaciones. Códigos: `e6a96be`, `2acd44e`, `7ef2594`.
