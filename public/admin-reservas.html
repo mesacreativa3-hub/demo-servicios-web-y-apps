@@ -174,10 +174,11 @@ function telWa(t){
 }
 function waLink(r,texto){return "https://wa.me/"+telWa(r.telefono)+"?text="+encodeURIComponent(texto)}
 
+function soloPais(l){var p=null;try{var q=new URLSearchParams(location.search).get("pais");if(q==="VE"||q==="ES"){localStorage.setItem("mc_pais",q);p=q}else p=localStorage.getItem("mc_pais")}catch(e){}if(p!=="VE"&&p!=="ES")return l;var f=l.filter(function(n){return (n.moneda==="EUR"?"ES":"VE")===p});return f.length?f:l}
 async function loadNegocios(){
-  var a=await call("/rest/v1/negocio_usuarios?select=negocios(id,slug,nombre)",{cache:"no-store"});
-  negocios=(a||[]).map(function(x){return x.negocios}).filter(Boolean)
-    .sort(function(x,y){return /^mesa-creativa/.test(x.slug)-/^mesa-creativa/.test(y.slug)});
+  var a=await call("/rest/v1/negocio_usuarios?select=negocios(id,slug,nombre,moneda)",{cache:"no-store"});
+  negocios=soloPais((a||[]).map(function(x){return x.negocios}).filter(Boolean)
+    .sort(function(x,y){return /^mesa-creativa/.test(x.slug)-/^mesa-creativa/.test(y.slug)}));
   if(!negocios.length)throw new Error("Tu usuario todavía no tiene un negocio asignado. Escríbele a Mesa Creativa.");
   $("sel").innerHTML=negocios.map(function(n,i){return '<option value="'+i+'">'+esc(n.nombre)+'</option>'}).join("");
   $("sel-box").hidden=negocios.length<2;

@@ -134,6 +134,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 
 </div>
 <script>
+function soloPais(l){var p=null;try{var q=new URLSearchParams(location.search).get("pais");if(q==="VE"||q==="ES"){localStorage.setItem("mc_pais",q);p=q}else p=localStorage.getItem("mc_pais")}catch(e){}if(p!=="VE"&&p!=="ES")return l;var f=l.filter(function(n){return (n.moneda==="EUR"?"ES":"VE")===p});return f.length?f:l}
+
 (function(){
 var C=window.HOY_CONFIG||{},U=(C.url||"").replace(/\/$/,""),K=C.key||"";
 var $=function(i){return document.getElementById(i)};
@@ -183,9 +185,9 @@ async function load(){
   msg("m-edit","");$("fecha").textContent="Se publicará con la fecha de hoy: "+fechaHoy();
   var tok=await token();
   if(!FILAS.length){
-    var rn=await api("/rest/v1/negocio_usuarios?select=negocios(slug,nombre)",{cache:"no-store"},tok);
+    var rn=await api("/rest/v1/negocio_usuarios?select=negocios(slug,nombre,moneda)",{cache:"no-store"},tok);
     if(rn.status===401)throw new Error("login");
-    var neg=rn.ok?(await rn.json()).map(function(x){return x.negocios}).filter(Boolean):[];
+    var neg=rn.ok?soloPais((await rn.json()).map(function(x){return x.negocios}).filter(Boolean)):[];
     var rf=await api("/rest/v1/hoy?select=id,slug&order=id.asc",{cache:"no-store"},tok);
     var fil=rf.ok?await rf.json():[{id:1,slug:"demo"}];
     FILAS=fil.map(function(f){var n=neg.find(function(x){return x.slug===f.slug});return n?{id:f.id,slug:f.slug,nombre:n.nombre}:null}).filter(Boolean);
