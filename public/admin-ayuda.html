@@ -101,7 +101,7 @@ function pintar(){
   var q=norm($("q").value.trim()).split(/\s+/).filter(Boolean),hay=0,visto=ls("mc_ayuda_visto")||"";
   $("indice").innerHTML=A.secciones.map(function(s){return '<a href="#'+s.id+'">'+s.icono+" "+esc(s.titulo)+"</a>"}).join("");
   $("nov").hidden=!!q.length;
-  $("nov").innerHTML='<h2>✨ Qué hay de nuevo</h2><ul>'+A.novedades.map(function(n){
+  $("nov").innerHTML='<h2>✨ Qué hay de nuevo</h2><ul>'+A.novedades.filter(vale).map(function(n){
     return '<li><div class="f">'+dfmt(n.fecha)+'</div><div class="t">'+esc(n.titulo)+(n.fecha>visto?' <span class="badge">Nuevo</span>':'')+'</div><p>'+fmt(n.texto)+
       (n.ir&&n.ir!=="ayuda"?' <a href="#'+n.ir+'">Ver cómo se usa →</a>':'')+'</p></li>'}).join("")+"</ul>";
   $("secs").innerHTML=A.secciones.map(function(s){

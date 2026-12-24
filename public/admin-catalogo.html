@@ -14,6 +14,7 @@ h1{font-size:1.45rem;margin:6px 0 4px;font-weight:600}
 h2{font-size:1.05rem;margin:26px 0 10px;color:var(--gold);font-weight:600}
 .sub{color:var(--dim);font-size:.92rem;margin:0 0 18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.bs-box{margin:0 0 12px}.bs-l{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.bs-l input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--gold,#c9a227)}.bs-l small{opacity:.8;line-height:1.4}
 label.l{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:12px 0 6px}
 input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--cream);background:#0e0d0b;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
 textarea{min-height:80px;resize:vertical}
@@ -97,6 +98,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
       <button class="link" type="button" id="b-out">Salir</button>
     </div>
     <p class="sub">Los cambios se guardan al momento y se ven en tu web al recargarla. <a class="link" id="ver-web" href="#" target="_blank" rel="noopener" hidden>Ver mi web</a></p>
+    <div class="card bs-box" id="bs-box" hidden><label class="bs-l"><input type="checkbox" id="bs-on"> <span><b>Mostrar precios en bolívares</b><br><small>Debajo de cada precio en dólares tu web muestra el equivalente en bolívares con la tasa BCV del día. Se actualiza sola cada día.</small></span></label></div>
     <div id="sel-box" hidden><label class="l" for="sel">Negocio</label><select id="sel"></select></div>
     <div class="bar">
       <input type="search" id="q" placeholder="Buscar producto…" aria-label="Buscar producto">
@@ -191,7 +193,7 @@ function toJpeg(file){return new Promise(function(res,rej){
 })}
 
 async function loadNegocios(){
-  var a=await call("/rest/v1/negocio_usuarios?select=negocios(id,slug,nombre,web,moneda,ingles)",{cache:"no-store"});
+  var a=await call("/rest/v1/negocio_usuarios?select=negocios(id,slug,nombre,web,moneda,ingles,precio_bs)",{cache:"no-store"});
   negocios=(a||[]).map(function(x){return x.negocios}).filter(function(n){return n&&!/^mesa-creativa/.test(n.slug)});
   if(!negocios.length)throw new Error("Tu usuario todavía no tiene un negocio asignado. Escríbele a Mesa Creativa.");
   $("sel").innerHTML=negocios.map(function(n,i){return '<option value="'+i+'">'+esc(n.nombre)+'</option>'}).join("");
@@ -203,6 +205,7 @@ async function loadCatalogo(){
   $("e-precio-l").textContent=eur()?"Precio (€)":"Precio ($)";
   try{localStorage.setItem("mc_pais",eur()?"ES":"VE")}catch(e){}
   var w=$("ver-web");w.hidden=!neg.web;if(neg.web)w.href=neg.web;
+  $("bs-box").hidden=eur();$("bs-on").checked=!!neg.precio_bs;
   cats=await call("/rest/v1/categorias?negocio_id=eq."+neg.id+"&select=id,nombre,orden&order=orden.asc",{cache:"no-store"});
   prods=await call("/rest/v1/productos?negocio_id=eq."+neg.id+"&select=id,categoria_id,nombre,descripcion,precio,foto,destacado,disponible,orden,nombre_en,descripcion_en&order=orden.asc",{cache:"no-store"});
   render();
@@ -252,6 +255,12 @@ $("lista").addEventListener("change",async function(e){
 $("q").addEventListener("input",render);
 document.addEventListener("error",function(e){var im=e.target,b=im&&im.parentNode;if(im&&im.tagName==="IMG"&&b&&b.classList&&b.classList.contains("thumb"))b.textContent="Sin foto"},true);
 $("sel").addEventListener("change",function(){neg=negocios[+this.value];loadCatalogo().catch(fail)});
+$("bs-on").addEventListener("change",async function(){
+  var b=this,v=b.checked;b.disabled=true;
+  try{await call("/rest/v1/rpc/guardar_precio_bs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({p_negocio:neg.id,p_activo:v})});
+    neg.precio_bs=v;msg("m-panel",v?"✅ Tu web ya muestra los precios también en bolívares, con la tasa BCV del día.":"✅ Tu web ya no muestra los precios en bolívares.","ok")}
+  catch(err){b.checked=!v;fail(err)}finally{b.disabled=false}
+});
 
 function paintPhoto(){
   var ph=$("e-ph"),src=photo.blob?photo.prev:safeImg(photo.url);ph.textContent="";
