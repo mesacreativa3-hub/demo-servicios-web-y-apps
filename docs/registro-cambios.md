@@ -67,4 +67,4 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 - En Catálogo, las fotos se cargan al llegar a ellas. El teléfono de ejemplo de Reservas cambia según el país.
 - Filtros de los paneles sin el error de accesibilidad y nuevo `favicon.ico` (quita un error 404).
 - `docs/revisar-paginas.py` comprueba también el icono y los filtros.
-- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 reservas y paneles - anterior.zip`.
+- Código: `cb3bcaf`. Respaldo de la versión anterior: `Respaldos/2026-12-24 reservas y paneles - anterior.zip`.
