@@ -34,3 +34,9 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 - **Apellidos de Aníbal Sánchez y Alexander Ojeda** en sus presentaciones. Código: `1759bd0`.
 - **Apellido de Enrique Guerra** en su presentación. Código: `9cb9966`.
 - **Presentaciones de Aníbal y Alexander** y nuevo botón de WhatsApp con el nombre debajo. Código: `31195f1`.
+
+## 24 dic 2026 · Mejoras de Lighthouse en la página de Venezuela
+- El enlace `/#paquetes` ya llega a «Planes» sin salto de diseño (las «Novedades del día» se cargan al abrir y el deslizamiento suave se activa después; se precarga la fuente Manrope).
+- Platos de la carta en WebP y foto de la veterinaria en versión ligera (`media/vet-avila-460.webp`).
+- Accesibilidad 100: contraste en las maquetas de móvil y en «(opcional)», orden de títulos y etiqueta `<main>`.
+- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24-lighthouse-anterior.zip`.

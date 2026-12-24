@@ -109,6 +109,7 @@
 </script>
 
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format('woff2')}</style>
 <style>.fx-wait .hero-in{visibility:hidden}@media(max-width:400px){.tag{letter-spacing:.1em;padding:5px 10px}.pack .btn{padding:14px 16px;letter-spacing:.06em;justify-content:center;text-align:center}.foot-links{gap:12px 14px}.foot-links a{letter-spacing:.08em;min-width:0;overflow-wrap:anywhere}.mbar a{padding:12px 6px;letter-spacing:.02em;white-space:nowrap;font-size:.74rem}.packs{grid-template-columns:minmax(0,1fr)}.pack{min-width:0}.pack .amount{font-size:2.2rem}}
 .feat li.grp{display:block;margin:14px 0 -2px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}.feat li.grp:first-child{margin-top:0}
@@ -130,7 +131,7 @@
   --sans:"Manrope",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html.suave{scroll-behavior:smooth}
 body{
   margin:0;background:var(--carbon);color:var(--cream);
   font-family:var(--sans);font-weight:300;line-height:1.7;
@@ -283,12 +284,12 @@ footer{padding:56px 0 120px;border-top:1px solid var(--line)}
 .fx{font-family:var(--sans);color:#222;text-align:left;font-size:11px}
 .fx-top{background:#c0392b;color:#fff;padding:14px 12px 12px}
 .fx-top b{display:block;font-size:14px}
-.fx-search{margin:8px 0 0;background:#fff;color:#888;border-radius:6px;padding:6px 8px}
+.fx-search{margin:8px 0 0;background:#fff;color:#6b6b6b;border-radius:6px;padding:6px 8px}
 .fx-item{display:flex;gap:8px;padding:9px 10px;border-bottom:1px solid #eee;align-items:center}
 .fx-ico{width:38px;height:38px;border-radius:8px;background:#fff;object-fit:cover;border:1px solid #eee;display:grid;place-items:center;font-size:18px;flex:none}
-.fx-item p{margin:0}.fx-item .n{font-weight:700}.fx-item .d{color:#777;font-size:10px}
+.fx-item p{margin:0}.fx-item .n{font-weight:700}.fx-item .d{color:#6b6b6b;font-size:10px}
 .fx-item .pr{margin-left:auto;font-weight:800;color:#c0392b;text-align:right}
-.fx-item .pr small{display:block;background:#25d366;color:#fff;border-radius:4px;padding:2px 5px;font-size:9px;margin-top:3px}
+.fx-item .pr small{display:block;background:#25d366;color:#06301a;border-radius:4px;padding:2px 5px;font-size:9px;margin-top:3px}
 
 .menu-cat:last-child{margin-bottom:0}
 .menu-cat h3{font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}
@@ -424,7 +425,7 @@ h1,h2,h3,p,li,summary,figcaption{overflow-wrap:break-word}
 @media(prefers-reduced-motion:reduce){#bp-scr .b{animation:none!important}}
 #bp-scr .b-top{display:flex;justify-content:space-between;align-items:center;padding:28px 14px 10px;font-weight:700;font-size:12.5px}
 #bp-scr .b-top i{font-style:normal;font-size:14px}
-#bp-scr .b-h{font-size:18px;line-height:1.15;margin:0;padding:0 14px}
+#bp-scr .b-h{font-weight:700;font-size:18px;line-height:1.15;margin:0;padding:0 14px}
 #bp-scr .b-sub{font-size:11.5px;padding:6px 14px 0;opacity:.85}
 #bp-scr .b-btnw{padding:12px 14px 4px}
 #bp-scr .b-btn{display:inline-block;font-size:12px;font-weight:700;padding:8px 14px}
@@ -562,6 +563,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
   </div>
 </header>
 
+<main>
 <!-- ============ A. HERO ============ -->
 <section class="hero" id="top">
   <div class="hero-media">
@@ -682,7 +684,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
       <div class="menu-cat">
         <h3>Entrantes</h3>
         <div class="dish star">
-          <div class="dish-photo"><img width="900" height="900" src="/media/Burrata_cremosa_con_tomate_de_temporada.jpg" alt="Burrata cremosa con tomate de temporada" loading="lazy" decoding="async" /></div>
+          <div class="dish-photo"><img width="900" height="900" src="/media/Burrata_cremosa_con_tomate_de_temporada-900.webp" srcset="/media/Burrata_cremosa_con_tomate_de_temporada-600.webp 600w, /media/Burrata_cremosa_con_tomate_de_temporada-900.webp 900w" sizes="(min-width:900px) 380px, 100vw" alt="Burrata cremosa con tomate de temporada" loading="lazy" decoding="async" /></div>
           <div class="dish-body">
             <span class="star-tag">Recomendado del chef</span>
             <p class="dish-name">Burrata cremosa con tomate de temporada</p>
@@ -692,7 +694,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
           <span class="price">$12</span>
         </div>
         <div class="dish star">
-          <div class="dish-photo"><img width="900" height="600" src="/media/Croquetas_caseras_de_jamon_iberico.jpg" alt="Croquetas caseras de jamón" loading="lazy" decoding="async" /></div>
+          <div class="dish-photo"><img width="900" height="600" src="/media/Croquetas_caseras_de_jamon_iberico-900.webp" srcset="/media/Croquetas_caseras_de_jamon_iberico-600.webp 600w, /media/Croquetas_caseras_de_jamon_iberico-900.webp 900w" sizes="(min-width:900px) 380px, 100vw" alt="Croquetas caseras de jamón" loading="lazy" decoding="async" /></div>
           <div class="dish-body">
             <p class="dish-name">Croquetas caseras de jamón</p>
             <p class="dish-desc">Doradas, jugosas y de bechamel sedosa.</p>
@@ -701,7 +703,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
           <span class="price">$10</span>
         </div>
         <div class="dish star">
-          <div class="dish-photo"><img width="900" height="607" src="/media/Ensaladilla_de_la_casa.jpg" alt="Ensalada rusa de la casa" loading="lazy" decoding="async" /></div>
+          <div class="dish-photo"><img width="900" height="607" src="/media/Ensaladilla_de_la_casa-900.webp" srcset="/media/Ensaladilla_de_la_casa-600.webp 600w, /media/Ensaladilla_de_la_casa-900.webp 900w" sizes="(min-width:900px) 380px, 100vw" alt="Ensalada rusa de la casa" loading="lazy" decoding="async" /></div>
           <div class="dish-body">
             <p class="dish-name">Ensalada rusa de la casa</p>
             <p class="dish-desc">Suave, con atún claro y un punto de pimentón.</p>
@@ -742,7 +744,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
           <span class="pf-cta">Quiero una web así</span>
         </button>
         <button type="button" class="pf-card rv" data-pf="veterinaria / salud">
-          <div class="phone"><div class="scr" style="background:#fff;font-family:Manrope,system-ui,sans-serif;color:#0b2a4a;text-align:left;display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid #e6edf5"><span style="width:22px;height:22px;border-radius:50%;background:#0b5fa5;color:#fff;display:grid;place-items:center;font-size:12px">🐾</span><b style="font-size:11px;line-height:1.1">Centro Veterinario Ávila<br><small style="font-weight:400;color:#5b7690;font-size:8px">Salud y cuidado para tu mascota</small></b></div><img width="800" height="542" src="/media/vet-avila.jpg" alt="Consulta veterinaria" loading="lazy" style="width:100%;height:120px;object-fit:cover"><div style="background:#0b3a66;color:#fff;padding:12px;flex:1"><p style="font-size:8px;letter-spacing:.1em;color:#7fd3ff;margin:0 0 6px">MÁS DE 15 AÑOS EN CARACAS</p><p style="font-size:15px;font-weight:800;line-height:1.15;margin:0 0 8px">Un chequeo a tiempo puede salvar la vida de tu mascota.</p><p style="font-size:9px;opacity:.85;margin:0 0 10px">Consultas, vacunación, laboratorio y emergencias.</p><span style="display:block;background:#1fb6e8;color:#fff;font-size:9px;font-weight:700;text-align:center;padding:7px;border-radius:5px;margin-bottom:6px">Agendar cita</span><span style="display:block;border:1px solid #ffffff55;font-size:9px;text-align:center;padding:7px;border-radius:5px">Escríbenos por WhatsApp</span></div></div></div>
+          <div class="phone"><div class="scr" style="background:#fff;font-family:Manrope,system-ui,sans-serif;color:#0b2a4a;text-align:left;display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid #e6edf5"><span style="width:22px;height:22px;border-radius:50%;background:#0b5fa5;color:#fff;display:grid;place-items:center;font-size:12px">🐾</span><b style="font-size:11px;line-height:1.1">Centro Veterinario Ávila<br><small style="font-weight:400;color:#5b7690;font-size:8px">Salud y cuidado para tu mascota</small></b></div><img width="800" height="542" src="/media/vet-avila.jpg" srcset="/media/vet-avila-460.webp 460w, /media/vet-avila.jpg 800w" sizes="222px" alt="Consulta veterinaria" loading="lazy" style="width:100%;height:120px;object-fit:cover"><div style="background:#0b3a66;color:#fff;padding:12px;flex:1"><p style="font-size:8px;letter-spacing:.1em;color:#7fd3ff;margin:0 0 6px">MÁS DE 15 AÑOS EN CARACAS</p><p style="font-size:15px;font-weight:800;line-height:1.15;margin:0 0 8px">Un chequeo a tiempo puede salvar la vida de tu mascota.</p><p style="font-size:9px;opacity:.85;margin:0 0 10px">Consultas, vacunación, laboratorio y emergencias.</p><span style="display:block;background:#1fb6e8;color:#04283a;font-size:9px;font-weight:700;text-align:center;padding:7px;border-radius:5px;margin-bottom:6px">Agendar cita</span><span style="display:block;border:1px solid #ffffff55;font-size:9px;text-align:center;padding:7px;border-radius:5px">Escríbenos por WhatsApp</span></div></div></div>
           <span class="pf-tag">Clínicas, salud y estética</span>
           <p class="pf-name">Centro Veterinario Ávila</p>
           <p class="pf-txt">Servicios claros, testimonios y botón directo para agendar consultas.</p>
@@ -821,7 +823,7 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
         </select>
       </div>
       <div class="field form-full">
-        <label for="r-platos">Platos por adelantado o peticiones <span style="opacity:.6">(opcional)</span></label>
+        <label for="r-platos">Platos por adelantado o peticiones <span style="opacity:.85">(opcional)</span></label>
         <textarea id="r-platos" rows="3" maxlength="400" placeholder="Ej.: 1 arroz meloso de marisco para 2 personas, sin gluten…" style="resize:vertical;font:inherit"></textarea>
       </div>
       <div class="field form-full" style="margin-top:10px">
@@ -1054,6 +1056,8 @@ window.HOY_CONFIG = { url: "https://wgiayjgmwsgayrmijbgz.supabase.co", key: "sb_
   </div>
 </section>
 
+</main>
+
 <!-- ============ K. FOOTER ============ -->
 <footer>
   <div class="wrap">
@@ -1181,11 +1185,12 @@ var f=document.getElementById("hoy-fecha");if(d.fecha){f.textContent=d.fecha;f.h
 box.querySelectorAll(".hoy-item").forEach(function(el){var t=d[el.getAttribute("data-k")];if(t){el.querySelector("p").textContent=t;el.hidden=false;any=true;}});
 var g=document.getElementById("hoy-fotos");g.textContent="";
 ["foto1","foto2","foto3"].forEach(function(k,i){if(!d[k])return;var im=new Image(600,600);im.alt="Foto "+(i+1)+" del día";im.loading="lazy";im.decoding="async";im.onerror=function(){im.remove();};im.src=src(d[k],v);g.appendChild(im);any=true;});
-document.getElementById("hoy-vacio").hidden=any;}
+document.getElementById("hoy-vacio").hidden=any;
+document.documentElement.classList.add("suave");}
 function fromTxt(){fetch("/hoy/hoy.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){var d=parse(t);render(d,d.fecha||"");}).catch(function(){});}
 function cargarHoy(){if(U&&K){fetch(U+"/rest/v1/hoy?id=eq.1&select=*",{headers:{apikey:K},cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(a){if(!a||!a[0])throw 0;render(a[0],a[0].updated_at);}).catch(fromTxt);}else{fromTxt();}}
-/* Se carga cuando la sección está cerca de la pantalla: no retrasa la portada */
-if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();cargarHoy();}},{rootMargin:"800px 0px"});io.observe(box);}else{cargarHoy();}})();
+/* Se carga al abrir: así ocupa su sitio antes de que nadie se desplace. El deslizamiento suave se activa después. */
+cargarHoy();})();
 
 /* ==== Modal de contacto ==== */
 (function(){var m=document.getElementById("ct-modal");if(!m)return;var last=null;
@@ -1309,7 +1314,7 @@ function build(){var m=cur(),n=0;while(scr.firstChild)scr.removeChild(scr.firstC
 function blk(e,parent){e.classList.add("b");e.style.animationDelay=(n++*120)+"ms";(parent||scr).appendChild(e);return e;}
 var top=el("div","b-top");top.appendChild(el("span",null,m.nombre));top.appendChild(el("i",null,"☰"));blk(top);
 var wrap=scr;if(m.c==="m-cla"){wrap=el("div","b-main");scr.appendChild(wrap);}if(m.c==="m-col"){wrap=el("div","b-hero");scr.appendChild(wrap);}
-var h=el("h4","b-h");if(m.badge){var bd=el("div",null);bd.appendChild(el("span","b-badge",m.badge));wrap.appendChild(bd);}
+var h=el("p","b-h");if(m.badge){var bd=el("div",null);bd.appendChild(el("span","b-badge",m.badge));wrap.appendChild(bd);}
 if(m.hHtml){h.appendChild(document.createTextNode(m.hHtml[0]));h.appendChild(el("em",null,m.hHtml[1]));h.appendChild(document.createTextNode(m.hHtml[2]));}else h.textContent=m.h;blk(h,wrap);
 blk(el("div","b-sub",m.sub),wrap);
 var bw=el("div","b-btnw");bw.appendChild(el("span","b-btn b",m.btn));bw.firstChild.style.animationDelay=(n++*120)+"ms";wrap.appendChild(bw);
