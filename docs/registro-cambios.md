@@ -68,3 +68,7 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 - Filtros de los paneles sin el error de accesibilidad y nuevo `favicon.ico` (quita un error 404).
 - `docs/revisar-paginas.py` comprueba también el icono y los filtros.
 - Código: `cb3bcaf`. Respaldo de la versión anterior: `Respaldos/2026-12-24 reservas y paneles - anterior.zip`.
+
+## 24 dic 2026 · Píldora vacía en Casa Araguaney
+- En el menú de `/demo-pro` ya no aparece una píldora vacía cuando no hay tasa BCV que mostrar.
+- Código del commit: pendiente de anotar tras la subida. Respaldo de la versión anterior: `Respaldos/2026-12-24 pildora bcv - anterior.zip`.
