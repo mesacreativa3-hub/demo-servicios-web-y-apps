@@ -1,0 +1,32 @@
+# Registro de cambios de mesacreativaccs.com
+
+Lista de lo que vamos cambiando en la web, del más nuevo al más antiguo.
+Cada línea dice qué se hizo, qué archivos tocó y su **código de cambio** (commit).
+
+## Si algo deja de funcionar
+
+**Lo más fácil:** dile a Claude «revierte el cambio de …» (por ejemplo, «el de los bolívares»).
+Con el código de esta lista sabe exactamente qué deshacer.
+
+**Hacerlo tú en GitHub:**
+1. Abre `https://github.com/mesacreativa3-hub/demo-servicios-web-y-apps/commit/CÓDIGO` (cambia CÓDIGO por el de la lista). Verás en rojo lo que se quitó y en verde lo que se añadió.
+2. Para recuperar un archivo como estaba antes, toca los tres puntos «…» del archivo › «View file» y, arriba a la izquierda, cambia al cambio anterior. Copia el contenido y pégalo en el editor del archivo actual.
+3. También tienes copia de los archivos de antes en tu ordenador: `E:\CLAUDE APP Y LANDING\LANDING PAGE MESA CREATIVA\Demo servicios WEB y Apps\Respaldos` (un .zip por cambio, con la fecha en el nombre).
+
+Los cambios en la base de datos (Supabase) se apuntan aquí también, con el archivo de `docs/supabase` que los explica.
+
+---
+
+## 24 de diciembre de 2026
+
+- **Cada panel muestra solo los negocios de su país.** Si entras desde una web o demo de Venezuela no ves los de España, y al revés. Los enlaces de las demos y de las landings llevan `?pais=VE` o `?pais=ES`.
+  Archivos: `public/panel/panel.js`, `public/admin-catalogo.html`, `public/admin-reservas.html`, `public/admin-hoy.html`, `public/demo-pro.html`, `public/demo-es.html`, `public/demo-premium.html`, `public/index.html`, `public/mesa-creativa.html`, `public/es.html`, `public/panel/ayuda-datos.js` (una duda nueva en «Primeros pasos»). Códigos: `ff1a44e`, `a6239e2`. Respaldo: `2026-12-24 panel por pais.zip`.
+- **Subtítulo «Así funciona tu aplicación web» en la cabecera** de las tres presentaciones. Códigos: `e6a96be`, `2acd44e`, `7ef2594`.
+- **Precios en bolívares en las presentaciones** (paso 5 del catálogo y tarjeta de Casa Araguaney). Códigos: `b165c92`, `aae6db3`, `7aa63a3`.
+- **Casilla de bolívares debajo del selector de negocio** en el panel de Catálogo. Código: `948471b`.
+- **Precios en bolívares con la tasa BCV del día** en la demo de Casa Araguaney, casilla en el panel y ayuda. Códigos: `4eaa33e`, `55fe7f7`, `1a8f09d`.
+  Base de datos: columna `precio_bs` en `negocios` y funciones `tasa_publica` y `guardar_precio_bs` (explicado en `docs/supabase/precio-bs.sql`). Para desactivarlo sin tocar código basta con desmarcar la casilla en el panel.
+- **Sección «Míralo funcionando»** con la demo de Casa Araguaney en las tres presentaciones. Código: `f6469d8`.
+- **Apellidos de Aníbal Sánchez y Alexander Ojeda** en sus presentaciones. Código: `1759bd0`.
+- **Apellido de Enrique Guerra** en su presentación. Código: `9cb9966`.
+- **Presentaciones de Aníbal y Alexander** y nuevo botón de WhatsApp con el nombre debajo. Código: `31195f1`.
