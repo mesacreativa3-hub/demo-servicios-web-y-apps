@@ -169,7 +169,88 @@ a{color:inherit}
 <p class="ceja">Panel · Pedidos y reservas</p>
 <h2>Nada se pierde en el chat</h2>
 <div class="dos">
-<div><h3>🛵 Pedidos</h3><div class="lista">
+<div><h3>🛵 Pedidos</h3><style>
+.anp{--d:9s;max-width:340px;margin:clamp(14px,1.6vw,28px) 0 clamp(18px,2vw,32px);font-family:'Manrope',system-ui,sans-serif}
+.anp-tel{position:relative;height:300px;border-radius:30px;background:#0e0d0b;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.anp-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
+.anp-run *{animation-duration:var(--d);animation-iteration-count:infinite;animation-timing-function:ease}
+.anp-s1{opacity:1}
+.anp-run .anp-s1{animation-name:anp-s1}.anp-run .anp-s2{animation-name:anp-s2}.anp-run .anp-s3{animation-name:anp-s3}
+@keyframes anp-s1{0%,31%{opacity:1}34%,97%{opacity:0}100%{opacity:1}}
+@keyframes anp-s2{0%,31%{opacity:0}34%,64%{opacity:1}67%,100%{opacity:0}}
+@keyframes anp-s3{0%,64%{opacity:0}67%,97%{opacity:1}100%{opacity:0}}
+.anp-top{font-family:'Fraunces',Georgia,serif;color:#f7f3ec;font-size:17px;margin:0 0 2px}
+.anp-sub{color:#c9a227;font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
+.anp-plato{display:flex;gap:10px;background:#1a1814;border:1px solid #3a3226;border-radius:14px;padding:10px}
+.anp-plato img{width:74px;height:74px;border-radius:10px;object-fit:cover;flex:none}
+.anp-plato b{display:block;font-family:'Fraunces',Georgia,serif;color:#f7f3ec;font-size:14px;font-weight:600}
+.anp-plato small{display:block;color:#c8bfb1;font-size:10px;margin:2px 0 6px}
+.anp-pr{color:#c9a227;font-family:'Fraunces',Georgia,serif;font-size:15px}
+.anp-bs{display:block;color:#c8bfb1;font-size:9px}
+.anp-add{position:relative;margin-top:8px;display:inline-grid;border:1px solid #c9a227;border-radius:99px;color:#c9a227;font-size:10px;letter-spacing:.1em;padding:5px 12px;text-transform:uppercase}
+.anp-add span:not(.anp-tap){grid-area:1/1}
+.anp-add .b{opacity:0;color:#86e0a0}
+.anp-run .anp-add .a{animation-name:anp-x1}.anp-run .anp-add .b{animation-name:anp-x2}
+@keyframes anp-x1{0%,11%{opacity:1}12%,100%{opacity:0}}
+@keyframes anp-x2{0%,11%{opacity:0}12%,33%{opacity:1}34%,100%{opacity:0}}
+.anp-tap{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(247,243,236,.55);opacity:0;pointer-events:none}
+.anp-tap{left:50%;top:50%}.anp-bolsa .anp-tap{background:rgba(23,20,12,.35)}.anp-est{position:relative}
+.anp-run .anp-t1{animation-name:anp-t1}.anp-run .anp-t2{animation-name:anp-t2}.anp-run .anp-t3{animation-name:anp-t3}
+@keyframes anp-t1{0%,8%{opacity:0;transform:scale(.4)}10%{opacity:1;transform:scale(1)}14%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anp-t2{0%,24%{opacity:0;transform:scale(.4)}26%{opacity:1;transform:scale(1)}30%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anp-t3{0%,78%{opacity:0;transform:scale(.4)}80%{opacity:1;transform:scale(1)}84%,100%{opacity:0;transform:scale(1.7)}}
+.anp-bolsa{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:11px 14px;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;font-size:12px;font-weight:700;opacity:0}
+.anp-bolsa i{font-style:normal;background:#17140c;color:#c9a227;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px}
+.anp-run .anp-bolsa{animation-name:anp-bo}
+@keyframes anp-bo{0%,12%{opacity:0;transform:translateY(14px)}15%{opacity:1;transform:translateY(-5px)}17%,31%{opacity:1;transform:none}34%,100%{opacity:0}}
+.anp-wa{margin:-16px -14px 12px;padding:12px 14px;background:#1f2c33;color:#e9edef;font-size:13px;display:flex;align-items:center;gap:9px}
+.anp-wa span{width:26px;height:26px;border-radius:50%;background:#c9a227;color:#17140c;display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-size:12px}
+.anp-s2{background:#0b141a}
+.anp-msg{margin-left:auto;max-width:86%;background:#005c4b;color:#e9edef;border-radius:12px 12px 2px 12px;padding:9px 11px;font-size:11.5px;line-height:1.45;opacity:0}
+.anp-msg b{color:#fff}.anp-msg em{display:block;text-align:right;font-style:normal;font-size:9px;color:#8fd0c0;margin-top:4px}
+.anp-run .anp-msg{animation-name:anp-msg}
+@keyframes anp-msg{0%,37%{opacity:0;transform:translateY(10px) scale(.96)}41%,64%{opacity:1;transform:none}67%,100%{opacity:0}}
+.anp-s3{background:#14120f}
+.anp-pt{color:#c9a227;font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 4px}
+.anp-ph{font-family:'Fraunces',Georgia,serif;color:#f7f3ec;font-size:17px;margin:0 0 14px}
+.anp-ped{background:#1a1814;border:1px solid #3a3226;border-radius:14px;padding:12px;color:#f7f3ec;font-size:12px;opacity:0}
+.anp-ped p{margin:0 0 4px;font-size:12px;line-height:1.4}.anp-ped .t{color:#c9a227;font-family:'Fraunces',Georgia,serif;font-size:15px}
+.anp-run .anp-ped{animation-name:anp-ped}
+@keyframes anp-ped{0%,67%{opacity:0;transform:translateY(-10px)}71%,97%{opacity:1;transform:none}100%{opacity:0}}
+.anp-est{position:relative;display:inline-grid;margin-top:8px;font-size:10px;font-weight:700}
+.anp-est span:not(.anp-tap){grid-area:1/1;border-radius:99px;padding:4px 10px}
+.anp-est .n{background:#f5d76e;color:#3b2e08}.anp-est .p{background:#8fc3ff;color:#0b2a4d;opacity:0}
+.anp-run .anp-est .n{animation-name:anp-n}.anp-run .anp-est .p{animation-name:anp-p}
+@keyframes anp-n{0%,81%{opacity:1}82%,100%{opacity:0}}
+@keyframes anp-p{0%,81%{opacity:0}82%,100%{opacity:1}}
+.anp-cap{position:relative;display:grid;margin-top:12px;font-size:clamp(15px,1.3vw,20px);font-weight:600;line-height:1.35}
+.anp-cap span{grid-area:1/1;opacity:0}
+.anp-cap span:first-child{opacity:1}
+.anp-run .anp-cap span:nth-child(1){animation-name:anp-s1}.anp-run .anp-cap span:nth-child(2){animation-name:anp-s2}.anp-run .anp-cap span:nth-child(3){animation-name:anp-s3}
+.anp-cap b{color:#8a5a1f}
+@media(prefers-reduced-motion:reduce){.anp-run *{animation:none}
+.anp .anp-s1,.anp .anp-s3{opacity:0}.anp .anp-s2,.anp .anp-msg{opacity:1}.anp .anp-cap span{opacity:0}.anp .anp-cap span:nth-child(2){opacity:1}}
+</style>
+<div class="anp" role="img" aria-label="Animación: el cliente añade unos tequeños de 7,50 dólares, el pedido te llega por WhatsApp con el total y queda guardado en tu panel, donde lo pasas a Preparando con un toque">
+<div class="anp-tel" aria-hidden="true">
+<div class="anp-s anp-s1">
+<p class="anp-top">Tu restaurante</p><p class="anp-sub">Carta</p>
+<div class="anp-plato"><img src="/media/demo-tequenos-600.webp" alt="" width="74" height="74" loading="lazy" decoding="async"><div><b>Tequeños (6)</b><small>Con salsa de la casa</small><span class="anp-pr">$7.50</span><span class="anp-bs">≈ Bs 7.117 · tasa BCV del día</span><span class="anp-add"><span class="a">Añadir</span><span class="b">✓ Añadido</span><span class="anp-tap anp-t1"></span></span></div></div>
+<div class="anp-bolsa"><i>1</i>Ver pedido · $7.50<span class="anp-tap anp-t2"></span></div>
+</div>
+<div class="anp-s anp-s2">
+<div class="anp-wa"><span>T</span>Tu restaurante</div>
+<div class="anp-msg">Pedido para Tu restaurante<br><br>• 1 × Tequeños (6) — $7.50<br><br><b>Total: $7.50</b> (≈ Bs 7.117)<br>Entrega: Delivery<br>Nombre: María<em>10:42 ✓✓</em></div>
+</div>
+<div class="anp-s anp-s3">
+<p class="anp-pt">Tu panel</p><p class="anp-ph">Pedidos de hoy</p>
+<div class="anp-ped"><p><b>María</b> · Delivery</p><p>1 × Tequeños (6)</p><p class="t">$7.50</p><span class="anp-est"><span class="n">Nuevo</span><span class="p">Preparando</span><span class="anp-tap anp-t3"></span></span></div>
+</div>
+</div>
+<p class="anp-cap" aria-hidden="true"><span><b>1.</b> Tu cliente elige en tu web y toca «Ver pedido».</span><span><b>2.</b> Te llega por WhatsApp con el total calculado.</span><span><b>3.</b> Queda en tu panel: un toque y pasa a «Preparando».</span></p>
+</div>
+<script>(function(){var a=document.querySelectorAll('.anp');if(!('IntersectionObserver'in window)){a.forEach(function(e){e.classList.add('anp-run')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anp-run',e.isIntersecting)})},{threshold:.35});a.forEach(function(e){o.observe(e)})})();</script>
+<div class="lista">
 <p>Llegan por WhatsApp con el total calculado y quedan guardados en el panel.</p>
 <p>Un toque avanza el estado: Nuevo → Preparando → Listo → Entregado.</p>
 <p>El botón WhatsApp avisa al cliente con el mensaje ya escrito.</p></div><p class="ver"><a href="/admin-ayuda.html?pais=VE#pedidos">Ver cómo se usa →</a></p></div>
