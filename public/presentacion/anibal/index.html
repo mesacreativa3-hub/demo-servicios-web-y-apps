@@ -160,7 +160,105 @@ a{color:inherit}
 </section>
 <section id="catalogo">
 <p class="ceja">Panel · Catálogo</p>
-<h2>Cambia un precio en 5 segundos</h2>
+<h2>Cambia un precio en 5 segundos</h2><style>
+.anc{--d:11s;max-width:340px;margin:clamp(18px,2vw,32px) auto clamp(18px,2vw,32px) 0;font-family:'Manrope',system-ui,sans-serif}
+.anc p{font-size:inherit;line-height:1.4;margin:0}
+.anc-tel{position:relative;height:300px;border-radius:30px;background:#0e0d0b;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);color:#f7f3ec}
+.anc-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
+.anp-run.anc *{animation-duration:var(--d);animation-iteration-count:infinite;animation-timing-function:ease}
+.anc-s1{opacity:1}
+.anp-run .anc-s1,.anp-run .anc-cap span:nth-child(1){animation-name:anc-s1}
+.anp-run .anc-s2,.anp-run .anc-cap span:nth-child(2){animation-name:anc-s2}
+.anp-run .anc-s3,.anp-run .anc-cap span:nth-child(3){animation-name:anc-s3}
+.anp-run .anc-s4,.anp-run .anc-cap span:nth-child(4){animation-name:anc-s4}
+@keyframes anc-s1{0%,25%{opacity:1}27%,98%{opacity:0}100%{opacity:1}}
+@keyframes anc-s2{0%,25%{opacity:0}27%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes anc-s3{0%,48%{opacity:0}50%,71%{opacity:1}73%,100%{opacity:0}}
+@keyframes anc-s4{0%,71%{opacity:0}73%,98%{opacity:1}100%{opacity:0}}
+.anc-pt{color:#c9a227;font-size:9px!important;letter-spacing:.16em;text-transform:uppercase}
+.anc-ph{font-family:'Fraunces',Georgia,serif;font-size:17px!important;margin:2px 0 12px!important}
+.anc-cat{font-size:9px!important;color:#c8bfb1;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px!important}
+.anc-row{border-top:1px solid #3a3226;padding:10px 0}
+.anc-n{font-weight:600;font-size:12px!important}
+.anc-ctr{display:flex;align-items:center;gap:6px;margin-top:8px}
+.anc-tg{position:relative;display:inline-grid;font-size:9px;border:1px solid #3a3226;border-radius:99px;padding:3px 9px;color:#c8bfb1;white-space:nowrap}
+.anc-tg span:not(.anc-tap){grid-area:1/1;text-align:center}
+.anc-tg.on{border-color:#c9a227;color:#c9a227}
+.anc-pr{position:relative;flex:1;border:1px solid #3a3226;border-radius:9px;background:#141210;padding:5px 9px 5px 22px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;min-width:64px}
+.anc-pr::before{content:"$";position:absolute;left:9px;color:#c9a227;font-weight:700}
+.anc-pr .v{display:inline-grid}.anc-pr .v span{grid-area:1/1}
+.anc-pr .b{opacity:0}
+.anc-cur{display:inline-block;width:1px;height:12px;background:#f7f3ec;vertical-align:-2px;margin-left:1px;opacity:0}
+.anp-run .anc-pr .a{animation-name:anc-a}.anp-run .anc-pr .b{animation-name:anc-b}.anp-run .anc-cur{animation-name:anc-cur}
+@keyframes anc-a{0%,9%{opacity:1}10%,100%{opacity:0}}
+@keyframes anc-b{0%,12%{opacity:0;clip-path:inset(0 100% 0 0)}17%,100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes anc-cur{0%,8%{opacity:0}9%,19%{opacity:1}20%,100%{opacity:0}}
+.anc-ok{margin-top:12px!important;display:inline-block;font-size:11px!important;color:#86e0a0;border:1px solid rgba(134,224,160,.45);background:rgba(134,224,160,.08);border-radius:9px;padding:5px 10px;opacity:0}
+.anp-run .anc-s1 .anc-ok{animation-name:anc-ok1}.anp-run .anc-s3 .anc-ok{animation-name:anc-ok3}
+@keyframes anc-ok1{0%,19%{opacity:0;transform:translateY(6px)}21%,25%{opacity:1;transform:none}27%,100%{opacity:0}}
+@keyframes anc-ok3{0%,60%{opacity:0;transform:translateY(6px)}62%,71%{opacity:1;transform:none}73%,100%{opacity:0}}
+.anc-tap{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(247,243,236,.5);opacity:0;pointer-events:none;z-index:2}
+.anp-run .anc-t1{animation-name:anc-t1}.anp-run .anc-t2{animation-name:anc-t2}
+@keyframes anc-t1{0%,5%{opacity:0;transform:scale(.4)}7%{opacity:1;transform:scale(1)}11%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anc-t2{0%,55%{opacity:0;transform:scale(.4)}57%{opacity:1;transform:scale(1)}61%,100%{opacity:0;transform:scale(1.7)}}
+.anc-disp .a{color:#c9a227}.anc-disp .b{opacity:0;color:#c8bfb1}
+.anc-disp{border-color:#c9a227}
+.anp-run .anc-disp .a{animation-name:anc-da}.anp-run .anc-disp .b{animation-name:anc-db}.anp-run .anc-disp{animation-name:anc-dbo}
+.anp-run .anc-s3 .anc-n{animation-name:anc-off}
+@keyframes anc-da{0%,58%{opacity:1}59%,100%{opacity:0}}
+@keyframes anc-db{0%,58%{opacity:0}59%,100%{opacity:1}}
+@keyframes anc-dbo{0%,58%{border-color:#c9a227}59%,100%{border-color:#3a3226}}
+@keyframes anc-off{0%,58%{color:#f7f3ec;text-decoration:none}59%,100%{color:#8f877c;text-decoration:line-through}}
+.anc-top{font-family:'Fraunces',Georgia,serif;font-size:17px!important}
+.anc-sub{color:#c9a227;font-size:9px!important;letter-spacing:.16em;text-transform:uppercase;margin:2px 0 12px!important}
+.anc-plato{display:flex;gap:10px;background:#1a1814;border:1px solid #3a3226;border-radius:14px;padding:9px;margin-bottom:8px}
+.anc-plato img{width:58px;height:58px;border-radius:9px;object-fit:cover;flex:none}
+.anc-plato b{display:block;font-family:'Fraunces',Georgia,serif;font-size:13px;font-weight:600}
+.anc-p{color:#c9a227;font-family:'Fraunces',Georgia,serif;font-size:15px;line-height:1.15;margin-top:3px!important}
+.anc-p i{display:block;font-style:normal;font-family:'Manrope',sans-serif;color:#c8bfb1;font-size:8.5px}
+.anc-flash{display:inline-block;margin-left:6px;font-family:'Manrope',sans-serif;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#17140c;background:#86e0a0;border-radius:99px;padding:1px 6px;vertical-align:2px;opacity:0}
+.anp-run .anc-flash{animation-name:anc-fl}
+@keyframes anc-fl{0%,29%{opacity:0;transform:scale(.8)}32%,48%{opacity:1;transform:none}50%,100%{opacity:0}}
+.anc-ida{overflow:hidden}
+.anp-run .anc-ida{animation-name:anc-ida}
+@keyframes anc-ida{0%,76%{opacity:1;max-height:90px;margin-bottom:8px;padding:9px;transform:none}82%,100%{opacity:0;max-height:0;margin-bottom:0;padding:0 9px;transform:translateX(30px)}}
+.anc-cap{position:relative;display:grid;margin-top:12px!important;font-size:clamp(15px,1.3vw,20px)!important;font-weight:600;line-height:1.35}
+.anc-cap span{grid-area:1/1;opacity:0}
+.anc-cap span:first-child{opacity:1}
+.anc-cap b{color:#d9b84a}
+@media(prefers-reduced-motion:reduce){.anp-run.anc *{animation:none}
+.anc .anc-s{opacity:0}.anc .anc-s2,.anc .anc-flash{opacity:1}.anc .anc-cap span{opacity:0}.anc .anc-cap span:nth-child(2){opacity:1}}
+</style>
+<div class="anc" role="img" aria-label="Animación: en el panel cambias el precio de los tequeños de 7,50 a 8 dólares y sale Guardado; la carta lo muestra al momento también en bolívares; después lo marcas como agotado y desaparece de la carta">
+<div class="anc-tel" aria-hidden="true">
+<div class="anc-s anc-s1">
+<p class="anc-pt">Tu panel</p><p class="anc-ph">Catálogo</p>
+<p class="anc-cat">Empanadas y pasapalos</p>
+<div class="anc-row"><p class="anc-n">Tequeños (6 unidades)</p>
+<div class="anc-ctr"><span class="anc-tg on">★ Recomendado</span><span class="anc-pr"><span class="v"><span class="a">7.50</span><span class="b">8.00</span></span><i class="anc-cur"></i><span class="anc-tap anc-t1"></span></span><span class="anc-tg anc-disp"><span class="a">Disponible</span></span></div></div>
+<p class="anc-ok">✅ Guardado</p>
+</div>
+<div class="anc-s anc-s2">
+<p class="anc-top">Tu restaurante</p><p class="anc-sub">Carta</p>
+<div class="anc-plato"><img src="/media/demo-tequenos-600.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><div><b>Tequeños (6 unidades)</b><p class="anc-p">$8.00<span class="anc-flash">Al instante</span><i>≈ Bs 7.592 · tasa BCV del día</i></p></div></div>
+<div class="anc-plato"><img src="/media/demo-cachapa-queso-600.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><div><b>Cachapa con queso de mano</b><p class="anc-p">$7.00<i>≈ Bs 6.643 · tasa BCV del día</i></p></div></div>
+</div>
+<div class="anc-s anc-s3">
+<p class="anc-pt">Tu panel</p><p class="anc-ph">Catálogo</p>
+<p class="anc-cat">Empanadas y pasapalos</p>
+<div class="anc-row"><p class="anc-n">Tequeños (6 unidades)</p>
+<div class="anc-ctr"><span class="anc-tg on">★ Recomendado</span><span class="anc-pr">8.00</span><span class="anc-tg anc-disp"><span class="a">Disponible</span><span class="b">Agotado</span><span class="anc-tap anc-t2"></span></span></div></div>
+<p class="anc-ok">✅ Guardado</p>
+</div>
+<div class="anc-s anc-s4">
+<p class="anc-top">Tu restaurante</p><p class="anc-sub">Carta</p>
+<div class="anc-plato anc-ida"><img src="/media/demo-tequenos-600.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><div><b>Tequeños (6 unidades)</b><p class="anc-p">$8.00<i>≈ Bs 7.592 · tasa BCV del día</i></p></div></div>
+<div class="anc-plato"><img src="/media/demo-cachapa-queso-600.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><div><b>Cachapa con queso de mano</b><p class="anc-p">$7.00<i>≈ Bs 6.643 · tasa BCV del día</i></p></div></div>
+</div>
+</div>
+<p class="anc-cap" aria-hidden="true"><span><b>1.</b> Cambias el precio en tu panel y sale «✅ Guardado».</span><span><b>2.</b> Tu carta lo muestra al momento, también en bolívares.</span><span><b>3.</b> ¿Se acabó? Un toque y queda «Agotado».</span><span><b>4.</b> Sale de tu carta hasta que lo vuelvas a activar.</span></p>
+</div>
+
 <div class="pasos"><div class="paso"><div class="num">1</div><p>Toca el precio, escribe el nuevo y listo: verás «✅ Guardado».</p></div><div class="paso"><div class="num">2</div><p>¿Se acabó? Márcalo como <b>Agotado</b>, y vuelve a activarlo cuando haya.</p></div><div class="paso"><div class="num">3</div><p>Toma la foto con la cámara del celular; el panel la ajusta sola.</p></div><div class="paso"><div class="num">4</div><p>Añade productos nuevos o destaca los recomendados con ★.</p></div><div class="paso"><div class="num">5</div><p>¿Cobras en bolívares? Activa una casilla y tu carta muestra cada precio también en Bs, con la tasa BCV del día. Se actualiza sola.</p></div></div>
 <div class="nota"><p><b>Lo que cambias se ve en tu web al momento.</b> Sin llamar a nadie, sin pagar por cada cambio.</p></div>
 <div class="pie"><p class="ver"><a href="/admin-ayuda.html?pais=VE#catalogo">Ver cómo se usa →</a></p><p class="ver"><a href="/#carta">Ver una carta de ejemplo →</a></p></div>
@@ -288,7 +386,7 @@ a{color:inherit}
 </div>
 <p class="anp-cap" aria-hidden="true"><span><b>1.</b> Tu cliente elige en tu web y toca «Ver pedido».</span><span><b>2.</b> Pone su nombre y teléfono, y lo envía.</span><span><b>3.</b> Te llega por WhatsApp con el total calculado.</span><span><b>4.</b> Queda en tu panel: un toque y pasa a «Preparando».</span></p>
 </div>
-<script>(function(){var a=document.querySelectorAll('.anp');if(!('IntersectionObserver'in window)){a.forEach(function(e){e.classList.add('anp-run')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anp-run',e.isIntersecting)})},{threshold:.35});a.forEach(function(e){o.observe(e)})})();</script>
+<script>(function(){var a=document.querySelectorAll('.anp,.anc');if(!('IntersectionObserver'in window)){a.forEach(function(e){e.classList.add('anp-run')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anp-run',e.isIntersecting)})},{threshold:.35});a.forEach(function(e){o.observe(e)})})();</script>
 <div class="lista">
 <p>Llegan por WhatsApp con el total calculado y quedan guardados en el panel.</p>
 <p>Un toque avanza el estado: Nuevo → Preparando → Listo → Entregado.</p>
