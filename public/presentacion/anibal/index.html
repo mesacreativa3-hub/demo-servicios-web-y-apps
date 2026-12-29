@@ -519,7 +519,12 @@ a{color:inherit}
 .anr-cam{font-size:8px!important;letter-spacing:.12em;text-transform:uppercase;color:#c9a227;margin:6px 0 3px!important}
 .anr-in{border:1px solid #3a3226;border-radius:9px;padding:6px 9px;font-size:11px!important;color:#f7f3ec;background:#141210;min-height:28px}
 .anr-in b{display:inline-block;font-weight:500;clip-path:inset(0 100% 0 0)}
-.anp-run .anr-in .w1{animation-name:anr-w1}
+.anp-run .anr-in .w1{animation-name:anr-w1}.anp-run .anr-in .w2{animation-name:anr-w2}
+@keyframes anr-w2{0%,6%{clip-path:inset(0 100% 0 0)}11%,100%{clip-path:inset(0 0 0 0)}}
+.anr-dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.anr-co2{font-size:10px!important;line-height:1.4}
+
+.anr-gc{display:block;margin-top:6px;padding:6px 8px;border-radius:6px;background:#e8f0fe;color:#174ea6;font-size:10.5px;font-weight:600;line-height:1.4}
 @keyframes anr-w1{0%,1%{clip-path:inset(0 100% 0 0)}6%,100%{clip-path:inset(0 0 0 0)}}
 .anr-tres{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:7px}
 .anr-env{position:relative;margin-top:12px;border-radius:99px;padding:9px;text-align:center;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
@@ -550,7 +555,7 @@ a{color:inherit}
 .anr-gr{display:flex;gap:10px;align-items:flex-start;font-size:11px!important;margin-bottom:10px!important}
 .anr-gr span:first-child{flex:none;width:16px;text-align:center}
 .anr-gr small{display:block;color:#5f6368;font-size:9.5px}
-.anr-gok{position:absolute;left:14px;right:14px;bottom:14px;background:#323232;color:#fff;border-radius:6px;padding:9px 12px;font-size:10.5px;opacity:0}
+.anr-gok{position:absolute;left:14px;right:14px;bottom:6px;background:#323232;color:#fff;border-radius:6px;padding:6px 12px;font-size:10.5px;opacity:0}
 .anp-run .anr-gok{animation-name:anr-gok}
 @keyframes anr-gok{0%,52%{opacity:0;transform:translateY(10px)}54%,58%{opacity:1;transform:none}60%,100%{opacity:0}}
 .anr-s4{background:#14120f}
@@ -587,18 +592,18 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.anp-run.anr *{animation:none}
 .anr .anr-s{opacity:0}.anr .anr-s4,.anr .anr-est .co{opacity:1}.anr .anr-est .pe,.anr .anr-bt.cf{opacity:0}.anr .anr-cap span{opacity:0}.anr .anr-cap span:nth-child(4){opacity:1}}
 </style>
-<div class="anr" id="anim-reservas" role="img" aria-label="Animación: un cliente reserva mesa en tu web para 4 personas; te llega por WhatsApp con un enlace que la apunta en tu Google Calendar; en tu panel aparece como pendiente, la confirmas con un toque y se abre WhatsApp con el mensaje de confirmación para el cliente ya escrito">
+<div class="anr" id="anim-reservas" role="img" aria-label="Animación: un cliente reserva mesa en tu web para 4 personas y anota en el comentario los platos que quieren comer; te llega por WhatsApp con un enlace que la apunta en tu Google Calendar con esos platos; en tu panel aparece como pendiente, la confirmas con un toque y se abre WhatsApp con el mensaje de confirmación para el cliente ya escrito">
 <div class="anr-tel" aria-hidden="true">
 <div class="anr-s anr-s1">
 <p class="anr-top">Tu restaurante</p><p class="anr-sub">Reservar mesa</p>
-<p class="anr-cam">Nombre</p><div class="anr-in"><b class="w1">Carlos Pérez</b></div>
-<p class="anr-cam">Teléfono</p><div class="anr-in"><b class="w1">0414 555 1234</b></div>
+<div class="anr-dos"><div><p class="anr-cam">Nombre</p><div class="anr-in"><b class="w1">Carlos Pérez</b></div></div><div><p class="anr-cam">Teléfono</p><div class="anr-in"><b class="w1">0414 555 1234</b></div></div></div>
 <div class="anr-tres"><div><p class="anr-cam">Fecha</p><div class="anr-in">02/01/2027</div></div><div><p class="anr-cam">Hora</p><div class="anr-in">20:00</div></div><div><p class="anr-cam">Personas</p><div class="anr-in">4</div></div></div>
+<p class="anr-cam">Comentario (opcional)</p><div class="anr-in anr-co2"><b class="w2">Queremos 2 cachapas con queso de mano y tequeños para compartir.</b></div>
 <div class="anr-env">Reservar<span class="anr-tap anr-t1"></span></div>
 </div>
 <div class="anr-s anr-s2">
 <div class="anr-wh"><span>C</span>Carlos Pérez</div>
-<div class="anr-in-msg"><b>Reserva en Tu restaurante</b><br><br>Nombre: Carlos Pérez<br>Teléfono: 0414 555 1234<br>Fecha: 2027-01-02<br>Hora: 20:00<br>Personas: 4<br><br>📅 Agendar en Google Calendar:<br><span class="anr-lk">https://calendar.google.com/…<span class="anr-tap anr-t2"></span></span><em>18:10</em></div>
+<div class="anr-in-msg"><b>Reserva en Tu restaurante</b><br><br>Nombre: Carlos Pérez<br>Teléfono: 0414 555 1234<br>Fecha: 2027-01-02<br>Hora: 20:00<br>Personas: 4<br><b>Comentario: Queremos 2 cachapas con queso de mano y tequeños para compartir.</b><br><br>📅 Agendar en Google Calendar:<br><span class="anr-lk">https://calendar.google.com/…<span class="anr-tap anr-t2"></span></span><em>18:10</em></div>
 </div>
 <div class="anr-s anr-s3">
 <div class="anr-gh">✕<i>Google Calendar</i><span class="anr-gs">Guardar<span class="anr-tap anr-t3"></span></span></div>
@@ -606,7 +611,7 @@ a{color:inherit}
 <p class="anr-gt">Reserva: Carlos Pérez (4 pers.)</p>
 <p class="anr-gr"><span>🕗</span><span>sábado, 2 de enero de 2027<small>20:00 – 22:00 · hora de Caracas</small></span></p>
 <p class="anr-gr"><span>📍</span><span>Tu restaurante</span></p>
-<p class="anr-gr"><span>≡</span><span>Tu restaurante<small>Teléfono: 0414 555 1234</small></span></p>
+<p class="anr-gr"><span>≡</span><span>Tu restaurante<small>Teléfono: 0414 555 1234</small><b class="anr-gc">Comentario: Queremos 2 cachapas con queso de mano y tequeños para compartir.</b></span></p>
 </div>
 <div class="anr-gok">Evento guardado</div>
 </div>
@@ -625,7 +630,7 @@ a{color:inherit}
 <div class="anr-msg">Hola Carlos Pérez, ¡tu reserva en Tu restaurante está confirmada! 🗓️ Sábado, 2 de enero a las 20:00 para 4 personas. Te esperamos.<em>18:12 ✓✓</em></div>
 </div>
 </div>
-<p class="anr-cap" aria-hidden="true"><span><b>1.</b> Tu cliente reserva mesa desde tu web.</span><span><b>2.</b> Te llega por WhatsApp, con un enlace a tu calendario.</span><span><b>3.</b> Un toque y queda en tu Google Calendar.</span><span><b>4.</b> En tu panel la confirmas con un toque.</span><span><b>5.</b> Le avisas por WhatsApp con el mensaje ya escrito.</span></p>
+<p class="anr-cap" aria-hidden="true"><span><b>1.</b> Tu cliente reserva mesa desde tu web.</span><span><b>2.</b> Te llega por WhatsApp, con un enlace a tu calendario.</span><span><b>3.</b> Un toque y queda en tu Google Calendar, con lo que quieren comer.</span><span><b>4.</b> En tu panel la confirmas con un toque.</span><span><b>5.</b> Le avisas por WhatsApp con el mensaje ya escrito.</span></p>
 </div>
 <div class="lista">
 <p>Las de la web llegan solas; las de teléfono se apuntan con «+ Añadir».</p>
