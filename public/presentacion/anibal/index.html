@@ -260,6 +260,112 @@ a{color:inherit}
 </div>
 
 <div class="pasos"><div class="paso"><div class="num">1</div><p>Toca el precio, escribe el nuevo y listo: verás «✅ Guardado».</p></div><div class="paso"><div class="num">2</div><p>¿Se acabó? Márcalo como <b>Agotado</b>, y vuelve a activarlo cuando haya.</p></div><div class="paso"><div class="num">3</div><p>Toma la foto con la cámara del celular; el panel la ajusta sola.</p></div><div class="paso"><div class="num">4</div><p>Añade productos nuevos o destaca los recomendados con ★.</p></div><div class="paso"><div class="num">5</div><p>¿Cobras en bolívares? Activa una casilla y tu carta muestra cada precio también en Bs, con la tasa BCV del día. Se actualiza sola.</p></div></div>
+<style>
+.anf{--d:11s;max-width:340px;margin:clamp(18px,2vw,32px) auto clamp(18px,2vw,32px) 0;font-family:'Manrope',system-ui,sans-serif}
+.anf p{font-size:inherit;line-height:1.4;margin:0}
+.anf-tel{position:relative;height:320px;border-radius:30px;background:#0e0d0b;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);color:#f7f3ec}
+.anf-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
+.anp-run.anf *{animation-duration:var(--d);animation-iteration-count:infinite;animation-timing-function:ease}
+.anf-s1{opacity:1}
+.anp-run .anf-s1,.anp-run .anf-cap span:nth-child(1){animation-name:anf-s1}
+.anp-run .anf-s2,.anp-run .anf-cap span:nth-child(2){animation-name:anf-s2}
+.anp-run .anf-s3,.anp-run .anf-cap span:nth-child(3){animation-name:anf-s3}
+.anp-run .anf-s4,.anp-run .anf-cap span:nth-child(4){animation-name:anf-s4}
+@keyframes anf-s1{0%,25%{opacity:1}27%,98%{opacity:0}100%{opacity:1}}
+@keyframes anf-s2{0%,25%{opacity:0}27%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes anf-s3{0%,48%{opacity:0}50%,71%{opacity:1}73%,100%{opacity:0}}
+@keyframes anf-s4{0%,71%{opacity:0}73%,98%{opacity:1}100%{opacity:0}}
+.anf-hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.anf-hd b{font-family:'Fraunces',Georgia,serif;font-size:16px}
+.anf-hd span{color:#c9a227;font-size:10px}
+.anf-nm{color:#c8bfb1;font-size:11px!important;margin-bottom:10px!important}
+.anf-l{color:#c9a227;font-size:8px!important;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px!important}
+.anf-box{position:relative;width:100%;aspect-ratio:4/3;border-radius:12px;border:1px dashed #3a3226;background:#0b0a08;overflow:hidden;display:grid;place-items:center;color:#8f877c;font-size:10px;text-align:center}
+.anf-box .v{font-size:22px;display:block}
+.anf-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.anf-chip{position:absolute;right:7px;bottom:7px;background:rgba(14,13,11,.82);border:1px solid #3a3226;border-radius:99px;padding:3px 8px;font-size:8.5px;color:#f7f3ec}
+.anf-menu{position:absolute;left:14px;right:14px;top:152px;display:grid;gap:6px;opacity:0}
+.anf-bt{position:relative;border-radius:10px;padding:8px 10px;font-size:10.5px;text-align:center;border:1px solid #c9a227;color:#17140c;background:linear-gradient(120deg,#c9a227,#b87333);font-weight:700}
+.anf-bt.g{background:none;color:#f7f3ec;border-color:#3a3226;font-weight:500}
+.anp-run .anf-menu{animation-name:anf-menu}
+@keyframes anf-menu{0%,9%{opacity:0;transform:translateY(8px)}11%,25%{opacity:1;transform:none}27%,100%{opacity:0}}
+.anf-tap{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(247,243,236,.5);opacity:0;pointer-events:none;z-index:3}
+.anf-bt:not(.g) .anf-tap{background:rgba(23,20,12,.35)}
+.anp-run .anf-t1{animation-name:anf-t1}.anp-run .anf-t2{animation-name:anf-t2}.anp-run .anf-t3{animation-name:anf-t3}.anp-run .anf-t4{animation-name:anf-t4}
+@keyframes anf-t1{0%,5%{opacity:0;transform:scale(.4)}7%{opacity:1;transform:scale(1)}11%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anf-t2{0%,18%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1)}24%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anf-t3{0%,38%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1)}44%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anf-t4{0%,62%{opacity:0;transform:scale(.4)}64%{opacity:1;transform:scale(1)}68%,100%{opacity:0;transform:scale(1.7)}}
+.anf-s2{background:#000;padding:0}
+.anf-cam{position:absolute;inset:0 0 70px;overflow:hidden}
+.anf-cam img{position:absolute;left:-14%;top:-10%;width:128%;height:122%;object-fit:cover;transform:rotate(-7deg)}
+.anp-run .anf-cam img{animation-name:anf-enfoca}
+@keyframes anf-enfoca{0%,27%{filter:blur(3px)}33%,100%{filter:none}}
+.anf-mira{position:absolute;inset:22% 18%;border:2px solid transparent;border-image:linear-gradient(#f7f3ec,#f7f3ec) 1;clip-path:polygon(0 0,22% 0,22% 3%,3% 3%,3% 22%,0 22%,0 78%,3% 78%,3% 97%,22% 97%,22% 100%,78% 100%,78% 97%,97% 97%,97% 78%,100% 78%,100% 22%,97% 22%,97% 3%,78% 3%,78% 0,100% 0,100% 100%,0 100%)}
+.anf-bar{position:absolute;left:0;right:0;bottom:0;height:70px;background:#0b0b0b;display:grid;place-items:center}
+.anf-obt{position:relative;width:46px;height:46px;border-radius:50%;background:#f7f3ec;box-shadow:0 0 0 4px #0b0b0b,0 0 0 6px #f7f3ec}
+.anf-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.anp-run .anf-flash{animation-name:anf-flash}
+@keyframes anf-flash{0%,40.5%{opacity:0}41.5%{opacity:.9}45%,100%{opacity:0}}
+.anf-prep{position:absolute;inset:0;display:grid;place-items:center;color:#c8bfb1;font-size:10px;background:#0b0a08}
+.anf-pb{display:block;width:90px;height:3px;border-radius:3px;background:#3a3226;margin:6px auto 0;overflow:hidden}
+.anf-pb i{display:block;height:100%;width:0;background:#c9a227}
+.anp-run .anf-prep{animation-name:anf-prep}.anp-run .anf-pb i{animation-name:anf-pb}
+@keyframes anf-prep{0%,55%{opacity:1}57%,100%{opacity:0}}
+@keyframes anf-pb{0%,50%{width:0}55%,100%{width:100%}}
+.anf-s3 .anf-bt{margin-top:10px}
+.anf-ok{position:absolute;left:7px;top:7px;z-index:2;font-size:10.5px!important;color:#86e0a0;border:1px solid rgba(134,224,160,.45);background:rgba(134,224,160,.08);border-radius:9px;padding:4px 9px;opacity:0}
+.anf-ok{background:rgba(14,13,11,.85)}.anp-run .anf-ok{animation-name:anf-ok}
+@keyframes anf-ok{0%,65%{opacity:0;transform:translateY(6px)}67%,71%{opacity:1;transform:none}73%,100%{opacity:0}}
+.anf-top{font-family:'Fraunces',Georgia,serif;font-size:17px!important}
+.anf-sub{color:#c9a227;font-size:9px!important;letter-spacing:.16em;text-transform:uppercase;margin:2px 0 12px!important}
+.anf-plato{display:flex;gap:10px;background:#1a1814;border:1px solid #3a3226;border-radius:14px;padding:9px;margin-bottom:8px}
+.anf-ph{position:relative;width:62px;height:62px;border-radius:9px;flex:none;overflow:hidden;background:#24201a;display:grid;place-items:center;color:#8f877c;font-size:20px}
+.anf-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.anp-run .anf-ph img{animation-name:anf-aparece}
+@keyframes anf-aparece{0%,75%{opacity:0;transform:scale(1.15)}79%,98%{opacity:1;transform:none}100%{opacity:0}}
+.anf-plato b{display:block;font-family:'Fraunces',Georgia,serif;font-size:13px;font-weight:600}
+.anf-p{color:#c9a227;font-family:'Fraunces',Georgia,serif;font-size:15px;line-height:1.15;margin-top:3px!important}
+.anf-p i{display:block;font-style:normal;font-family:'Manrope',sans-serif;color:#c8bfb1;font-size:8.5px}
+.anf-flash2{display:inline-block;margin-left:6px;font-family:'Manrope',sans-serif;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#17140c;background:#86e0a0;border-radius:99px;padding:1px 6px;vertical-align:2px;opacity:0}
+.anp-run .anf-flash2{animation-name:anf-fl2}
+@keyframes anf-fl2{0%,77%{opacity:0;transform:scale(.8)}80%,98%{opacity:1;transform:none}100%{opacity:0}}
+.anf-cap{position:relative;display:grid;margin-top:12px!important;font-size:clamp(15px,1.3vw,20px)!important;font-weight:600;line-height:1.35}
+.anf-cap span{grid-area:1/1;opacity:0}
+.anf-cap span:first-child{opacity:1}
+.anf-cap b{color:#d9b84a}
+@media(prefers-reduced-motion:reduce){.anp-run.anf *{animation:none}
+.anf .anf-s{opacity:0}.anf .anf-s4,.anf .anf-ph img,.anf .anf-flash2{opacity:1}.anf .anf-cap span{opacity:0}.anf .anf-cap span:nth-child(4){opacity:1}}
+</style>
+<div class="anf" role="img" aria-label="Animación: en el panel tocas la foto de la cachapa, eliges tomar foto con la cámara, la haces, el panel la ajusta sola, la guardas y la carta ya la muestra">
+<div class="anf-tel" aria-hidden="true">
+<div class="anf-s anf-s1">
+<div class="anf-hd"><b>Producto</b><span>Cerrar</span></div>
+<p class="anf-nm">Cachapa con queso de mano · $7.00</p>
+<p class="anf-l">Foto</p>
+<div class="anf-box"><span><span class="v">📷</span>Toca para añadir una foto</span><span class="anf-tap anf-t1"></span></div>
+<div class="anf-menu"><span class="anf-bt">📷 Tomar foto con la cámara<span class="anf-tap anf-t2"></span></span><span class="anf-bt g">🖼️ Elegir de la galería</span></div>
+</div>
+<div class="anf-s anf-s2">
+<div class="anf-cam"><img src="/media/demo-cachapa-queso-600.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><span class="anf-mira"></span></div>
+<div class="anf-bar"><span class="anf-obt"><span class="anf-tap anf-t3"></span></span></div>
+<span class="anf-flash"></span>
+</div>
+<div class="anf-s anf-s3">
+<div class="anf-hd"><b>Producto</b><span>Cerrar</span></div>
+<p class="anf-nm">Cachapa con queso de mano · $7.00</p>
+<p class="anf-l">Foto</p>
+<div class="anf-box"><img src="/media/demo-cachapa-queso-600.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><span class="anf-chip">📷 Cambiar foto</span><span class="anf-prep"><span>Preparando foto…<span class="anf-pb"><i></i></span></span></span><span class="anf-ok">✅ Guardado</span></div>
+<div class="anf-bt">Guardar<span class="anf-tap anf-t4"></span></div>
+</div>
+<div class="anf-s anf-s4">
+<p class="anf-top">Tu restaurante</p><p class="anf-sub">Carta</p>
+<div class="anf-plato"><span class="anf-ph">🍽️<img src="/media/demo-cachapa-queso-600.webp" alt="" width="62" height="62" loading="lazy" decoding="async"></span><div><b>Cachapa con queso de mano</b><p class="anf-p">$7.00<span class="anf-flash2">Foto nueva</span><i>≈ Bs 6.643 · tasa BCV del día</i></p></div></div>
+<div class="anf-plato"><span class="anf-ph" style="font-size:0"><img src="/media/demo-tequenos-600.webp" alt="" width="62" height="62" loading="lazy" decoding="async" style="opacity:1;animation:none"></span><div><b>Tequeños (6 unidades)</b><p class="anf-p">$7.50<i>≈ Bs 7.117 · tasa BCV del día</i></p></div></div>
+</div>
+</div>
+<p class="anf-cap" aria-hidden="true"><span><b>1.</b> En tu panel tocas la foto del plato.</span><span><b>2.</b> La tomas con la cámara del celular.</span><span><b>3.</b> El panel la ajusta sola y la guardas.</span><span><b>4.</b> Tu carta ya la muestra.</span></p>
+</div>
 <div class="nota"><p><b>Lo que cambias se ve en tu web al momento.</b> Sin llamar a nadie, sin pagar por cada cambio.</p></div>
 <div class="pie"><p class="ver"><a href="/admin-ayuda.html?pais=VE#catalogo">Ver cómo se usa →</a></p><p class="ver"><a href="/#carta">Ver una carta de ejemplo →</a></p></div>
 </section>
@@ -386,7 +492,7 @@ a{color:inherit}
 </div>
 <p class="anp-cap" aria-hidden="true"><span><b>1.</b> Tu cliente elige en tu web y toca «Ver pedido».</span><span><b>2.</b> Pone su nombre y teléfono, y lo envía.</span><span><b>3.</b> Te llega por WhatsApp con el total calculado.</span><span><b>4.</b> Queda en tu panel: un toque y pasa a «Preparando».</span></p>
 </div>
-<script>(function(){var a=document.querySelectorAll('.anp,.anc');if(!('IntersectionObserver'in window)){a.forEach(function(e){e.classList.add('anp-run')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anp-run',e.isIntersecting)})},{threshold:.35});a.forEach(function(e){o.observe(e)})})();</script>
+<script>(function(){var a=document.querySelectorAll('.anp,.anc,.anf');if(!('IntersectionObserver'in window)){a.forEach(function(e){e.classList.add('anp-run')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anp-run',e.isIntersecting)})},{threshold:.35});a.forEach(function(e){o.observe(e)})})();</script>
 <div class="lista">
 <p>Llegan por WhatsApp con el total calculado y quedan guardados en el panel.</p>
 <p>Un toque avanza el estado: Nuevo → Preparando → Listo → Entregado.</p>
