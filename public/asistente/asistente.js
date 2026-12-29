@@ -241,9 +241,26 @@
     if (!panel.hidden) return;
     panel.hidden = false; btn.hidden = true;
     if (!log.childNodes.length) inicio();
-    setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    ajustarTeclado();
+    /* En el móvil no se abre el teclado solo: así se ven el saludo y las preguntas sugeridas. */
+    if (!movil()) setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 60);
   }
-  function cerrar() { callar(); panel.hidden = true; btn.hidden = false; btn.focus(); }
+  function cerrar() { callar(); panel.hidden = true; btn.hidden = false; panel.style.bottom = ""; panel.style.height = ""; btn.focus(); }
+
+  /* Móvil: cuando sube el teclado, el panel se coloca justo encima y se encoge para que se vea la caja de escribir. */
+  function movil() { return window.matchMedia && matchMedia("(max-width:600px)").matches; }
+  function ajustarTeclado() {
+    var vv = window.visualViewport;
+    if (!vv || panel.hidden || !movil()) { panel.style.bottom = ""; panel.style.height = ""; return; }
+    var tapado = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+    panel.style.bottom = tapado ? tapado + "px" : "";
+    panel.style.height = tapado ? Math.max(220, Math.min(640, Math.round(vv.height) - 8)) + "px" : "";
+    if (tapado) log.scrollTop = log.scrollHeight;
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", ajustarTeclado);
+    window.visualViewport.addEventListener("scroll", ajustarTeclado);
+  }
 
   del.addEventListener("click", function () {
     callar();
