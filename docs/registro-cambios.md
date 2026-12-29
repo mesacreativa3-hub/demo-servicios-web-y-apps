@@ -19,6 +19,7 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 
 ## 29 de diciembre de 2026
 
+- **Enlaces directos a cada animación** en la presentación de Aníbal: `#anim-pedido`, `#anim-catalogo` y `#anim-foto` (bajan justo a la animación, sin taparla la barra de arriba). Archivo: `public/presentacion/anibal/index.html` (`2f657e4`). Respaldo: `2026-12-29 anclas animaciones anibal.zip`.
 - **Tercera animación (foto del plato) en la presentación de Aníbal:** en el catálogo, bajo los pasos, 11 s en bucle: tocas la foto del producto, eliges «📷 Tomar foto con la cámara», haces la foto, el panel la prepara y la ajusta, guardas («✅ Guardado») y la carta ya la muestra. Archivo: `public/presentacion/anibal/index.html` (`8fa67ae`). Respaldo: `2026-12-29 animacion foto anibal.zip`.
 - **Segunda animación (catálogo) en la presentación de Aníbal:** en «Cambia un precio en 5 segundos», 11 s en bucle: cambias el precio en el panel y sale «✅ Guardado», la carta lo muestra al momento con los bolívares, lo marcas «Agotado» y sale de la carta. Archivo: `public/presentacion/anibal/index.html` (`3fe7dee`). Respaldo: `2026-12-29 animacion catalogo anibal.zip`.
 - **Asistente en el móvil: el panel se coloca encima del teclado** y se encoge para que siempre se vea la caja de escribir; en el móvil ya no abre el teclado solo al abrir el chat, así se ven el saludo y las preguntas sugeridas. Afecta a todas las páginas con asistente. Archivo: `public/asistente/asistente.js` (`70c896b`). Respaldo: `2026-12-29 asistente teclado movil.zip`.
