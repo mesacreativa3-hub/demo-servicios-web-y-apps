@@ -170,84 +170,123 @@ a{color:inherit}
 <h2>Nada se pierde en el chat</h2>
 <div class="dos">
 <div><h3>🛵 Pedidos</h3><style>
-.anp{--d:9s;max-width:340px;margin:clamp(14px,1.6vw,28px) 0 clamp(18px,2vw,32px);font-family:'Manrope',system-ui,sans-serif}
-.anp-tel{position:relative;height:300px;border-radius:30px;background:#0e0d0b;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.anp{--d:11s;max-width:340px;margin:clamp(14px,1.6vw,28px) 0 clamp(18px,2vw,32px);font-family:'Manrope',system-ui,sans-serif}
+.anp p{font-size:inherit;line-height:1.4;margin:0}
+.anp-tel{position:relative;height:320px;border-radius:30px;background:#0e0d0b;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);color:#f7f3ec}
 .anp-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
 .anp-run *{animation-duration:var(--d);animation-iteration-count:infinite;animation-timing-function:ease}
 .anp-s1{opacity:1}
-.anp-run .anp-s1{animation-name:anp-s1}.anp-run .anp-s2{animation-name:anp-s2}.anp-run .anp-s3{animation-name:anp-s3}
-@keyframes anp-s1{0%,31%{opacity:1}34%,97%{opacity:0}100%{opacity:1}}
-@keyframes anp-s2{0%,31%{opacity:0}34%,64%{opacity:1}67%,100%{opacity:0}}
-@keyframes anp-s3{0%,64%{opacity:0}67%,97%{opacity:1}100%{opacity:0}}
-.anp-top{font-family:'Fraunces',Georgia,serif;color:#f7f3ec;font-size:17px;margin:0 0 2px}
-.anp-sub{color:#c9a227;font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
+.anp-run .anp-s1,.anp-run .anp-cap span:nth-child(1){animation-name:anp-s1}
+.anp-run .anp-s2,.anp-run .anp-cap span:nth-child(2){animation-name:anp-s2}
+.anp-run .anp-s3,.anp-run .anp-cap span:nth-child(3){animation-name:anp-s3}
+.anp-run .anp-s4,.anp-run .anp-cap span:nth-child(4){animation-name:anp-s4}
+@keyframes anp-s1{0%,25%{opacity:1}27%,98%{opacity:0}100%{opacity:1}}
+@keyframes anp-s2{0%,25%{opacity:0}27%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes anp-s3{0%,48%{opacity:0}50%,71%{opacity:1}73%,100%{opacity:0}}
+@keyframes anp-s4{0%,71%{opacity:0}73%,98%{opacity:1}100%{opacity:0}}
+.anp-top{font-family:'Fraunces',Georgia,serif;font-size:17px!important}
+.anp-sub{color:#c9a227;font-size:9px!important;letter-spacing:.16em;text-transform:uppercase;margin:2px 0 12px!important}
 .anp-plato{display:flex;gap:10px;background:#1a1814;border:1px solid #3a3226;border-radius:14px;padding:10px}
-.anp-plato img{width:74px;height:74px;border-radius:10px;object-fit:cover;flex:none}
-.anp-plato b{display:block;font-family:'Fraunces',Georgia,serif;color:#f7f3ec;font-size:14px;font-weight:600}
-.anp-plato small{display:block;color:#c8bfb1;font-size:10px;margin:2px 0 6px}
-.anp-pr{color:#c9a227;font-family:'Fraunces',Georgia,serif;font-size:15px}
-.anp-bs{display:block;color:#c8bfb1;font-size:9px}
-.anp-add{position:relative;margin-top:8px;display:inline-grid;border:1px solid #c9a227;border-radius:99px;color:#c9a227;font-size:10px;letter-spacing:.1em;padding:5px 12px;text-transform:uppercase}
-.anp-add span:not(.anp-tap){grid-area:1/1}
+.anp-plato img{width:70px;height:70px;border-radius:10px;object-fit:cover;flex:none}
+.anp-plato .c{flex:1;min-width:0}
+.anp-rec{color:#c9a227;font-size:8px;letter-spacing:.14em;text-transform:uppercase}
+.anp-plato b{display:block;font-family:'Fraunces',Georgia,serif;font-size:14px;font-weight:600;margin:1px 0}
+.anp-plato small{display:block;color:#c8bfb1;font-size:9.5px;line-height:1.35}
+.anp-fila{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:6px}
+.anp-pr{color:#c9a227;font-family:'Fraunces',Georgia,serif;font-size:15px;line-height:1.1}
+.anp-pr i{display:block;font-style:normal;font-family:'Manrope',sans-serif;color:#c8bfb1;font-size:8.5px}
+.anp-add{position:relative;display:inline-grid;border:1px solid #c9a227;border-radius:99px;color:#c9a227;font-size:9px;letter-spacing:.1em;padding:5px 10px;text-transform:uppercase;white-space:nowrap}
+.anp-add span:not(.anp-tap){grid-area:1/1;text-align:center}
 .anp-add .b{opacity:0;color:#86e0a0}
 .anp-run .anp-add .a{animation-name:anp-x1}.anp-run .anp-add .b{animation-name:anp-x2}
-@keyframes anp-x1{0%,11%{opacity:1}12%,100%{opacity:0}}
-@keyframes anp-x2{0%,11%{opacity:0}12%,33%{opacity:1}34%,100%{opacity:0}}
-.anp-tap{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(247,243,236,.55);opacity:0;pointer-events:none}
-.anp-tap{left:50%;top:50%}.anp-bolsa .anp-tap{background:rgba(23,20,12,.35)}.anp-est{position:relative}
-.anp-run .anp-t1{animation-name:anp-t1}.anp-run .anp-t2{animation-name:anp-t2}.anp-run .anp-t3{animation-name:anp-t3}
-@keyframes anp-t1{0%,8%{opacity:0;transform:scale(.4)}10%{opacity:1;transform:scale(1)}14%,100%{opacity:0;transform:scale(1.7)}}
-@keyframes anp-t2{0%,24%{opacity:0;transform:scale(.4)}26%{opacity:1;transform:scale(1)}30%,100%{opacity:0;transform:scale(1.7)}}
-@keyframes anp-t3{0%,78%{opacity:0;transform:scale(.4)}80%{opacity:1;transform:scale(1)}84%,100%{opacity:0;transform:scale(1.7)}}
-.anp-bolsa{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:11px 14px;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;font-size:12px;font-weight:700;opacity:0}
-.anp-bolsa i{font-style:normal;background:#17140c;color:#c9a227;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px}
-.anp-run .anp-bolsa{animation-name:anp-bo}
-@keyframes anp-bo{0%,12%{opacity:0;transform:translateY(14px)}15%{opacity:1;transform:translateY(-5px)}17%,31%{opacity:1;transform:none}34%,100%{opacity:0}}
+@keyframes anp-x1{0%,9.5%{opacity:1}10%,100%{opacity:0}}
+@keyframes anp-x2{0%,9.5%{opacity:0}10%,26%{opacity:1}27%,100%{opacity:0}}
+.anp-tap{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(247,243,236,.55);opacity:0;pointer-events:none;z-index:2}
+.anp-bolsa .anp-tap,.anp-env .anp-tap{background:rgba(23,20,12,.35)}
+.anp-run .anp-t1{animation-name:anp-t1}.anp-run .anp-t2{animation-name:anp-t2}.anp-run .anp-t3{animation-name:anp-t3}.anp-run .anp-t4{animation-name:anp-t4}
+@keyframes anp-t1{0%,7%{opacity:0;transform:scale(.4)}9%{opacity:1;transform:scale(1)}13%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anp-t2{0%,20%{opacity:0;transform:scale(.4)}22%{opacity:1;transform:scale(1)}26%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anp-t3{0%,40%{opacity:0;transform:scale(.4)}42%{opacity:1;transform:scale(1)}46%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anp-t4{0%,84%{opacity:0;transform:scale(.4)}86%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1.7)}}
+.anp-bolsa{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;border-radius:99px;padding:10px 14px 10px 68px;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;font-size:12px;font-weight:700;opacity:0}
+.anp-bag{position:absolute;left:8px;bottom:3px;width:54px;height:58px}
+.anp-bag svg{position:absolute;inset:0;width:100%;height:100%}
+.anp-bag .et{position:absolute;left:6px;right:6px;top:24px;height:20px;display:grid;place-items:center;text-align:center;background:#f7f3ec;color:#17140c;border-radius:2px;font-family:'Fraunces',Georgia,serif;font-size:6.5px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.anp-bag .n{position:absolute;left:44px;top:0;min-width:15px;height:15px;border-radius:99px;display:grid;place-items:center;background:#f7f3ec;color:#17140c;border:1.5px solid #17140c;font-size:8px}
+.anp-run .anp-bolsa{animation-name:anp-bo}.anp-run .anp-bag{animation-name:anp-bag}
+@keyframes anp-bo{0%,10.5%{opacity:0;transform:translateY(14px)}13%,25%{opacity:1;transform:none}27%,100%{opacity:0}}
+@keyframes anp-bag{0%,13%{transform:none}15%{transform:translateY(-5px) rotate(-5deg)}17%,100%{transform:none}}
+.anp-s2 h4{font-family:'Fraunces',Georgia,serif;font-size:17px;margin:0 0 10px}
+.anp-tot{display:flex;justify-content:space-between;font-family:'Fraunces',Georgia,serif;font-size:14px;border-top:1px solid #3a3226;padding-top:8px;margin-bottom:10px}
+.anp-tot span:last-child{color:#c9a227}
+.anp-cam{font-size:8px!important;letter-spacing:.12em;text-transform:uppercase;color:#c9a227;margin:6px 0 3px!important}
+.anp-in{border:1px solid #3a3226;border-radius:9px;padding:6px 9px;font-size:11px!important;color:#f7f3ec;background:#141210}
+.anp-dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.anp-env{position:relative;margin-top:12px;border-radius:99px;padding:9px;text-align:center;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.anp-s3{background:#0b141a}
 .anp-wa{margin:-16px -14px 12px;padding:12px 14px;background:#1f2c33;color:#e9edef;font-size:13px;display:flex;align-items:center;gap:9px}
 .anp-wa span{width:26px;height:26px;border-radius:50%;background:#c9a227;color:#17140c;display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-size:12px}
-.anp-s2{background:#0b141a}
-.anp-msg{margin-left:auto;max-width:86%;background:#005c4b;color:#e9edef;border-radius:12px 12px 2px 12px;padding:9px 11px;font-size:11.5px;line-height:1.45;opacity:0}
+.anp-msg{margin-left:auto;max-width:90%;background:#005c4b;color:#e9edef;border-radius:12px 12px 2px 12px;padding:9px 11px;font-size:10.5px;line-height:1.45;opacity:0}
 .anp-msg b{color:#fff}.anp-msg em{display:block;text-align:right;font-style:normal;font-size:9px;color:#8fd0c0;margin-top:4px}
 .anp-run .anp-msg{animation-name:anp-msg}
-@keyframes anp-msg{0%,37%{opacity:0;transform:translateY(10px) scale(.96)}41%,64%{opacity:1;transform:none}67%,100%{opacity:0}}
-.anp-s3{background:#14120f}
-.anp-pt{color:#c9a227;font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 4px}
-.anp-ph{font-family:'Fraunces',Georgia,serif;color:#f7f3ec;font-size:17px;margin:0 0 14px}
-.anp-ped{background:#1a1814;border:1px solid #3a3226;border-radius:14px;padding:12px;color:#f7f3ec;font-size:12px;opacity:0}
-.anp-ped p{margin:0 0 4px;font-size:12px;line-height:1.4}.anp-ped .t{color:#c9a227;font-family:'Fraunces',Georgia,serif;font-size:15px}
+@keyframes anp-msg{0%,50%{opacity:0;transform:translateY(10px) scale(.96)}54%,71%{opacity:1;transform:none}73%,100%{opacity:0}}
+.anp-s4{background:#14120f}
+.anp-pt{color:#c9a227;font-size:9px!important;letter-spacing:.16em;text-transform:uppercase}
+.anp-ph{font-family:'Fraunces',Georgia,serif;font-size:17px!important;margin:2px 0 10px!important}
+.anp-ped{border-top:1px solid #3a3226;border-bottom:1px solid #3a3226;padding:10px 0;font-size:11px;opacity:0}
 .anp-run .anp-ped{animation-name:anp-ped}
-@keyframes anp-ped{0%,67%{opacity:0;transform:translateY(-10px)}71%,97%{opacity:1;transform:none}100%{opacity:0}}
-.anp-est{position:relative;display:inline-grid;margin-top:8px;font-size:10px;font-weight:700}
-.anp-est span:not(.anp-tap){grid-area:1/1;border-radius:99px;padding:4px 10px}
-.anp-est .n{background:#f5d76e;color:#3b2e08}.anp-est .p{background:#8fc3ff;color:#0b2a4d;opacity:0}
-.anp-run .anp-est .n{animation-name:anp-n}.anp-run .anp-est .p{animation-name:anp-p}
-@keyframes anp-n{0%,81%{opacity:1}82%,100%{opacity:0}}
-@keyframes anp-p{0%,81%{opacity:0}82%,100%{opacity:1}}
-.anp-cap{position:relative;display:grid;margin-top:12px;font-size:clamp(15px,1.3vw,20px);font-weight:600;line-height:1.35}
+@keyframes anp-ped{0%,73%{opacity:0;transform:translateY(-10px)}77%,98%{opacity:1;transform:none}100%{opacity:0}}
+.anp-r{display:flex;align-items:baseline;gap:8px}
+.anp-r .h{font-size:15px;font-weight:700}.anp-r .q{font-weight:600;font-size:12px}
+.anp-est{position:relative;display:inline-grid;margin-left:auto;font-size:8px;letter-spacing:.06em;text-transform:uppercase}
+.anp-est span{grid-area:1/1;border-radius:99px;padding:2px 7px;border:1px solid;text-align:center}
+.anp-est .n{color:#ffd27a;border-color:rgba(255,210,122,.5)}
+.anp-est .p{color:#9cc9ff;border-color:rgba(156,201,255,.5);opacity:0}
+.anp-det{color:#c8bfb1;margin-top:4px!important}
+.anp-it{display:flex;justify-content:space-between;margin-top:6px}
+.anp-bts{display:flex;gap:6px;margin-top:10px}
+.anp-bt{position:relative;display:inline-grid;border:1px solid #3a3226;border-radius:8px;padding:5px 8px;font-size:10px;color:#f7f3ec}
+.anp-bt span:not(.anp-tap){grid-area:1/1}
+.anp-bt .p{opacity:0}
+.anp-bt.wa{color:#86e0a0;border-color:rgba(134,224,160,.45)}
+.anp-run .anp-est .n,.anp-run .anp-bt .n{animation-name:anp-n}.anp-run .anp-est .p,.anp-run .anp-bt .p{animation-name:anp-p}
+@keyframes anp-n{0%,86.5%{opacity:1}87%,100%{opacity:0}}
+@keyframes anp-p{0%,86.5%{opacity:0}87%,100%{opacity:1}}
+.anp-cap{position:relative;display:grid;margin-top:12px!important;font-size:clamp(15px,1.3vw,20px)!important;font-weight:600;line-height:1.35}
 .anp-cap span{grid-area:1/1;opacity:0}
 .anp-cap span:first-child{opacity:1}
-.anp-run .anp-cap span:nth-child(1){animation-name:anp-s1}.anp-run .anp-cap span:nth-child(2){animation-name:anp-s2}.anp-run .anp-cap span:nth-child(3){animation-name:anp-s3}
 .anp-cap b{color:#8a5a1f}
 @media(prefers-reduced-motion:reduce){.anp-run *{animation:none}
-.anp .anp-s1,.anp .anp-s3{opacity:0}.anp .anp-s2,.anp .anp-msg{opacity:1}.anp .anp-cap span{opacity:0}.anp .anp-cap span:nth-child(2){opacity:1}}
+.anp .anp-s{opacity:0}.anp .anp-s3,.anp .anp-msg{opacity:1}.anp .anp-cap span{opacity:0}.anp .anp-cap span:nth-child(3){opacity:1}}
 </style>
-<div class="anp" role="img" aria-label="Animación: el cliente añade unos tequeños de 7,50 dólares, el pedido te llega por WhatsApp con el total y queda guardado en tu panel, donde lo pasas a Preparando con un toque">
+<div class="anp" role="img" aria-label="Animación: el cliente añade unos tequeños de 7,50 dólares, toca Ver pedido, pone su nombre y lo envía; te llega por WhatsApp con el total y queda guardado en tu panel, donde lo pasas a Preparando con un toque">
 <div class="anp-tel" aria-hidden="true">
 <div class="anp-s anp-s1">
 <p class="anp-top">Tu restaurante</p><p class="anp-sub">Carta</p>
-<div class="anp-plato"><img src="/media/demo-tequenos-600.webp" alt="" width="74" height="74" loading="lazy" decoding="async"><div><b>Tequeños (6)</b><small>Con salsa de la casa</small><span class="anp-pr">$7.50</span><span class="anp-bs">≈ Bs 7.117 · tasa BCV del día</span><span class="anp-add"><span class="a">Añadir</span><span class="b">✓ Añadido</span><span class="anp-tap anp-t1"></span></span></div></div>
-<div class="anp-bolsa"><i>1</i>Ver pedido · $7.50<span class="anp-tap anp-t2"></span></div>
+<div class="anp-plato"><img src="/media/demo-tequenos-600.webp" alt="" width="70" height="70" loading="lazy" decoding="async"><div class="c"><span class="anp-rec">★ Recomendado</span><b>Tequeños (6 unidades)</b><small>Palitos de queso blanco envueltos en masa crujiente.</small>
+<div class="anp-fila"><span class="anp-pr">$7.50<i>≈ Bs 7.117 · tasa BCV del día</i></span><span class="anp-add"><span class="a">Añadir</span><span class="b">✓</span><span class="anp-tap anp-t1"></span></span></div></div></div>
+<div class="anp-bolsa"><span class="anp-bag"><svg viewBox="0 0 72 78"><path d="M24 22V16a12 12 0 0 1 24 0v6" fill="none" stroke="#e0b93a" stroke-width="3.5" stroke-linecap="round"/><path d="M7 22h58l-3 53H10z" fill="#17140c" stroke="#e0b93a" stroke-width="2" stroke-linejoin="round"/></svg><span class="et">Tu<br>restaurante</span><span class="n">1</span></span>Ver pedido · $7.50<span class="anp-tap anp-t2"></span></div>
 </div>
 <div class="anp-s anp-s2">
-<div class="anp-wa"><span>T</span>Tu restaurante</div>
-<div class="anp-msg">Pedido para Tu restaurante<br><br>• 1 × Tequeños (6) — $7.50<br><br><b>Total: $7.50</b> (≈ Bs 7.117)<br>Entrega: Delivery<br>Nombre: María<em>10:42 ✓✓</em></div>
+<h4>Tu pedido</h4>
+<div class="anp-tot"><span>Total</span><span>$7.50</span></div>
+<div class="anp-dos"><div><p class="anp-cam">Entrega</p><p class="anp-in">Delivery</p></div><div><p class="anp-cam">Nombre</p><p class="anp-in">María</p></div></div>
+<p class="anp-cam">Teléfono</p><p class="anp-in">0414-1234567</p>
+<div class="anp-env">Enviar pedido<span class="anp-tap anp-t3"></span></div>
 </div>
 <div class="anp-s anp-s3">
-<p class="anp-pt">Tu panel</p><p class="anp-ph">Pedidos de hoy</p>
-<div class="anp-ped"><p><b>María</b> · Delivery</p><p>1 × Tequeños (6)</p><p class="t">$7.50</p><span class="anp-est"><span class="n">Nuevo</span><span class="p">Preparando</span><span class="anp-tap anp-t3"></span></span></div>
+<div class="anp-wa"><span>T</span>Tu restaurante</div>
+<div class="anp-msg">Pedido para Tu restaurante<br><br>• 1 × Tequeños (6 unidades) — $7.50<br><br><b>Total: $7.50</b> (≈ Bs 7.117 a tasa BCV del día)<br>Entrega: Delivery<br>Nombre: María<br>Teléfono: 0414-1234567<em>10:42 ✓✓</em></div>
+</div>
+<div class="anp-s anp-s4">
+<p class="anp-pt">Tu panel</p><p class="anp-ph">Mis pedidos</p>
+<div class="anp-ped"><div class="anp-r"><span class="h">10:42</span><span class="q">María</span><span class="anp-est"><span class="n">nuevo</span><span class="p">preparando</span></span></div>
+<p class="anp-det">🛵 Delivery · 📞 0414-1234567</p>
+<div class="anp-it"><span>1 × Tequeños (6 unidades)</span><span>$7.50</span></div>
+<div class="anp-bts"><span class="anp-bt"><span class="n">👨‍🍳 Preparando</span><span class="p">✓ Listo</span><span class="anp-tap anp-t4"></span></span><span class="anp-bt wa">WhatsApp</span></div></div>
 </div>
 </div>
-<p class="anp-cap" aria-hidden="true"><span><b>1.</b> Tu cliente elige en tu web y toca «Ver pedido».</span><span><b>2.</b> Te llega por WhatsApp con el total calculado.</span><span><b>3.</b> Queda en tu panel: un toque y pasa a «Preparando».</span></p>
+<p class="anp-cap" aria-hidden="true"><span><b>1.</b> Tu cliente elige en tu web y toca «Ver pedido».</span><span><b>2.</b> Pone su nombre y teléfono, y lo envía.</span><span><b>3.</b> Te llega por WhatsApp con el total calculado.</span><span><b>4.</b> Queda en tu panel: un toque y pasa a «Preparando».</span></p>
 </div>
 <script>(function(){var a=document.querySelectorAll('.anp');if(!('IntersectionObserver'in window)){a.forEach(function(e){e.classList.add('anp-run')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anp-run',e.isIntersecting)})},{threshold:.35});a.forEach(function(e){o.observe(e)})})();</script>
 <div class="lista">
