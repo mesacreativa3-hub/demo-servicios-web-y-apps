@@ -492,7 +492,7 @@ a{color:inherit}
 </div>
 <p class="anp-cap" aria-hidden="true"><span><b>1.</b> Tu cliente elige en tu web y toca «Ver pedido».</span><span><b>2.</b> Pone su nombre y teléfono, y lo envía.</span><span><b>3.</b> Te llega por WhatsApp con el total calculado.</span><span><b>4.</b> Queda en tu panel: un toque y pasa a «Preparando».</span></p>
 </div>
-<script>(function(){var a=document.querySelectorAll('.anp,.anc,.anf');if(!('IntersectionObserver'in window)){a.forEach(function(e){e.classList.add('anp-run')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anp-run',e.isIntersecting)})},{threshold:.35});a.forEach(function(e){o.observe(e)})})();</script>
+<script>(function(){function ini(){var a=document.querySelectorAll('.anp,.anc,.anf,.ani');if(!('IntersectionObserver'in window)){a.forEach(function(e){e.classList.add('anp-run')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anp-run',e.isIntersecting)})},{threshold:.35});a.forEach(function(e){o.observe(e)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini()})();</script>
 <div class="lista">
 <p>Llegan por WhatsApp con el total calculado y quedan guardados en el panel.</p>
 <p>Un toque avanza el estado: Nuevo → Preparando → Listo → Entregado.</p>
@@ -533,7 +533,103 @@ a{color:inherit}
 </section>
 <section id="asistente">
 <p class="ceja">Panel · Asistente IA</p>
-<h2>Un empleado que responde las 24 horas</h2>
+<h2>Un empleado que responde las 24 horas</h2><style>
+.ani{--d:12s;scroll-margin-top:90px;max-width:340px;margin:clamp(18px,2vw,32px) auto clamp(18px,2vw,32px) 0;font-family:'Manrope',system-ui,sans-serif}
+.ani p{font-size:inherit;line-height:1.4;margin:0}
+.ani-tel{position:relative;height:320px;border-radius:30px;background:#0e0d0b;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);color:#f7f3ec}
+.ani-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
+.anp-run.ani *{animation-duration:var(--d);animation-iteration-count:infinite;animation-timing-function:ease}
+.ani-s1{opacity:1}
+.anp-run .ani-s1,.anp-run .ani-cap span:nth-child(1){animation-name:ani-s1}
+.anp-run .ani-s2,.anp-run .ani-cap span:nth-child(2){animation-name:ani-s2}
+.anp-run .ani-cap span:nth-child(3){animation-name:ani-s3}
+.anp-run .ani-s4,.anp-run .ani-cap span:nth-child(4){animation-name:ani-s4}
+@keyframes ani-s1{0%,25%{opacity:1}27%,98%{opacity:0}100%{opacity:1}}
+@keyframes ani-s2{0%,25%{opacity:0}27%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes ani-s3{0%,48%{opacity:0}50%,73%{opacity:1}75%,100%{opacity:0}}
+@keyframes ani-s4{0%,73%{opacity:0}75%,98%{opacity:1}100%{opacity:0}}
+.ani-cap span:nth-child(2){animation-name:none}
+.anp-run .ani-cap span:nth-child(2){animation-name:ani-c2}
+@keyframes ani-c2{0%,25%{opacity:0}27%,48%{opacity:1}50%,100%{opacity:0}}
+.ani-pt{color:#c9a227;font-size:9px!important;letter-spacing:.16em;text-transform:uppercase}
+.ani-ph{font-family:'Fraunces',Georgia,serif;font-size:17px!important;margin:2px 0 8px!important}
+.ani-l{font-size:9.5px!important;color:#c8bfb1;margin-bottom:5px!important}
+.ani-ta{position:relative;height:128px;border:1px solid #3a3226;border-radius:10px;background:#141210;padding:8px 9px;font-size:10.5px;line-height:1.5;color:#c8bfb1}
+.ani-ta b{display:block;color:#f7f3ec;font-weight:500;clip-path:inset(0 100% 0 0)}
+.anp-run .ani-ta .l1{animation-name:ani-l1}.anp-run .ani-ta .l2{animation-name:ani-l2}
+@keyframes ani-l1{0%,3%{clip-path:inset(0 100% 0 0)}10%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes ani-l2{0%,10%{clip-path:inset(0 100% 0 0)}17%,100%{clip-path:inset(0 0 0 0)}}
+.ani-ta .c{color:#8f877c;position:absolute;right:8px;bottom:5px;font-size:8.5px}
+.ani-bt{position:relative;display:inline-block;margin-top:10px;border-radius:99px;padding:8px 18px;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;font-size:10.5px;font-weight:700}
+.ani-ok{display:inline-block;margin-left:8px;font-size:10.5px;color:#86e0a0;opacity:0}
+.anp-run .ani-ok{animation-name:ani-ok}
+@keyframes ani-ok{0%,20%{opacity:0}21.5%,25%{opacity:1}27%,100%{opacity:0}}
+.ani-tap{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(23,20,12,.35);opacity:0;pointer-events:none;z-index:3}
+.ani-alt .ani-tap{background:rgba(247,243,236,.5)}
+.anp-run .ani-t1{animation-name:ani-t1}.anp-run .ani-t2{animation-name:ani-t2}.anp-run .ani-t3{animation-name:ani-t3}
+@keyframes ani-t1{0%,17%{opacity:0;transform:scale(.4)}19%{opacity:1;transform:scale(1)}23%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes ani-t2{0%,58%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1)}64%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes ani-t3{0%,67%{opacity:0;transform:scale(.4)}69%{opacity:1;transform:scale(1)}73%,100%{opacity:0;transform:scale(1.7)}}
+.ani-s2{padding:0;background:#14120f}
+.ani-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(201,162,39,.3);background:#1a1814;font-size:11.5px;font-weight:600}
+.ani-av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;font-size:12px;flex:none}
+.ani-alt{position:relative;margin-left:auto;font-size:14px}
+.ani-son{position:absolute;right:-4px;top:-6px;font-size:9px;color:#86e0a0;opacity:0}
+.anp-run .ani-son{animation-name:ani-son}
+@keyframes ani-son{0%,60%{opacity:0}62%,66%{opacity:1;transform:translateX(0)}64%{transform:translateX(2px)}68%,100%{opacity:0}}
+.ani-log{display:flex;flex-direction:column;gap:8px;padding:12px}
+.ani-b{max-width:84%;border-radius:14px;padding:7px 10px;font-size:10.5px!important;line-height:1.45!important}
+.ani-a{align-self:flex-start;background:#1f1c16;border:1px solid rgba(247,243,236,.1);border-bottom-left-radius:5px}
+.ani-u{align-self:flex-end;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;border-bottom-right-radius:5px;font-weight:500;opacity:0}
+.anp-run .ani-u{animation-name:ani-u}
+@keyframes ani-u{0%,32%{opacity:0;transform:translateY(8px)}35%,73%{opacity:1;transform:none}75%,100%{opacity:0}}
+.ani-dots{align-self:flex-start;opacity:0;letter-spacing:2px;color:#c8bfb1;font-size:14px;line-height:1}
+.anp-run .ani-dots{animation-name:ani-dots}
+@keyframes ani-dots{0%,38%{opacity:0}40%,48%{opacity:1}50%,100%{opacity:0;height:0}}
+.ani-r{opacity:0}
+.anp-run .ani-r{animation-name:ani-r}
+@keyframes ani-r{0%,49%{opacity:0;transform:translateY(8px)}52%,73%{opacity:1;transform:none}75%,100%{opacity:0}}
+.ani-wa{position:relative;display:inline-block;margin-top:7px;border-radius:99px;padding:5px 10px;background:#25D366;color:#0b3d24;font-weight:700;font-size:9.5px}
+.ani-wa .ani-tap{background:rgba(11,61,36,.35)}
+.ani-s4{background:#0b141a}
+.ani-wh{margin:-16px -14px 12px;padding:12px 14px;background:#1f2c33;color:#e9edef;font-size:13px;display:flex;align-items:center;gap:9px}
+.ani-wh span{width:26px;height:26px;border-radius:50%;background:#c9a227;color:#17140c;display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-size:12px}
+.ani-msg{margin-left:auto;max-width:86%;background:#005c4b;color:#e9edef;border-radius:12px 12px 2px 12px;padding:9px 11px;font-size:11px;line-height:1.45;opacity:0}
+.ani-msg em{display:block;text-align:right;font-style:normal;font-size:9px;color:#8fd0c0;margin-top:4px}
+.anp-run .ani-msg{animation-name:ani-msg}
+@keyframes ani-msg{0%,75%{opacity:0;transform:translateY(10px) scale(.96)}79%,98%{opacity:1;transform:none}100%{opacity:0}}
+.ani-cap{position:relative;display:grid;margin-top:12px!important;font-size:clamp(15px,1.3vw,20px)!important;font-weight:600;line-height:1.35}
+.ani-cap span{grid-area:1/1;opacity:0}
+.ani-cap span:first-child{opacity:1}
+.ani-cap b{color:#d9b84a}
+@media(prefers-reduced-motion:reduce){.anp-run.ani *{animation:none}
+.ani .ani-s{opacity:0}.ani .ani-s2,.ani .ani-u,.ani .ani-r{opacity:1}.ani .ani-dots{display:none}.ani .ani-cap span{opacity:0}.ani .ani-cap span:nth-child(3){opacity:1}}
+</style>
+<div class="ani" id="anim-asistente" role="img" aria-label="Animación: en tu panel le escribes al asistente que haces delivery en Chacao y Altamira por 2 dólares y guardas; un cliente pregunta en tu web si tienen delivery, el asistente le responde al momento, con voz si quiere, y el cliente sigue por WhatsApp con su pregunta ya escrita">
+<div class="ani-tel" aria-hidden="true">
+<div class="ani-s ani-s1">
+<p class="ani-pt">Tu panel</p><p class="ani-ph">Mi asistente IA</p>
+<p class="ani-l">Lo que sabe tu asistente</p>
+<div class="ani-ta">Horario: lunes a sábado de 7:00 a 22:00.<b class="l1">Delivery en Chacao y Altamira, $2.</b><b class="l2">Pago móvil, Zelle y efectivo.</b><span class="c">128 / 6000</span></div>
+<span class="ani-bt">Guardar<span class="ani-tap ani-t1"></span></span><span class="ani-ok">✅ Guardado</span>
+</div>
+<div class="ani-s ani-s2">
+<div class="ani-hd"><span class="ani-av">✦</span>Asistente de Tu restaurante<span class="ani-alt">🔊<span class="ani-son">))</span><span class="ani-tap ani-t2"></span></span></div>
+<div class="ani-log">
+<p class="ani-b ani-a">¡Hola! Soy el asistente de Tu restaurante. ¿En qué te ayudo?</p>
+<p class="ani-b ani-u">¿Tienen delivery?</p>
+<p class="ani-dots">•••</p>
+<div class="ani-b ani-a ani-r">¡Sí! 🛵 Llevamos tu pedido a Chacao y Altamira por $2. Puedes pagar con Pago móvil, Zelle o efectivo.<br><span class="ani-wa">💬 Seguir por WhatsApp<span class="ani-tap ani-t3"></span></span></div>
+</div>
+</div>
+<div class="ani-s ani-s4">
+<div class="ani-wh"><span>T</span>Tu restaurante</div>
+<div class="ani-msg">Tengo una consulta: ¿Tienen delivery?<em>21:47 ✓✓</em></div>
+</div>
+</div>
+<p class="ani-cap" aria-hidden="true"><span><b>1.</b> En tu panel le cuentas lo que debe saber.</span><span><b>2.</b> Tu cliente pregunta en tu web, a cualquier hora.</span><span><b>3.</b> Le responde al momento, y con voz si toca 🔊.</span><span><b>4.</b> Si quiere más, pasa a tu WhatsApp con su pregunta.</span></p>
+</div>
+
 <div class="pasos"><div class="paso"><div class="num">1</div><p>Ya conoce tu catálogo y tus precios.</p></div><div class="paso"><div class="num">2</div><p>Tú le escribes lo demás, como a un empleado nuevo: horario, dirección, delivery, formas de pago, promociones.</p></div><div class="paso"><div class="num">3</div><p>Lo pruebas en el mismo panel haciéndole una pregunta como lo haría un cliente.</p></div><div class="paso"><div class="num">4</div><p>Responde en español o en inglés, según le escriba el cliente.</p></div></div>
 <div class="nota"><p>Menos mensajes repetidos en tu WhatsApp, y clientes atendidos aunque estés ocupado o cerrado.</p></div>
 <div class="pie"><p class="ver"><a href="/admin-ayuda.html?pais=VE#asistente">Ver cómo se usa →</a></p></div>
