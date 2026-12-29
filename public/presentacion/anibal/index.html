@@ -498,7 +498,7 @@ a{color:inherit}
 <p>Un toque avanza el estado: Nuevo → Preparando → Listo → Entregado.</p>
 <p>El botón WhatsApp avisa al cliente con el mensaje ya escrito.</p></div><p class="ver"><a href="/admin-ayuda.html?pais=VE#pedidos">Ver cómo se usa →</a></p></div>
 <div><h3>📅 Reservas</h3><style>
-.anr{--d:12s;scroll-margin-top:90px;max-width:340px;margin:clamp(14px,1.6vw,28px) 0 clamp(18px,2vw,32px);font-family:'Manrope',system-ui,sans-serif}
+.anr{--d:15s;scroll-margin-top:90px;max-width:340px;margin:clamp(14px,1.6vw,28px) 0 clamp(18px,2vw,32px);font-family:'Manrope',system-ui,sans-serif}
 .anr p{font-size:inherit;line-height:1.4;margin:0}
 .anr-tel{position:relative;height:320px;border-radius:30px;background:#0e0d0b;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);color:#f7f3ec}
 .anr-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
@@ -508,28 +508,52 @@ a{color:inherit}
 .anp-run .anr-s2,.anp-run .anr-cap span:nth-child(2){animation-name:anr-s2}
 .anp-run .anr-s3,.anp-run .anr-cap span:nth-child(3){animation-name:anr-s3}
 .anp-run .anr-s4,.anp-run .anr-cap span:nth-child(4){animation-name:anr-s4}
-@keyframes anr-s1{0%,25%{opacity:1}27%,98%{opacity:0}100%{opacity:1}}
-@keyframes anr-s2{0%,25%{opacity:0}27%,48%{opacity:1}50%,100%{opacity:0}}
-@keyframes anr-s3{0%,48%{opacity:0}50%,71%{opacity:1}73%,100%{opacity:0}}
-@keyframes anr-s4{0%,71%{opacity:0}73%,98%{opacity:1}100%{opacity:0}}
+.anp-run .anr-s5,.anp-run .anr-cap span:nth-child(5){animation-name:anr-s5}
+@keyframes anr-s1{0%,18%{opacity:1}20%,98%{opacity:0}100%{opacity:1}}
+@keyframes anr-s2{0%,18%{opacity:0}20%,38%{opacity:1}40%,100%{opacity:0}}
+@keyframes anr-s3{0%,38%{opacity:0}40%,58%{opacity:1}60%,100%{opacity:0}}
+@keyframes anr-s4{0%,58%{opacity:0}60%,78%{opacity:1}80%,100%{opacity:0}}
+@keyframes anr-s5{0%,78%{opacity:0}80%,98%{opacity:1}100%{opacity:0}}
 .anr-top{font-family:'Fraunces',Georgia,serif;font-size:17px!important}
 .anr-sub{color:#c9a227;font-size:9px!important;letter-spacing:.16em;text-transform:uppercase;margin:2px 0 10px!important}
 .anr-cam{font-size:8px!important;letter-spacing:.12em;text-transform:uppercase;color:#c9a227;margin:6px 0 3px!important}
 .anr-in{border:1px solid #3a3226;border-radius:9px;padding:6px 9px;font-size:11px!important;color:#f7f3ec;background:#141210;min-height:28px}
 .anr-in b{display:inline-block;font-weight:500;clip-path:inset(0 100% 0 0)}
-.anp-run .anr-in .w1{animation-name:anr-w1}.anp-run .anr-in .w2{animation-name:anr-w2}
-@keyframes anr-w1{0%,2%{clip-path:inset(0 100% 0 0)}8%,100%{clip-path:inset(0 0 0 0)}}
-@keyframes anr-w2{0%,75%{clip-path:inset(0 100% 0 0)}80%,100%{clip-path:inset(0 0 0 0)}}
-.anr-dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.anp-run .anr-in .w1{animation-name:anr-w1}
+@keyframes anr-w1{0%,1%{clip-path:inset(0 100% 0 0)}6%,100%{clip-path:inset(0 0 0 0)}}
 .anr-tres{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:7px}
 .anr-env{position:relative;margin-top:12px;border-radius:99px;padding:9px;text-align:center;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .anr-tap{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:rgba(23,20,12,.35);opacity:0;pointer-events:none;z-index:3}
-.anr-bt .anr-tap{background:rgba(247,243,236,.5)}
-.anp-run .anr-t1{animation-name:anr-t1}.anp-run .anr-t2{animation-name:anr-t2}.anp-run .anr-t3{animation-name:anr-t3}
-@keyframes anr-t1{0%,17%{opacity:0;transform:scale(.4)}19%{opacity:1;transform:scale(1)}23%,100%{opacity:0;transform:scale(1.7)}}
-@keyframes anr-t2{0%,38%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1)}44%,100%{opacity:0;transform:scale(1.7)}}
-@keyframes anr-t3{0%,84%{opacity:0;transform:scale(.4)}86%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1.7)}}
-.anr-s2,.anr-s4{background:#14120f}
+.anr-bt .anr-tap,.anr-lk .anr-tap{background:rgba(247,243,236,.5)}
+.anr-gs .anr-tap{background:rgba(255,255,255,.55)}
+.anp-run .anr-t1{animation-name:anr-t1}.anp-run .anr-t2{animation-name:anr-t2}.anp-run .anr-t3{animation-name:anr-t3}.anp-run .anr-t4{animation-name:anr-t4}
+@keyframes anr-t1{0%,12%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1)}17%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anr-t2{0%,31%{opacity:0;transform:scale(.4)}33%{opacity:1;transform:scale(1)}36%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anr-t3{0%,49%{opacity:0;transform:scale(.4)}51%{opacity:1;transform:scale(1)}54%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes anr-t4{0%,68%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1)}73%,100%{opacity:0;transform:scale(1.7)}}
+.anr-s2,.anr-s5{background:#0b141a}
+.anr-wh{margin:-16px -14px 12px;padding:12px 14px;background:#1f2c33;color:#e9edef;font-size:13px;display:flex;align-items:center;gap:9px}
+.anr-wh span{width:26px;height:26px;border-radius:50%;background:#6b7c85;color:#fff;display:grid;place-items:center;font-size:12px}
+.anr-in-msg{max-width:90%;background:#202c33;color:#e9edef;border-radius:12px 12px 12px 2px;padding:8px 10px;font-size:10px;line-height:1.45;opacity:0}
+.anr-in-msg b{color:#fff}
+.anr-lk{position:relative;display:inline-block;color:#53bdeb;text-decoration:underline;word-break:break-all}
+.anr-in-msg em,.anr-msg em{display:block;text-align:right;font-style:normal;font-size:9px;color:#8fd0c0;margin-top:4px}
+.anr-in-msg em{color:#8696a0}
+.anp-run .anr-in-msg{animation-name:anr-im}
+@keyframes anr-im{0%,20%{opacity:0;transform:translateY(10px) scale(.96)}23%,38%{opacity:1;transform:none}40%,100%{opacity:0}}
+.anr-s3{background:#fff;color:#3c4043;padding:0}
+.anr-gh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #e3e3e3;font-size:16px;color:#5f6368}
+.anr-gh i{font-style:normal;font-size:9.5px;color:#5f6368;letter-spacing:.02em}
+.anr-gs{position:relative;margin-left:auto;background:#1a73e8;color:#fff;border-radius:99px;padding:6px 14px;font-size:11px;font-weight:600}
+.anr-gb{padding:14px}
+.anr-gt{font-size:16px!important;color:#202124;border-bottom:2px solid #1a73e8;padding-bottom:6px;margin-bottom:12px!important}
+.anr-gr{display:flex;gap:10px;align-items:flex-start;font-size:11px!important;margin-bottom:10px!important}
+.anr-gr span:first-child{flex:none;width:16px;text-align:center}
+.anr-gr small{display:block;color:#5f6368;font-size:9.5px}
+.anr-gok{position:absolute;left:14px;right:14px;bottom:14px;background:#323232;color:#fff;border-radius:6px;padding:9px 12px;font-size:10.5px;opacity:0}
+.anp-run .anr-gok{animation-name:anr-gok}
+@keyframes anr-gok{0%,52%{opacity:0;transform:translateY(10px)}54%,58%{opacity:1;transform:none}60%,100%{opacity:0}}
+.anr-s4{background:#14120f}
 .anr-pt{color:#c9a227;font-size:9px!important;letter-spacing:.16em;text-transform:uppercase}
 .anr-ph{font-family:'Fraunces',Georgia,serif;font-size:17px!important;margin:2px 0 8px!important}
 .anr-tabs{display:flex;gap:5px;align-items:center;margin-bottom:8px;font-size:9.5px}
@@ -549,29 +573,21 @@ a{color:inherit}
 .anr-bt{position:relative;border:1px solid #3a3226;border-radius:8px;padding:5px 8px;font-size:10px;color:#f7f3ec}
 .anr-bt.wa{color:#86e0a0;border-color:rgba(134,224,160,.45)}
 .anp-run .anr-est .pe,.anp-run .anr-bt.cf{animation-name:anr-pe}.anp-run .anr-est .co{animation-name:anr-co}
-@keyframes anr-pe{0%,41.5%{opacity:1}42%,100%{opacity:0}}
-@keyframes anr-co{0%,41.5%{opacity:0}42%,100%{opacity:1}}
-.anr-s3{background:#0b141a}
-.anr-wh{margin:-16px -14px 12px;padding:12px 14px;background:#1f2c33;color:#e9edef;font-size:13px;display:flex;align-items:center;gap:9px}
-.anr-wh span{width:26px;height:26px;border-radius:50%;background:#6b7c85;color:#fff;display:grid;place-items:center;font-size:12px}
+@keyframes anr-pe{0%,71.5%{opacity:1}72%,100%{opacity:0}}
+@keyframes anr-co{0%,71.5%{opacity:0}72%,100%{opacity:1}}
+.anr-nota{margin-top:12px!important;font-size:9.5px!important;color:#c8bfb1}
+.anr-nota b{color:#f7f3ec;font-weight:600}
 .anr-msg{margin-left:auto;max-width:88%;background:#005c4b;color:#e9edef;border-radius:12px 12px 2px 12px;padding:9px 11px;font-size:11px;line-height:1.45;opacity:0}
-.anr-msg em{display:block;text-align:right;font-style:normal;font-size:9px;color:#8fd0c0;margin-top:4px}
 .anp-run .anr-msg{animation-name:anr-msg}
-@keyframes anr-msg{0%,50%{opacity:0;transform:translateY(10px) scale(.96)}54%,71%{opacity:1;transform:none}73%,100%{opacity:0}}
-.anr-nota{font-size:9.5px!important;color:#c8bfb1;margin-bottom:4px!important}
-.anr-gu{position:relative;margin-top:10px;border-radius:99px;padding:8px;text-align:center;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;font-size:10.5px;font-weight:700}
-.anr-ok{position:absolute;left:14px;right:14px;bottom:14px;background:#1a1814;border:1px solid rgba(134,224,160,.45);border-radius:12px;padding:9px 10px;font-size:10.5px;opacity:0}
-.anr-ok .det{display:block;color:#c8bfb1;font-size:9.5px;margin-top:2px}
-.anp-run .anr-ok{animation-name:anr-ok}
-@keyframes anr-ok{0%,88%{opacity:0;transform:translateY(12px)}91%,98%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes anr-msg{0%,80%{opacity:0;transform:translateY(10px) scale(.96)}83%,98%{opacity:1;transform:none}100%{opacity:0}}
 .anr-cap{position:relative;display:grid;margin-top:12px!important;font-size:clamp(15px,1.3vw,20px)!important;font-weight:600;line-height:1.35}
 .anr-cap span{grid-area:1/1;opacity:0}
 .anr-cap span:first-child{opacity:1}
 .anr-cap b{color:#8a5a1f}
 @media(prefers-reduced-motion:reduce){.anp-run.anr *{animation:none}
-.anr .anr-s{opacity:0}.anr .anr-s2,.anr .anr-est .co{opacity:1}.anr .anr-est .pe,.anr .anr-bt.cf{opacity:0}.anr .anr-cap span{opacity:0}.anr .anr-cap span:nth-child(2){opacity:1}}
+.anr .anr-s{opacity:0}.anr .anr-s4,.anr .anr-est .co{opacity:1}.anr .anr-est .pe,.anr .anr-bt.cf{opacity:0}.anr .anr-cap span{opacity:0}.anr .anr-cap span:nth-child(4){opacity:1}}
 </style>
-<div class="anr" id="anim-reservas" role="img" aria-label="Animación: un cliente reserva mesa en tu web para 4 personas; la reserva llega a tu panel como pendiente, la confirmas con un toque y se abre WhatsApp con el mensaje de confirmación ya escrito; las reservas por teléfono las apuntas con Añadir">
+<div class="anr" id="anim-reservas" role="img" aria-label="Animación: un cliente reserva mesa en tu web para 4 personas; te llega por WhatsApp con un enlace que la apunta en tu Google Calendar; en tu panel aparece como pendiente, la confirmas con un toque y se abre WhatsApp con el mensaje de confirmación para el cliente ya escrito">
 <div class="anr-tel" aria-hidden="true">
 <div class="anr-s anr-s1">
 <p class="anr-top">Tu restaurante</p><p class="anr-sub">Reservar mesa</p>
@@ -581,28 +597,35 @@ a{color:inherit}
 <div class="anr-env">Reservar<span class="anr-tap anr-t1"></span></div>
 </div>
 <div class="anr-s anr-s2">
+<div class="anr-wh"><span>C</span>Carlos Pérez</div>
+<div class="anr-in-msg"><b>Reserva en Tu restaurante</b><br><br>Nombre: Carlos Pérez<br>Teléfono: 0414 555 1234<br>Fecha: 2027-01-02<br>Hora: 20:00<br>Personas: 4<br><br>📅 Agendar en Google Calendar:<br><span class="anr-lk">https://calendar.google.com/…<span class="anr-tap anr-t2"></span></span><em>18:10</em></div>
+</div>
+<div class="anr-s anr-s3">
+<div class="anr-gh">✕<i>Google Calendar</i><span class="anr-gs">Guardar<span class="anr-tap anr-t3"></span></span></div>
+<div class="anr-gb">
+<p class="anr-gt">Reserva: Carlos Pérez (4 pers.)</p>
+<p class="anr-gr"><span>🕗</span><span>sábado, 2 de enero de 2027<small>20:00 – 22:00 · hora de Caracas</small></span></p>
+<p class="anr-gr"><span>📍</span><span>Tu restaurante</span></p>
+<p class="anr-gr"><span>≡</span><span>Tu restaurante<small>Teléfono: 0414 555 1234</small></span></p>
+</div>
+<div class="anr-gok">Evento guardado</div>
+</div>
+<div class="anr-s anr-s4">
 <p class="anr-pt">Tu panel</p><p class="anr-ph">Mis reservas</p>
 <div class="anr-tabs"><span class="on">Próximas<i>1</i></span><span>Hoy</span><span>Todas</span><span class="add">+ Añadir</span></div>
 <div class="anr-res">
 <div class="anr-r"><span class="h">20:00</span><span class="q">Carlos Pérez</span><span class="anr-est"><span class="pe">Pendiente</span><span class="co">Confirmada</span></span></div>
 <p class="anr-det">Sábado, 2 de enero · 4 personas · 📞 0414 555 1234</p>
-<div class="anr-bts"><span class="anr-bt cf">✓ Confirmar<span class="anr-tap anr-t2"></span></span><span class="anr-bt">Cancelar</span><span class="anr-bt wa">WhatsApp</span></div>
+<div class="anr-bts"><span class="anr-bt cf">✓ Confirmar<span class="anr-tap anr-t4"></span></span><span class="anr-bt">Cancelar</span><span class="anr-bt wa">WhatsApp</span></div>
 </div>
+<p class="anr-nota">¿Te reservan por teléfono? La apuntas con <b>«+ Añadir»</b>.</p>
 </div>
-<div class="anr-s anr-s3">
+<div class="anr-s anr-s5">
 <div class="anr-wh"><span>C</span>Carlos Pérez</div>
 <div class="anr-msg">Hola Carlos Pérez, ¡tu reserva en Tu restaurante está confirmada! 🗓️ Sábado, 2 de enero a las 20:00 para 4 personas. Te esperamos.<em>18:12 ✓✓</em></div>
 </div>
-<div class="anr-s anr-s4">
-<p class="anr-pt">Tu panel</p><p class="anr-ph">Nueva reserva</p>
-<p class="anr-nota">Para reservas que te llegan por teléfono o en persona.</p>
-<div class="anr-dos"><div><p class="anr-cam">Nombre</p><div class="anr-in"><b class="w2">Ana Rodríguez</b></div></div><div><p class="anr-cam">Teléfono</p><div class="anr-in"><b class="w2">0412 555 9876</b></div></div></div>
-<div class="anr-tres"><div><p class="anr-cam">Fecha</p><div class="anr-in">03/01/2027</div></div><div><p class="anr-cam">Hora</p><div class="anr-in">13:30</div></div><div><p class="anr-cam">Personas</p><div class="anr-in">2</div></div></div>
-<div class="anr-gu">Guardar reserva<span class="anr-tap anr-t3"></span></div>
-<div class="anr-ok"><b>13:30 Ana Rodríguez</b> <span style="color:#86e0a0;font-size:8px;letter-spacing:.06em">· CONFIRMADA</span><span class="det">Domingo, 3 de enero · 2 personas · añadida en el panel</span></div>
 </div>
-</div>
-<p class="anr-cap" aria-hidden="true"><span><b>1.</b> Tu cliente reserva mesa desde tu web.</span><span><b>2.</b> Te llega al panel y la confirmas con un toque.</span><span><b>3.</b> Le avisas por WhatsApp con el mensaje ya escrito.</span><span><b>4.</b> Las de teléfono las apuntas con «+ Añadir».</span></p>
+<p class="anr-cap" aria-hidden="true"><span><b>1.</b> Tu cliente reserva mesa desde tu web.</span><span><b>2.</b> Te llega por WhatsApp, con un enlace a tu calendario.</span><span><b>3.</b> Un toque y queda en tu Google Calendar.</span><span><b>4.</b> En tu panel la confirmas con un toque.</span><span><b>5.</b> Le avisas por WhatsApp con el mensaje ya escrito.</span></p>
 </div>
 <div class="lista">
 <p>Las de la web llegan solas; las de teléfono se apuntan con «+ Añadir».</p>
