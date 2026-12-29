@@ -161,7 +161,7 @@ a{color:inherit}
 <section id="catalogo">
 <p class="ceja">Panel · Catálogo</p>
 <h2>Cambia un precio en 5 segundos</h2><style>
-.anc{--d:11s;max-width:340px;margin:clamp(18px,2vw,32px) auto clamp(18px,2vw,32px) 0;font-family:'Manrope',system-ui,sans-serif}
+.anc{--d:11s;scroll-margin-top:90px;max-width:340px;margin:clamp(18px,2vw,32px) auto clamp(18px,2vw,32px) 0;font-family:'Manrope',system-ui,sans-serif}
 .anc p{font-size:inherit;line-height:1.4;margin:0}
 .anc-tel{position:relative;height:300px;border-radius:30px;background:#0e0d0b;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);color:#f7f3ec}
 .anc-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
@@ -229,7 +229,7 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.anp-run.anc *{animation:none}
 .anc .anc-s{opacity:0}.anc .anc-s2,.anc .anc-flash{opacity:1}.anc .anc-cap span{opacity:0}.anc .anc-cap span:nth-child(2){opacity:1}}
 </style>
-<div class="anc" role="img" aria-label="Animación: en el panel cambias el precio de los tequeños de 7,50 a 8 dólares y sale Guardado; la carta lo muestra al momento también en bolívares; después lo marcas como agotado y desaparece de la carta">
+<div class="anc" id="anim-catalogo" role="img" aria-label="Animación: en el panel cambias el precio de los tequeños de 7,50 a 8 dólares y sale Guardado; la carta lo muestra al momento también en bolívares; después lo marcas como agotado y desaparece de la carta">
 <div class="anc-tel" aria-hidden="true">
 <div class="anc-s anc-s1">
 <p class="anc-pt">Tu panel</p><p class="anc-ph">Catálogo</p>
@@ -261,7 +261,7 @@ a{color:inherit}
 
 <div class="pasos"><div class="paso"><div class="num">1</div><p>Toca el precio, escribe el nuevo y listo: verás «✅ Guardado».</p></div><div class="paso"><div class="num">2</div><p>¿Se acabó? Márcalo como <b>Agotado</b>, y vuelve a activarlo cuando haya.</p></div><div class="paso"><div class="num">3</div><p>Toma la foto con la cámara del celular; el panel la ajusta sola.</p></div><div class="paso"><div class="num">4</div><p>Añade productos nuevos o destaca los recomendados con ★.</p></div><div class="paso"><div class="num">5</div><p>¿Cobras en bolívares? Activa una casilla y tu carta muestra cada precio también en Bs, con la tasa BCV del día. Se actualiza sola.</p></div></div>
 <style>
-.anf{--d:11s;max-width:340px;margin:clamp(18px,2vw,32px) auto clamp(18px,2vw,32px) 0;font-family:'Manrope',system-ui,sans-serif}
+.anf{--d:11s;scroll-margin-top:90px;max-width:340px;margin:clamp(18px,2vw,32px) auto clamp(18px,2vw,32px) 0;font-family:'Manrope',system-ui,sans-serif}
 .anf p{font-size:inherit;line-height:1.4;margin:0}
 .anf-tel{position:relative;height:320px;border-radius:30px;background:#0e0d0b;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);color:#f7f3ec}
 .anf-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
@@ -337,7 +337,7 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.anp-run.anf *{animation:none}
 .anf .anf-s{opacity:0}.anf .anf-s4,.anf .anf-ph img,.anf .anf-flash2{opacity:1}.anf .anf-cap span{opacity:0}.anf .anf-cap span:nth-child(4){opacity:1}}
 </style>
-<div class="anf" role="img" aria-label="Animación: en el panel tocas la foto de la cachapa, eliges tomar foto con la cámara, la haces, el panel la ajusta sola, la guardas y la carta ya la muestra">
+<div class="anf" id="anim-foto" role="img" aria-label="Animación: en el panel tocas la foto de la cachapa, eliges tomar foto con la cámara, la haces, el panel la ajusta sola, la guardas y la carta ya la muestra">
 <div class="anf-tel" aria-hidden="true">
 <div class="anf-s anf-s1">
 <div class="anf-hd"><b>Producto</b><span>Cerrar</span></div>
@@ -374,7 +374,7 @@ a{color:inherit}
 <h2>Nada se pierde en el chat</h2>
 <div class="dos">
 <div><h3>🛵 Pedidos</h3><style>
-.anp{--d:11s;max-width:340px;margin:clamp(14px,1.6vw,28px) 0 clamp(18px,2vw,32px);font-family:'Manrope',system-ui,sans-serif}
+.anp{--d:11s;scroll-margin-top:90px;max-width:340px;margin:clamp(14px,1.6vw,28px) 0 clamp(18px,2vw,32px);font-family:'Manrope',system-ui,sans-serif}
 .anp p{font-size:inherit;line-height:1.4;margin:0}
 .anp-tel{position:relative;height:320px;border-radius:30px;background:#0e0d0b;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);color:#f7f3ec}
 .anp-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
@@ -463,7 +463,7 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.anp-run *{animation:none}
 .anp .anp-s{opacity:0}.anp .anp-s3,.anp .anp-msg{opacity:1}.anp .anp-cap span{opacity:0}.anp .anp-cap span:nth-child(3){opacity:1}}
 </style>
-<div class="anp" role="img" aria-label="Animación: el cliente añade unos tequeños de 7,50 dólares, toca Ver pedido, pone su nombre y lo envía; te llega por WhatsApp con el total y queda guardado en tu panel, donde lo pasas a Preparando con un toque">
+<div class="anp" id="anim-pedido" role="img" aria-label="Animación: el cliente añade unos tequeños de 7,50 dólares, toca Ver pedido, pone su nombre y lo envía; te llega por WhatsApp con el total y queda guardado en tu panel, donde lo pasas a Preparando con un toque">
 <div class="anp-tel" aria-hidden="true">
 <div class="anp-s anp-s1">
 <p class="anp-top">Tu restaurante</p><p class="anp-sub">Carta</p>
