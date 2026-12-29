@@ -17,6 +17,10 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 
 ---
 
+## 29 de diciembre de 2026
+
+- **Bolsa con el nombre del restaurante en el botón «Ver pedido»** de las tres demos (Casa Araguaney, La Encina y La Encina Premium): nombre en dos líneas, número de platos en la esquina y un pequeño salto al añadir un plato. En el móvil, mientras hay pedido, «Pregúntale a la IA» se reduce al robot para que no choquen. Archivos: `public/demo-pro.html`, `public/demo-es.html`, `public/demo-premium.html`. Código: `3fa2c09`. Respaldo: `2026-12-29 bolsa pedido demos.zip`.
+
 ## 24 de diciembre de 2026
 
 - **Descripción más corta en la landing de España** (147 caracteres), para que Google no corte «Desde 290 € + IVA». También cambia la que se ve al compartir el enlace. Archivo: `public/es.html`. Código: `491cf4a`. Respaldo: `2026-12-24 descripcion espana.zip`.
