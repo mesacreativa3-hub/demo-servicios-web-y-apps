@@ -173,7 +173,7 @@ footer.site .legal a{color:var(--cream-dim)}
 /* Pedido (cotizador) */
 .cart-btn{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;border-radius:999px;padding:14px 20px;background:linear-gradient(120deg,var(--gold),var(--copper));color:#17140c;border:0;font-weight:600;cursor:pointer;box-shadow:0 14px 34px -10px rgba(0,0,0,.8)}
 .cart-btn[hidden]{display:none}
-.cart-btn .n{background:#17140c;color:var(--gold);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.8rem}
+.cart-btn .n{background:#17140c;color:var(--gold);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.8rem}.cart-btn{padding-left:94px}.cart-btn .bolsa{position:absolute;left:12px;bottom:4px;width:72px;height:78px;pointer-events:none}.cart-btn .bolsa svg{position:absolute;inset:0;width:100%;height:100%}.cart-btn .bolsa-et{position:absolute;left:11px;right:11px;top:33px;height:29px;display:grid;place-items:center;text-align:center;background:var(--cream);color:#17140c;border-radius:3px;font-family:'Fraunces',Georgia,serif;font-size:9px;font-weight:600;line-height:1.15}.cart-btn .n{position:absolute;left:68px;bottom:62px;border:2px solid #17140c;background:var(--cream);color:#17140c}.cart-btn .bolsa.salta{animation:bolsaSalta .45s ease}@keyframes bolsaSalta{40%{transform:translateY(-7px) rotate(-5deg)}}@media(prefers-reduced-motion:reduce){.cart-btn .bolsa.salta{animation:none}}@media(max-width:600px){body.con-pedido .mca-btn{font-size:0;gap:0;padding:12px 13px 12px 15px}.cart-btn{padding-left:86px}.cart-btn .bolsa{left:10px;width:68px;height:72px}.cart-btn .bolsa-et{left:9px;right:9px;top:30px;height:27px}.cart-btn .n{left:63px;bottom:57px}}@media(max-width:340px){.cart-btn{right:10px;padding-right:14px;font-size:.86rem}}
 .drawer{position:fixed;inset:0;z-index:90;display:none}
 .drawer.open{display:block}
 .drawer .shade{position:absolute;inset:0;background:rgba(0,0,0,.6)}
@@ -479,7 +479,7 @@ if(window.LANG==="en")document.documentElement.lang="en";
 </footer>
 
 <a class="wa-fab" href="https://wa.me/34668580249?text=%5BDEMO%5D%20La%20Encina%3A%20Hola%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.02c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
-<button class="cart-btn" id="cartBtn" hidden aria-haspopup="dialog"><span class="n" id="cartN">0</span><span>Ver pedido · <span id="cartT">0,00 €</span></span></button>
+<button class="cart-btn" id="cartBtn" hidden aria-haspopup="dialog"><span class="bolsa" id="cartBolsa" aria-hidden="true"><svg viewBox="0 0 72 78" aria-hidden="true"><path d="M24 22V16a12 12 0 0 1 24 0v6" fill="none" stroke="#e0b93a" stroke-width="3.5" stroke-linecap="round"/><path d="M7 22h58l-3 53H10z" fill="#17140c" stroke="#e0b93a" stroke-width="2" stroke-linejoin="round"/></svg><span class="bolsa-et">La<br>Encina</span></span><span class="n" id="cartN">0</span><span>Ver pedido · <span id="cartT">0,00 €</span></span></button>
 
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="shade" data-close></div>
@@ -612,7 +612,7 @@ function render(){
 function cartTotal(){var t=0,n=0;Object.keys(cart).forEach(function(k){t+=cart[k].p*cart[k].q;n+=cart[k].q});return{t:t,n:n}}
 function paintCart(){
   var s=cartTotal();
-  $("cartBtn").hidden=s.n===0;$("cartN").textContent=s.n;$("cartT").textContent=money(s.t);$("dTotal").textContent=money(s.t);
+  $("cartBtn").hidden=s.n===0;document.body.classList.toggle("con-pedido",s.n>0);var bo=$("cartBolsa");if(s.n>(+$("cartN").textContent||0)){bo.classList.remove("salta");void bo.offsetWidth;bo.classList.add("salta")}$("cartN").textContent=s.n;$("cartT").textContent=money(s.t);$("dTotal").textContent=money(s.t);
   var h=Object.keys(cart).map(function(k){var it=cart[k];return '<div class="it"><div class="nm">'+esc(it.v||it.n)+'<small>'+money(it.p)+TX.cu+'</small></div><div class="qty"><button type="button" data-m="'+esc(k)+'" aria-label="'+TX.quitar+'">−</button><span>'+it.q+'</span><button type="button" data-p="'+esc(k)+'" aria-label="'+TX.mas+'">+</button></div></div>'}).join("");
   $("items").innerHTML=h||'<p class="empty">'+TX.pedVacio+'</p>';
 }
