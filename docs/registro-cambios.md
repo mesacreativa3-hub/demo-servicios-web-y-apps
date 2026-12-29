@@ -19,6 +19,7 @@ Los cambios en la base de datos (Supabase) se apuntan aquí también, con el arc
 
 ## 29 de diciembre de 2026
 
+- **Pedido de prueba al WhatsApp propio** en las tres demos: tras simular el pedido, el visitante puede escribir su número y recibir la orden completa en su WhatsApp, como le llegaría al restaurante (no se guarda nada ni le llega a nadie más). El mensaje en pantalla se ve como burbuja de WhatsApp. Las tres presentaciones lo anuncian en «Míralo funcionando». Archivos: `public/demo-pro.html`, `public/demo-es.html`, `public/demo-premium.html` (`6714785`), `public/demo/demo-comun.js` (`16fe21f`), `public/presentacion/index.html` (`8f6d815`), `public/presentacion/anibal/index.html` (`81b1561`), `public/presentacion/alexander/index.html` (`eca43bd`). Respaldo: `2026-12-29 pedido whatsapp propio.zip`.
 - **Bolsa con el nombre del restaurante en el botón «Ver pedido»** de las tres demos (Casa Araguaney, La Encina y La Encina Premium): nombre en dos líneas, número de platos en la esquina y un pequeño salto al añadir un plato. En el móvil, mientras hay pedido, «Pregúntale a la IA» se reduce al robot para que no choquen. Archivos: `public/demo-pro.html`, `public/demo-es.html`, `public/demo-premium.html`. Código: `3fa2c09`. Respaldo: `2026-12-29 bolsa pedido demos.zip`.
 
 ## 24 de diciembre de 2026
