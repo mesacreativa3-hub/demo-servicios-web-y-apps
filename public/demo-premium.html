@@ -666,7 +666,7 @@ $("pedido").addEventListener("submit",function(e){
   t+="\nTeléfono: "+$("p-tel").value.trim();
   if($("p-nota").value.trim())t+="\nNota: "+$("p-nota").value.trim();
   t+=IDIOMA_CLIENTE;
-  if(!DemoComun.vivo){DemoComun.simular($("p-ok"),t);return}
+  if(!DemoComun.vivo){DemoComun.simular($("p-ok"),t,"ES");return}
   wa(t);
   /* El pedido queda guardado en el panel del restaurante */
   var C=window.HOY_CONFIG||{},ok=$("p-ok");
