@@ -280,7 +280,7 @@ a{color:inherit}
 .anf-hd span{color:#c9a227;font-size:10px}
 .anf-nm{color:#c8bfb1;font-size:11px!important;margin-bottom:10px!important}
 .anf-l{color:#c9a227;font-size:8px!important;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px!important}
-.anf-box{position:relative;width:100%;aspect-ratio:4/3;border-radius:12px;border:1px dashed #3a3226;background:#0b0a08;overflow:hidden;display:grid;place-items:center;color:#8f877c;font-size:10px;text-align:center}
+.anf-box{position:relative;width:100%;aspect-ratio:4/3;max-height:184px;border-radius:12px;border:1px dashed #3a3226;background:#0b0a08;overflow:hidden;display:grid;place-items:center;color:#8f877c;font-size:10px;text-align:center}
 .anf-box .v{font-size:22px;display:block}
 .anf-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .anf-chip{position:absolute;right:7px;bottom:7px;background:rgba(14,13,11,.82);border:1px solid #3a3226;border-radius:99px;padding:3px 8px;font-size:8.5px;color:#f7f3ec}
@@ -492,7 +492,7 @@ a{color:inherit}
 </div>
 <p class="anp-cap" aria-hidden="true"><span><b>1.</b> Tu cliente elige en tu web y toca «Ver pedido».</span><span><b>2.</b> Pone su nombre y teléfono, y lo envía.</span><span><b>3.</b> Te llega por WhatsApp con el total calculado.</span><span><b>4.</b> Queda en tu panel: un toque y pasa a «Preparando».</span></p>
 </div>
-<script>(function(){function ini(){var a=document.querySelectorAll('.anp,.anc,.anf,.ani,.anr,.anj,.anv');if(!('IntersectionObserver'in window)){a.forEach(function(e){e.classList.add('anp-run')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anp-run',e.isIntersecting)})},{threshold:.35});a.forEach(function(e){o.observe(e)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini()})();</script>
+<script>(function(){function ini(){var a=document.querySelectorAll('.anp,.anc,.anf,.ani,.anr,.anj,.anv,.anz,.ann');if(!('IntersectionObserver'in window)){a.forEach(function(e){e.classList.add('anp-run')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anp-run',e.isIntersecting)})},{threshold:.35});a.forEach(function(e){o.observe(e)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini()})();</script>
 <div class="lista">
 <p>Llegan por WhatsApp con el total calculado y quedan guardados en el panel.</p>
 <p>Un toque avanza el estado: Nuevo → Preparando → Listo → Entregado.</p>
@@ -912,8 +912,208 @@ a{color:inherit}
 <div class="tarjeta"><p class="ico">📰</p><h3>Novedades</h3><p class="suave">El plato del día, el postre o «hoy hay música en vivo», publicado en tu web al instante.</p><p class="ver"><a href="/admin-ayuda.html?pais=VE#hoy">Ver cómo se usa →</a></p></div>
 <div class="tarjeta"><p class="ico">🚚</p><h3>Proveedores</h3><p class="suave">Guarda sus contactos y pídeles por WhatsApp lo que se está acabando.</p><p class="ver"><a href="/admin-ayuda.html?pais=VE#proveedores">Ver cómo se usa →</a></p></div>
 </div>
-<style>
-.anv{--d:12s;scroll-margin-top:90px;max-width:340px;margin:clamp(26px,3vw,44px) 0 0;font-family:'Manrope',system-ui,sans-serif}
+<style>.anims3{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,3vw,40px);margin-top:clamp(26px,3vw,44px)}.anims3>div{flex:1 1 280px;max-width:340px;display:flex;justify-content:center}.anims3>div>div{width:100%}@media(min-width:1100px){.anims3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,36px)}.anims3>div{max-width:none}.anims3>div>div{max-width:340px}}</style>
+<div class="anims3">
+<div><style>
+.anz{--d:12s;scroll-margin-top:90px;max-width:340px;font-family:'Manrope',system-ui,sans-serif}
+.anz p{font-size:inherit;line-height:1.4;margin:0}
+.anz-tel{position:relative;height:320px;border-radius:30px;background:#14120f;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);color:#f7f3ec}
+.anz-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
+.anp-run.anz *{animation-duration:var(--d);animation-iteration-count:infinite;animation-timing-function:ease}
+.anz-s1{opacity:1}
+.anp-run .anz-s1,.anp-run .anz-cap span:nth-child(1){animation-name:anz-s1}
+.anp-run .anz-s2,.anp-run .anz-cap span:nth-child(2){animation-name:anz-s2}
+.anp-run .anz-s3,.anp-run .anz-cap span:nth-child(3){animation-name:anz-s3}
+@keyframes anz-s1{0%,31%{opacity:1}33%,98%{opacity:0}100%{opacity:1}}
+@keyframes anz-s2{0%,31%{opacity:0}33%,64%{opacity:1}66%,100%{opacity:0}}
+@keyframes anz-s3{0%,64%{opacity:0}66%,98%{opacity:1}100%{opacity:0}}
+.anz-pt{color:#c9a227;font-size:9px!important;letter-spacing:.16em;text-transform:uppercase}
+.anz-ph{font-family:'Fraunces',Georgia,serif;font-size:17px!important;margin:2px 0 8px!important}
+.anz-tabs{display:flex;gap:5px;margin-bottom:9px;font-size:9.5px}
+.anz-tabs span{border:1px solid #3a3226;border-radius:99px;padding:3px 9px;color:#c8bfb1}
+.anz-tabs .on{border-color:#c9a227;color:#c9a227}
+.anz-tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.anz-ti{border:1px solid #3a3226;border-radius:10px;background:#1a1814;padding:7px 9px;opacity:0}
+.anz-ti b{display:block;font-family:'Fraunces',Georgia,serif;font-size:17px;font-weight:600;color:#f7f3ec;line-height:1.15}
+.anz-ti span{display:block;font-size:8.5px;color:#c8bfb1;margin-top:1px}
+.anp-run .anz-k1{animation-name:anz-k1}.anp-run .anz-k2{animation-name:anz-k2}.anp-run .anz-k3{animation-name:anz-k3}.anp-run .anz-k4{animation-name:anz-k4}.anp-run .anz-k5{animation-name:anz-k5}.anp-run .anz-k6{animation-name:anz-k6}
+@keyframes anz-k1{0%,2%{opacity:0;transform:translateY(8px)}5%,31%{opacity:1;transform:none}33%,100%{opacity:0}}
+@keyframes anz-k2{0%,5%{opacity:0;transform:translateY(8px)}8%,31%{opacity:1;transform:none}33%,100%{opacity:0}}
+@keyframes anz-k3{0%,8%{opacity:0;transform:translateY(8px)}11%,31%{opacity:1;transform:none}33%,100%{opacity:0}}
+@keyframes anz-k4{0%,11%{opacity:0;transform:translateY(8px)}14%,31%{opacity:1;transform:none}33%,100%{opacity:0}}
+@keyframes anz-k5{0%,14%{opacity:0;transform:translateY(8px)}17%,31%{opacity:1;transform:none}33%,100%{opacity:0}}
+@keyframes anz-k6{0%,17%{opacity:0;transform:translateY(8px)}20%,31%{opacity:1;transform:none}33%,100%{opacity:0}}
+.anz-card{border:1px solid #3a3226;border-radius:12px;background:#1a1814;padding:7px 10px;margin-bottom:7px}
+.anz-h{font-size:11px!important;font-weight:700;margin-bottom:4px!important}
+.anz-bars{display:flex;align-items:flex-end;gap:2px;height:40px}
+.anz-bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#c9a227,#b87333);transform-origin:bottom;transform:scaleY(0)}
+.anp-run .anz-bars i{animation-name:anz-bar}
+@keyframes anz-bar{0%,33%{transform:scaleY(0)}42%,98%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.anz-eje{display:flex;justify-content:space-between;font-size:8px;color:#8f877c;margin-top:3px}
+.anz-li{display:flex;justify-content:space-between;font-size:10.5px;padding:2px 0;opacity:0}
+.anz-li span:last-child{color:#c9a227;font-weight:700}
+.anp-run .anz-l1{animation-name:anz-l1}.anp-run .anz-l2{animation-name:anz-l2}.anp-run .anz-l3{animation-name:anz-l3}
+@keyframes anz-l1{0%,43%{opacity:0;transform:translateX(-8px)}46%,64%{opacity:1;transform:none}66%,100%{opacity:0}}
+@keyframes anz-l2{0%,46%{opacity:0;transform:translateX(-8px)}49%,64%{opacity:1;transform:none}66%,100%{opacity:0}}
+@keyframes anz-l3{0%,49%{opacity:0;transform:translateX(-8px)}52%,64%{opacity:1;transform:none}66%,100%{opacity:0}}
+.anz-sh{position:relative;display:block;border-radius:9px;padding:7px;text-align:center;background:#25D366;color:#0b3d24;font-weight:700;font-size:10px}
+.anz-tap{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:rgba(11,61,36,.35);opacity:0;pointer-events:none}
+.anp-run .anz-t1{animation-name:anz-t1}
+@keyframes anz-t1{0%,57%{opacity:0;transform:scale(.4)}59%{opacity:1;transform:scale(1)}63%,100%{opacity:0;transform:scale(1.7)}}
+.anz-s3{background:#0b141a}
+.anz-wh{margin:-16px -14px 12px;padding:12px 14px;background:#1f2c33;color:#e9edef;font-size:13px;display:flex;align-items:center;gap:9px}
+.anz-wh span{width:26px;height:26px;border-radius:50%;background:#6b7c85;color:#fff;display:grid;place-items:center;font-size:12px}
+.anz-msg{margin-left:auto;max-width:92%;background:#005c4b;color:#e9edef;border-radius:12px 12px 2px 12px;padding:9px 11px;font-size:10.5px;line-height:1.55;opacity:0}
+.anz-msg em{display:block;text-align:right;font-style:normal;font-size:9px;color:#8fd0c0;margin-top:3px}
+.anp-run .anz-msg{animation-name:anz-msg}
+@keyframes anz-msg{0%,66%{opacity:0;transform:translateY(10px) scale(.96)}70%,98%{opacity:1;transform:none}100%{opacity:0}}
+.anz-cap{position:relative;display:grid;margin-top:12px!important;font-size:clamp(15px,1.3vw,20px)!important;font-weight:600;line-height:1.35}
+.anz-cap span{grid-area:1/1;opacity:0}
+.anz-cap span:first-child{opacity:1}
+.anz-cap b{color:#8a5a1f}
+@media(prefers-reduced-motion:reduce){.anp-run.anz *{animation:none}
+.anz .anz-s{opacity:0}.anz .anz-s1,.anz .anz-ti{opacity:1}.anz .anz-cap span{opacity:0}.anz .anz-cap span:nth-child(1){opacity:1}}
+</style>
+<div class="anz" id="anim-resumen" role="img" aria-label="Animación: en el resumen de los últimos 30 días ves 1.248 visitas a tu web, 186 preguntas al asistente, 94 pedidos por 1.410 dólares y 37 reservas; ves las visitas de cada día y lo más pedido, y compartes el resumen por WhatsApp con tu equipo">
+<div class="anz-tel" aria-hidden="true">
+<div class="anz-s anz-s1">
+<p class="anz-pt">Tu panel</p><p class="anz-ph">Resumen</p>
+<div class="anz-tabs"><span>7 días</span><span class="on">30 días</span><span>Este mes</span></div>
+<div class="anz-tiles">
+<div class="anz-ti anz-k1"><b>1248</b><span>Visitas a tu web</span></div>
+<div class="anz-ti anz-k2"><b>186</b><span>Preguntas al asistente IA</span></div>
+<div class="anz-ti anz-k3"><b>94</b><span>Pedidos</span></div>
+<div class="anz-ti anz-k4"><b>$1410.00</b><span>Ventas por pedidos</span></div>
+<div class="anz-ti anz-k5"><b>37</b><span>Reservas</span></div>
+<div class="anz-ti anz-k6"><b>128</b><span>Personas reservadas</span></div>
+</div>
+</div>
+<div class="anz-s anz-s2">
+<p class="anz-pt">Tu panel</p><p class="anz-ph">Resumen</p>
+<div class="anz-card"><p class="anz-h">Visitas por día</p>
+<div class="anz-bars"><i style="height:30%"></i><i style="height:38%"></i><i style="height:35%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:88%"></i><i style="height:62%"></i><i style="height:33%"></i><i style="height:40%"></i><i style="height:37%"></i><i style="height:55%"></i><i style="height:74%"></i><i style="height:92%"></i><i style="height:66%"></i><i style="height:36%"></i><i style="height:42%"></i><i style="height:39%"></i><i style="height:58%"></i><i style="height:77%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:41%"></i><i style="height:47%"></i><i style="height:44%"></i><i style="height:61%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:72%"></i><i style="height:45%"></i><i style="height:58%"></i></div>
+<div class="anz-eje"><span>30/11</span><span>hoy</span></div></div>
+<div class="anz-card"><p class="anz-h">Lo más pedido</p>
+<div class="anz-li anz-l1"><span>1. Tequeños (6 unidades)</span><span>58</span></div>
+<div class="anz-li anz-l2"><span>2. Cachapa con queso de mano</span><span>41</span></div>
+<div class="anz-li anz-l3"><span>3. Pabellón criollo</span><span>27</span></div></div>
+<span class="anz-sh">Compartir resumen por WhatsApp<span class="anz-tap anz-t1"></span></span>
+</div>
+<div class="anz-s anz-s3">
+<div class="anz-wh"><span>E</span>Mi equipo</div>
+<div class="anz-msg">📊 Resumen de Tu restaurante (los últimos 30 días)<br><br>👀 Visitas: 1248<br>🤖 Preguntas a la IA: 186<br>🛍️ Pedidos: 94 ($1410.00)<br>📅 Reservas: 37 (128 personas)<br>⭐ Lo más pedido: Tequeños (6 unidades)<em>21:30 ✓✓</em></div>
+</div>
+</div>
+<p class="anz-cap" aria-hidden="true"><span><b>1.</b> Ves lo que tu web hizo por tu negocio.</span><span><b>2.</b> Las visitas de cada día y lo más pedido.</span><span><b>3.</b> Lo compartes con tu equipo por WhatsApp.</span></p>
+</div>
+</div>
+<div><style>
+.ann{--d:12s;scroll-margin-top:90px;max-width:340px;font-family:'Manrope',system-ui,sans-serif}
+.ann p{font-size:inherit;line-height:1.4;margin:0}
+.ann-tel{position:relative;height:320px;border-radius:30px;background:#14120f;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);color:#f7f3ec}
+.ann-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
+.anp-run.ann *{animation-duration:var(--d);animation-iteration-count:infinite;animation-timing-function:ease}
+.ann-s1{opacity:1}
+.anp-run .ann-s1,.anp-run .ann-cap span:nth-child(1){animation-name:ann-s1}
+.anp-run .ann-s2,.anp-run .ann-cap span:nth-child(2){animation-name:ann-s2}
+.anp-run .ann-s3,.anp-run .ann-cap span:nth-child(3){animation-name:ann-s3}
+@keyframes ann-s1{0%,31%{opacity:1}33%,98%{opacity:0}100%{opacity:1}}
+@keyframes ann-s2{0%,31%{opacity:0}33%,64%{opacity:1}66%,100%{opacity:0}}
+@keyframes ann-s3{0%,64%{opacity:0}66%,98%{opacity:1}100%{opacity:0}}
+.ann-pt{color:#c9a227;font-size:9px!important;letter-spacing:.16em;text-transform:uppercase}
+.ann-ph{font-family:'Fraunces',Georgia,serif;font-size:17px!important;margin:2px 0 4px!important}
+.ann-nota{font-size:9.5px!important;color:#c8bfb1;margin-bottom:8px!important}
+.ann-l{font-size:8px!important;letter-spacing:.12em;text-transform:uppercase;color:#c9a227;margin:6px 0 3px!important}
+.ann-foto{position:relative;height:150px;border-radius:12px;border:1px dashed #3a3226;background:#0e0d0b;overflow:hidden}
+.ann-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.ann-vac{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:4px;font-size:11px;color:#c8bfb1;text-align:center}
+.ann-vac b{font-size:22px;font-weight:400}
+.ann-menu{position:absolute;left:12px;right:12px;bottom:12px;background:#1f1c16;border:1px solid #3a3226;border-radius:12px;padding:4px;font-size:11px;opacity:0;z-index:2}
+.ann-menu span{position:relative;display:block;padding:8px 10px;border-radius:8px}
+.ann-menu span+span{border-top:1px solid #2a2620}
+.ann-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:3}
+.anp-run .ann-menu{animation-name:ann-menu}.anp-run .ann-flash{animation-name:ann-fl}.anp-run .ann-s1 .ann-foto img{animation-name:ann-img}.anp-run .ann-vac{animation-name:ann-vac}
+@keyframes ann-menu{0%,7%{opacity:0;transform:translateY(10px)}9%,15%{opacity:1;transform:none}16%,100%{opacity:0}}
+@keyframes ann-fl{0%,16%{opacity:0}17%{opacity:.9}20%,100%{opacity:0}}
+@keyframes ann-img{0%,17%{opacity:0}18%,100%{opacity:1}}
+@keyframes ann-vac{0%,7%{opacity:1}9%,100%{opacity:0}}
+.ann-ok1{margin-top:8px!important;font-size:10.5px!important;color:#c8bfb1;opacity:0}
+.anp-run .ann-ok1{animation-name:ann-ok1}
+@keyframes ann-ok1{0%,21%{opacity:0}23%,31%{opacity:1}33%,100%{opacity:0}}
+.ann-tap{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(247,243,236,.5);opacity:0;pointer-events:none;z-index:4}
+.ann-pub .ann-tap{background:rgba(23,20,12,.35)}
+.anp-run .ann-t0{animation-name:ann-t0}.anp-run .ann-t1{animation-name:ann-t1}.anp-run .ann-t2{animation-name:ann-t2}
+@keyframes ann-t0{0%,3%{opacity:0;transform:scale(.4)}5%{opacity:1;transform:scale(1)}8%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes ann-t1{0%,11%{opacity:0;transform:scale(.4)}13%{opacity:1;transform:scale(1)}16%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes ann-t2{0%,54%{opacity:0;transform:scale(.4)}56%{opacity:1;transform:scale(1)}59%,100%{opacity:0;transform:scale(1.7)}}
+.ann-in{border:1px solid #3a3226;border-radius:9px;padding:6px 9px;font-size:11px!important;color:#f7f3ec;background:#141210;min-height:28px}
+.ann-in b{display:inline-block;font-weight:500;clip-path:inset(0 100% 0 0)}
+.anp-run .ann-in .w1{animation-name:ann-w1}.anp-run .ann-in .w2{animation-name:ann-w2}.anp-run .ann-in .w3{animation-name:ann-w3}
+@keyframes ann-w1{0%,35%{clip-path:inset(0 100% 0 0)}41%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes ann-w2{0%,42%{clip-path:inset(0 100% 0 0)}46%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes ann-w3{0%,47%{clip-path:inset(0 100% 0 0)}51%,100%{clip-path:inset(0 0 0 0)}}
+.ann-ta{min-height:44px}
+.ann-pub{position:relative;display:inline-block;margin-top:12px;border-radius:99px;padding:8px 16px;background:linear-gradient(120deg,#c9a227,#b87333);color:#17140c;font-size:10.5px;font-weight:700}
+.ann-ok{display:block;margin-top:7px;font-size:10px;color:#86e0a0;opacity:0}
+.anp-run .ann-ok{animation-name:ann-ok}
+@keyframes ann-ok{0%,57%{opacity:0}58.5%,64%{opacity:1}66%,100%{opacity:0}}
+.ann-s3{background:#0e0d0b}
+.ann-top{font-family:'Fraunces',Georgia,serif;font-size:15px!important}
+.ann-ey{color:#c9a227;font-size:8.5px!important;letter-spacing:.16em;text-transform:uppercase;margin-top:4px!important}
+.ann-h{font-family:'Fraunces',Georgia,serif;font-size:18px!important;margin:1px 0 6px!important}
+.ann-box{border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:10px;background:linear-gradient(160deg,rgba(201,162,39,.1),rgba(247,243,236,.02))}
+.ann-fe{font-size:7.5px!important;letter-spacing:.2em;text-transform:uppercase;color:#c9a227;margin-bottom:6px!important}
+.ann-box img{display:block;width:100%;height:60px;object-fit:cover;border-radius:8px;margin-bottom:2px}
+.ann-it{display:grid;gap:0;padding:4px 0;border-top:1px solid #2a2620;font-size:10.5px;opacity:0}
+.ann-it span{font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:#c9a227}
+.anp-run .ann-i1{animation-name:ann-i1}.anp-run .ann-i2{animation-name:ann-i2}.anp-run .ann-i3{animation-name:ann-i3}.anp-run .ann-s3 .ann-box img{animation-name:ann-i0}
+@keyframes ann-i0{0%,66%{opacity:0;transform:scale(.96)}69%,98%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ann-i1{0%,69%{opacity:0;transform:translateY(6px)}72%,98%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ann-i2{0%,72%{opacity:0;transform:translateY(6px)}75%,98%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ann-i3{0%,75%{opacity:0;transform:translateY(6px)}78%,98%{opacity:1;transform:none}100%{opacity:0}}
+.ann-cap{position:relative;display:grid;margin-top:12px!important;font-size:clamp(15px,1.3vw,20px)!important;font-weight:600;line-height:1.35}
+.ann-cap span{grid-area:1/1;opacity:0}
+.ann-cap span:first-child{opacity:1}
+.ann-cap b{color:#8a5a1f}
+@media(prefers-reduced-motion:reduce){.anp-run.ann *{animation:none}
+.ann .ann-s{opacity:0}.ann .ann-s3,.ann .ann-it,.ann .ann-s3 img{opacity:1}.ann .ann-cap span{opacity:0}.ann .ann-cap span:nth-child(3){opacity:1}}
+</style>
+<div class="ann" id="anim-novedades" role="img" aria-label="Animación: por la mañana tomas en tu panel la foto del pabellón criollo, escribes que hoy hay música en vivo, el plato y el postre del día y tocas Publicar en la web; tus clientes lo ven en tu web al instante">
+<div class="ann-tel" aria-hidden="true">
+<div class="ann-s ann-s1">
+<p class="ann-pt">Tu panel</p><p class="ann-ph">Novedades del día</p>
+<p class="ann-nota">Lo que publiques aquí aparece en la web al instante.</p>
+<p class="ann-l">Foto 1</p>
+<div class="ann-foto"><div class="ann-vac"><b>📷</b>Toca para añadir una foto<span class="ann-tap ann-t0"></span></div>
+<img src="/media/demo-pabellon-criollo-500.webp" alt="" width="500" height="375" loading="lazy">
+<div class="ann-flash"></div>
+<div class="ann-menu"><span>📷 Tomar foto con la cámara<span class="ann-tap ann-t1"></span></span><span>🖼️ Elegir de la galería</span></div></div>
+<p class="ann-ok1">↺ Repetir la foto 1</p>
+</div>
+<div class="ann-s ann-s2">
+<p class="ann-pt">Tu panel</p><p class="ann-ph">Novedades del día</p>
+<p class="ann-l">Novedades del día</p><div class="ann-in ann-ta"><b class="w1">Hoy música en vivo a las 8 pm 🎶</b></div>
+<p class="ann-l">Plato del día</p><div class="ann-in"><b class="w2">Pabellón criollo</b></div>
+<p class="ann-l">Postre del día</p><div class="ann-in"><b class="w3">Quesillo</b></div>
+<span class="ann-pub">Publicar en la web<span class="ann-tap ann-t2"></span></span><span class="ann-ok">✅ Publicado. Ya se ve en la web.</span>
+</div>
+<div class="ann-s ann-s3">
+<p class="ann-top">Tu restaurante</p>
+<p class="ann-ey">Hoy en Tu restaurante</p><p class="ann-h">Novedades del día</p>
+<div class="ann-box">
+<p class="ann-fe">Martes 29 de diciembre</p>
+<img src="/media/demo-pabellon-criollo-500.webp" alt="" width="500" height="375" loading="lazy">
+<div class="ann-it ann-i1"><span>Novedades</span>Hoy música en vivo a las 8 pm 🎶</div>
+<div class="ann-it ann-i2"><span>Plato del día</span>Pabellón criollo</div>
+<div class="ann-it ann-i3"><span>Postre del día</span>Quesillo</div>
+</div>
+</div>
+</div>
+<p class="ann-cap" aria-hidden="true"><span><b>1.</b> Por la mañana le tomas la foto al plato del día.</span><span><b>2.</b> Escribes el plato, el postre y lo que pasa hoy, y publicas.</span><span><b>3.</b> Tus clientes lo ven en tu web al instante.</span></p>
+</div>
+</div>
+<div><style>
+.anv{--d:12s;scroll-margin-top:90px;max-width:340px;font-family:'Manrope',system-ui,sans-serif}
 .anv p{font-size:inherit;line-height:1.4;margin:0}
 .anv-tel{position:relative;height:320px;border-radius:30px;background:#14120f;border:7px solid #2a2620;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);color:#f7f3ec}
 .anv-s{position:absolute;inset:0;padding:16px 14px;opacity:0}
@@ -1024,6 +1224,8 @@ a{color:inherit}
 </div>
 </div>
 <p class="anv-cap" aria-hidden="true"><span><b>1.</b> En la ficha del proveedor marcas lo que se está acabando.</span><span><b>2.</b> Tocas «Pedir lo que falta por WhatsApp».</span><span><b>3.</b> Le llega tu pedido ya escrito, con las cantidades.</span><span><b>4.</b> Cuando ya lo pediste, todo vuelve a «Hay».</span></p>
+</div>
+</div>
 </div>
 </section>
 <section id="celular">
